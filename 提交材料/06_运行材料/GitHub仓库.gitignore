@@ -34,6 +34,9 @@ dump.rdb
 .env
 .env.*
 !.env.example
+!.env.development
+!.env.production
+!.env.staging
 *.pem
 *.key
 *.p12
@@ -46,5 +49,7 @@ Thumbs.db
 # Temporary screenshots and archives
 *.tmp
 *.bak
-*.zip
-!scripts/sql/*.sql
+
+# 课程设计完整提交包超过 GitHub 单文件限制，通过 Release 附件发布
+/软件工程242班+第十组+实验室设备预约与借用管理系统.zip
+/第十组_公网一键部署版.zip

@@ -16,7 +16,7 @@
    - 胡秉涵_个人实验报告.docx
 
 二、选交/加分材料
-1. GitHub 仓库地址：创建仓库后填写到 GitHub仓库地址.txt，并在钉钉群发送链接。
+1. GitHub 仓库地址：https://github.com/xiey4696-netizen/lab-equipment-reservation-system （公开仓库，可直接在钉钉群发送）。
 2. 完整提交压缩包：软件工程242班+第十组+实验室设备预约与借用管理系统.zip
 3. 公网演示地址：https://well-shaved-britney-atmospheric.trycloudflare.com
 
@@ -24,7 +24,7 @@
 1. 先在钉钉群发送完整压缩包，文件名保持“软件工程242班+第十组+实验室设备预约与借用管理系统.zip”。
 2. 再单独发送“第十组_系统演示视频.mp4”，避免压缩包内视频无法在线预览。
 3. 发送一条文字说明：
-   老师好，我是第十组组长朱孟溪。第十组提交《实验室设备预约与借用管理系统》课程设计材料，包含项目计划书、任务清单、演示视频、答辩PPT、6份个人实验报告和完整压缩包。公网演示地址：https://well-shaved-britney-atmospheric.trycloudflare.com 。GitHub仓库地址：【创建后填写，没有可删除本句】。
+   老师好，我是第十组组长朱孟溪。第十组提交《实验室设备预约与借用管理系统》课程设计材料，包含项目计划书、任务清单、演示视频、答辩PPT、6份个人实验报告和完整压缩包。公网演示地址：https://well-shaved-britney-atmospheric.trycloudflare.com 。GitHub仓库地址：https://github.com/xiey4696-netizen/lab-equipment-reservation-system 。
 4. 如钉钉群文件大小受限，按“计划书、任务清单、视频、PPT、6份报告、压缩包”分别上传，不要只发压缩包。
 
 四、提交前最后检查

@@ -24,7 +24,7 @@ https://well-shaved-britney-atmospheric.trycloudflare.com
 3. 演示视频：交付材料/04_答辩/第十组_系统演示视频.mp4（4 分 36 秒，含中文配音、字幕轨和同名 .srt）
 4. 答辩 PPT：交付材料/04_答辩/第十组_答辩PPT.pptx
 5. 每个人的课设报告：交付材料/05_个人实验报告/ 下 6 份 Word
-6. GitHub 仓库地址：老师表述为“最好还有”，属于选交加分项；源码已整理为可直接上传的 GitHub 目录，上传步骤见根目录 GitHub仓库地址.txt。
+6. GitHub 仓库地址：https://github.com/xiey4696-netizen/lab-equipment-reservation-system （Public，所有人可访问；完整提交压缩包已作为 Release 附件发布）。
 7. 钉钉群提交顺序和群消息模板见根目录 钉钉提交清单.txt。按组长要求，本压缩包只负责整理材料，不代为发送钉钉群。
 
 四、提交包目录
