@@ -808,8 +808,8 @@ a9c3f9607e2b472c03dc0c7883e137921a7116a58659722e39934870dbbf4c36        101063  
 83cff944c3bb56898cfb401e4a9310b76d9381946927bb3ec5b53df0bfdf6fca         72500  提交材料/运行截图/11_借用归还_逾期筛选.png
 357cf0da7bfeeebaf42558ac7cc782b53bf890f42e56388def603200634042ce        118902  提交材料/运行截图/12_维修报修.png
 d61bc7b4d104ae29b0cb50297405aa7a82677a4641de8416249acf8cb1ae95d4        162824  提交材料/运行截图/13_系统首页.png
-70e1ed8bd4e460e2d12d82add9b1aac20b6375b30c45c7acd915daac951cb437          5234  项目管理/00_先看我_提交说明.txt
-b2ca7a21e336018a5bb8bf0aefbb5a6f7fadfbc70d77d42b6aec89048032fc89          1171  项目管理/GitHub仓库地址.txt
+88af4a22c74d7a7f93c19cbd1ffb58d2c991713fc89db1cc1df90d99cc942b5e          5304  项目管理/00_先看我_提交说明.txt
+24f33d83a4787d55ea4be28ddcca4eef2d612fe3bcee5a5c542f42700aa338e8          1562  项目管理/GitHub仓库地址.txt
 3113b7129ebeead6818ec39d2835dc3ff39e7194f23202f682b2a81067c2ab4a          4795  项目管理/公网访问地址.txt
 222b951e8e237127eb812690d0c7b4364e437d62fae56733cdac31f0d7ec7a90         19108  项目管理/第十组_实训任务清单.xlsx
 4da3937c5b9344f1f3778f1bc1cb841b04392ce2e4a39b4f2e9f66bf959bf860         27456  项目管理/第十组_实训项目总方案.md
