@@ -1,0 +1,119 @@
+{
+  "baseUrl": "http://127.0.0.1:5173",
+  "time": "2026-12-28 12:39:18",
+  "steps": [
+    {
+      "name": "admin 登录成功进入后台",
+      "ok": true,
+      "detail": "http://127.0.0.1:5173/index"
+    },
+    {
+      "name": "管理端看板 Hero 与 KPI 渲染",
+      "ok": true,
+      "detail": "资产总值 45.49 万"
+    },
+    {
+      "name": "管理端看板待办与清单渲染",
+      "ok": true,
+      "detail": "待审批/逾期清单"
+    },
+    {
+      "name": "管理端看板 6 个 ECharts 图表渲染",
+      "ok": true,
+      "detail": "canvas=6"
+    },
+    {
+      "name": "点击“已预约”KPI 下钻设备台账并自动筛选",
+      "ok": true,
+      "detail": "http://127.0.0.1:5173/lab/equipment?status=1 rows=3"
+    },
+    {
+      "name": "设备台账共 30 台且价格千分位显示",
+      "ok": true,
+      "detail": "共 30 条 / ¥ 千分位"
+    },
+    {
+      "name": "设备列表仅“在库”行显示报废按钮",
+      "ok": true,
+      "detail": "报废按钮数=6"
+    },
+    {
+      "name": "设备台账导出下载有效 xlsx",
+      "ok": true,
+      "detail": "设备台账_1798432768268.xlsx 6397 字节"
+    },
+    {
+      "name": "设备编辑弹窗状态只读、无状态下拉",
+      "ok": true,
+      "detail": "只读提示存在，状态下拉 0 个"
+    },
+    {
+      "name": "设备分类列表显示设备数量列",
+      "ok": true,
+      "detail": "计算机设备 11 台 / 分析仪器 3 台"
+    },
+    {
+      "name": "有设备分类的删除按钮禁用",
+      "ok": true,
+      "detail": "禁用删除按钮=5"
+    },
+    {
+      "name": "实验室列表共 6 间且显示设备数量列",
+      "ok": true,
+      "detail": "共 6 条 + 设备数量列"
+    },
+    {
+      "name": "预约列表提供使用日期筛选",
+      "ok": true,
+      "detail": "使用日期筛选项存在"
+    },
+    {
+      "name": "结束时段选项自动过滤为晚于开始时段",
+      "ok": true,
+      "detail": "首项=14:30"
+    },
+    {
+      "name": "选择时段后实时显示预约时长",
+      "ok": true,
+      "detail": "共 2 小时（14:00 - 16:00）"
+    },
+    {
+      "name": "预约审批显示待审批总数与待审批行高亮",
+      "ok": true,
+      "detail": "待审批 12 条，首页高亮 10 行"
+    },
+    {
+      "name": "借用归还逾期筛选 2 条且行高亮、显示逾期天数",
+      "ok": true,
+      "detail": "逾期行=2"
+    },
+    {
+      "name": "维修报修页面提供导出按钮",
+      "ok": true,
+      "detail": "导出按钮存在"
+    },
+    {
+      "name": "学生端看板显示个人进度与最近预约",
+      "ok": true,
+      "detail": "student03 个人面板 + 所属实验室"
+    },
+    {
+      "name": "学生端看板 6 个图表渲染",
+      "ok": true,
+      "detail": "canvas=6"
+    },
+    {
+      "name": "学生点击待审批卡片自动筛选本人待审批 3 条",
+      "ok": true,
+      "detail": "http://127.0.0.1:5173/lab/reservation?status=0 rows=3"
+    },
+    {
+      "name": "浏览器控制台 error / pageerror 为 0 条",
+      "ok": true,
+      "detail": "0 error"
+    }
+  ],
+  "consoleErrors": [],
+  "passed": 22,
+  "total": 22
+}

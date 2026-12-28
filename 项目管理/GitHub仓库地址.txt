@@ -1,0 +1,24 @@
+GitHub 仓库地址（老师原话为“最好还有 GitHub 仓库地址”，属于选交加分项）
+
+仓库地址：
+https://github.com/xiey4696-netizen/lab-equipment-reservation-system
+
+仓库可见性：Public，所有人无需登录即可查看。
+仓库名称：lab-equipment-reservation-system
+所属账号：xiey4696-netizen
+创建时间：2026-12-28
+
+仓库内容：
+1. 前后端源码、SQL、部署脚本、原型和自动化测试脚本；
+2. 提交材料目录：项目计划书、任务清单、测试材料、答辩 PPT、演示视频、6 份个人实验报告和运行截图；
+3. 项目管理目录：任务清单、总方案、公网地址、钉钉提交清单和提交说明；
+4. 参考资料目录：老师提供的 RuoYi 基线工程、规则文件和学习资料；
+5. GitHub Release 附件：136 MB 完整提交压缩包（超过 GitHub 单文件 100 MB 限制，因此通过 Release 发布）。
+
+公网演示地址：
+https://well-shaved-britney-atmospheric.trycloudflare.com
+
+如后续需要更新仓库，可在已登录 GitHub CLI 的电脑上执行：
+git add .
+git commit -m "chore: update course design deliverables"
+git push origin main

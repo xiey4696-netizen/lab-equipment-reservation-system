@@ -1,0 +1,19 @@
+# =====================================================================
+# 后端镜像（Docker 部署方案使用；需先在 lab-equip 根目录编译出 ruoyi-admin.jar）
+# 构建上下文：lab-equip 根目录
+#   docker build -f deploy/docker/Dockerfile.backend -t lab-equip-backend:1.0 .
+# =====================================================================
+FROM eclipse-temurin:21-jre
+
+ENV TZ=Asia/Shanghai \
+    JAVA_OPTS="-Xms512m -Xmx1g -XX:+UseG1GC -Dfile.encoding=UTF-8"
+
+WORKDIR /app
+RUN mkdir -p /app/config /app/logs /app/uploadPath
+
+COPY ruoyi-vue/ruoyi-admin/target/ruoyi-admin.jar /app/app.jar
+COPY deploy/config/application.yml /app/config/application.yml
+COPY deploy/config/logback.xml /app/config/logback.xml
+
+EXPOSE 8080
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar --spring.profiles.active=prod --spring.config.additional-location=file:/app/config/ --logging.config=/app/config/logback.xml"]

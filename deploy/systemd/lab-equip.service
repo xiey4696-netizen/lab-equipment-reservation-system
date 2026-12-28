@@ -1,0 +1,31 @@
+[Unit]
+Description=Lab Equipment Reservation and Borrow System (RuoYi-Vue Backend)
+Documentation=file:/opt/lab-equip/README.md
+After=network-online.target mysql.service mysqld.service redis.service redis-server.service
+Wants=mysql.service redis.service
+
+[Service]
+Type=simple
+User=labequip
+Group=labequip
+WorkingDirectory=/opt/lab-equip
+# 敏感配置（数据库密码、Redis 密码、Token 密钥等）统一放在 .env，权限 600
+EnvironmentFile=-/opt/lab-equip/config/.env
+Environment=LOG_PATH=/opt/lab-equip/logs
+# 生产启动命令：prod 配置 + 外部配置目录 + 外部日志配置
+ExecStart=/usr/bin/java -Xms512m -Xmx1g -XX:+UseG1GC -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai \
+  -jar /opt/lab-equip/app/ruoyi-admin.jar \
+  --spring.profiles.active=prod \
+  --spring.config.additional-location=file:/opt/lab-equip/config/ \
+  --logging.config=/opt/lab-equip/config/logback.xml
+# 优雅停机（Spring Boot 收到 SIGTERM 返回 143 属正常）
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+LimitNOFILE=65535
+StandardOutput=append:/opt/lab-equip/logs/console.log
+StandardError=append:/opt/lab-equip/logs/console.log
+
+[Install]
+WantedBy=multi-user.target

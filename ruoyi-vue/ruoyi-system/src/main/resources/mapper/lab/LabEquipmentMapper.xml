@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.lab.mapper.LabEquipmentMapper">
+
+    <resultMap type="LabEquipment" id="LabEquipmentResult">
+        <id     property="equipmentId"   column="equipment_id"   />
+        <result property="assetNo"       column="asset_no"       />
+        <result property="equipmentName" column="equipment_name" />
+        <result property="categoryId"    column="category_id"    />
+        <result property="model"         column="model"          />
+        <result property="labId"         column="lab_id"         />
+        <result property="status"        column="status"         />
+        <result property="price"         column="price"          />
+        <result property="purchaseDate"  column="purchase_date"  />
+        <result property="keeper"        column="keeper"         />
+        <result property="delFlag"       column="del_flag"       />
+        <result property="createBy"      column="create_by"      />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"      column="update_by"      />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"        column="remark"         />
+        <result property="categoryName"  column="category_name"  />
+        <result property="labName"       column="lab_name"       />
+    </resultMap>
+
+    <sql id="selectEquipmentVo">
+        select e.equipment_id, e.asset_no, e.equipment_name, e.category_id, e.model, e.lab_id, e.status, e.price,
+               e.purchase_date, e.keeper, e.del_flag, e.create_by, e.create_time, e.update_by, e.update_time, e.remark,
+               c.category_name, l.lab_name
+        from lab_equipment e
+        left join lab_category c on c.category_id = e.category_id
+        left join lab_laboratory l on l.lab_id = e.lab_id
+    </sql>
+
+    <select id="selectEquipmentList" parameterType="LabEquipment" resultMap="LabEquipmentResult">
+        <include refid="selectEquipmentVo"/>
+        <where>
+            e.del_flag = '0'
+            <if test="assetNo != null and assetNo != ''">
+                AND e.asset_no like concat('%', #{assetNo}, '%')
+            </if>
+            <if test="equipmentName != null and equipmentName != ''">
+                AND e.equipment_name like concat('%', #{equipmentName}, '%')
+            </if>
+            <if test="categoryId != null">
+                AND e.category_id = #{categoryId}
+            </if>
+            <if test="labId != null">
+                AND e.lab_id = #{labId}
+            </if>
+            <if test="status != null and status != ''">
+                AND e.status = #{status}
+            </if>
+        </where>
+        order by e.equipment_id asc
+    </select>
+
+    <select id="selectEquipmentById" parameterType="Long" resultMap="LabEquipmentResult">
+        <include refid="selectEquipmentVo"/>
+        where e.equipment_id = #{equipmentId} and e.del_flag = '0'
+    </select>
+
+    <select id="selectEquipmentByAssetNo" parameterType="String" resultMap="LabEquipmentResult">
+        <include refid="selectEquipmentVo"/>
+        where e.asset_no = #{assetNo} limit 1
+    </select>
+
+    <insert id="insertEquipment" parameterType="LabEquipment" useGeneratedKeys="true" keyProperty="equipmentId">
+        insert into lab_equipment (asset_no, equipment_name, category_id, model, lab_id, status, price, purchase_date, keeper,
+                                   del_flag, create_by, create_time, remark)
+        values (#{assetNo}, #{equipmentName}, #{categoryId}, #{model}, #{labId}, ifnull(#{status}, '0'), ifnull(#{price}, 0.00),
+                #{purchaseDate}, #{keeper}, '0', #{createBy}, sysdate(), #{remark})
+    </insert>
+
+    <update id="updateEquipment" parameterType="LabEquipment">
+        update lab_equipment
+        <set>
+            <if test="assetNo != null and assetNo != ''">asset_no = #{assetNo},</if>
+            <if test="equipmentName != null and equipmentName != ''">equipment_name = #{equipmentName},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="labId != null">lab_id = #{labId},</if>
+            <!-- 设备状态由预约/审批/借还/报修/报废等业务流程驱动，台账编辑不允许直接修改状态 -->
+            <if test="price != null">price = #{price},</if>
+            <if test="purchaseDate != null">purchase_date = #{purchaseDate},</if>
+            <if test="keeper != null">keeper = #{keeper},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where equipment_id = #{equipmentId} and del_flag = '0'
+    </update>
+
+    <update id="updateEquipmentStatus">
+        update lab_equipment set status = #{status}, update_time = sysdate()
+        where equipment_id = #{equipmentId} and del_flag = '0'
+    </update>
+
+    <update id="updateEquipmentStatusIfCurrent">
+        update lab_equipment set status = #{toStatus}, update_time = sysdate()
+        where equipment_id = #{equipmentId} and status = #{whereStatus} and del_flag = '0'
+    </update>
+
+    <update id="deleteEquipmentById" parameterType="Long">
+        update lab_equipment set del_flag = '2', update_time = sysdate() where equipment_id = #{equipmentId}
+    </update>
+
+    <update id="deleteEquipmentByIds" parameterType="Long[]">
+        update lab_equipment set del_flag = '2', update_time = sysdate()
+        where equipment_id in
+        <foreach item="equipmentId" collection="array" open="(" separator="," close=")">
+            #{equipmentId}
+        </foreach>
+    </update>
+
+    <select id="countEquipmentByCategoryId" parameterType="Long" resultType="int">
+        select count(*) from lab_equipment where del_flag = '0' and category_id = #{categoryId}
+    </select>
+
+    <select id="countEquipmentByLabId" parameterType="Long" resultType="int">
+        select count(*) from lab_equipment where del_flag = '0' and lab_id = #{labId}
+    </select>
+</mapper>

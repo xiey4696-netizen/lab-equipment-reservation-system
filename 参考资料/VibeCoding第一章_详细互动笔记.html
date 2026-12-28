@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一章 · VibeCoding 初识 ｜ 详细互动笔记</title>
+<style>
+:root{
+  --bg:#0b1020;--bg2:#121a33;--card:#161f3d;--card2:#1c294f;
+  --ink:#eaf0ff;--muted:#9aa8cf;--line:rgba(255,255,255,.09);
+  --c1:#6ee7ff;--c2:#8b7cff;--c3:#ff7ab8;--c4:#ffd166;--ok:#3ddc97;--warn:#ff9f68;
+  --shadow:0 18px 50px rgba(0,0,0,.45);--font:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:radial-gradient(1200px 700px at 80% -10%,#1d2a55 0%,transparent 55%),radial-gradient(900px 600px at -10% 20%,#241a4d 0%,transparent 50%),var(--bg);color:var(--ink);line-height:1.8;overflow-x:hidden}
+a{color:var(--c1);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:14px;padding:0 20px;background:rgba(11,16,32,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:100}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.brand .dot{width:28px;height:28px;border-radius:9px;background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c1));animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand small{font-weight:500;color:var(--muted)}
+.progress-wrap{flex:1;max-width:360px;margin-left:auto}
+.progress{height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:99px;transition:width .2s}
+.progress-txt{font-size:12px;color:var(--muted);text-align:right;margin-top:3px}
+.top-actions{display:flex;gap:7px;align-items:center}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);padding:7px 11px;border-radius:10px;cursor:pointer;font-size:13px;font-family:inherit;white-space:nowrap;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.mobile-menu-btn{display:none}
+.layout{display:grid;grid-template-columns:250px 1fr;max-width:1460px;margin:60px auto 0}
+aside{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;padding:24px 14px;border-right:1px solid var(--line)}
+aside h5{color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:16px 10px 8px}
+nav a{display:flex;align-items:center;gap:9px;padding:7px 11px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:13px;margin-bottom:2px;transition:.2s;border:1px solid transparent;line-height:1.35}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.05);text-decoration:none}
+nav a.active{color:#fff;background:linear-gradient(90deg,rgba(110,231,255,.16),rgba(139,124,255,.05));border-color:rgba(110,231,255,.25)}
+nav a .n{font-size:10px;width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:rgba(255,255,255,.08);flex:none}
+nav a.active .n{background:var(--c1);color:#06122a;font-weight:800}
+nav a.sub{padding-left:34px;font-size:12px}
+main{padding:0 clamp(20px,4vw,56px) 120px;min-width:0}
+section{padding:60px 0 18px;scroll-margin-top:64px;border-bottom:1px solid rgba(255,255,255,.06)}
+section:last-child{border-bottom:none}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--c1);letter-spacing:2px;font-weight:700;margin-bottom:10px}
+.kicker::before{content:"";width:20px;height:2px;background:var(--c1);border-radius:2px}
+h2{font-size:clamp(24px,3.2vw,38px);line-height:1.3;margin-bottom:14px;background:linear-gradient(100deg,#fff 20%,#b9c6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:19px;margin:26px 0 10px;color:#eaf0ff}
+h4{font-size:16px;margin:14px 0 8px}
+p{color:#cdd7f2;margin:10px 0}
+.lead{font-size:16px;color:#dbe4ff;max-width:880px}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow);margin:16px 0}
+.card.flat{box-shadow:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(110,231,255,.12);color:var(--c1);border:1px solid rgba(110,231,255,.25);margin:2px}
+.tag.v{background:rgba(139,124,255,.12);color:#b9acff;border-color:rgba(139,124,255,.3)}
+.tag.p{background:rgba(255,122,184,.12);color:var(--c3);border-color:rgba(255,122,184,.3)}
+.tag.g{background:rgba(61,220,151,.12);color:var(--ok);border-color:rgba(61,220,151,.3)}
+.tag.y{background:rgba(255,209,102,.12);color:var(--c4);border-color:rgba(255,209,102,.3)}
+.tag.w{background:rgba(255,159,104,.12);color:var(--warn);border-color:rgba(255,159,104,.3)}
+.muted{color:var(--muted)}.hl{color:var(--c4);font-weight:700}.hl2{color:var(--c3);font-weight:700}.hlg{color:var(--ok);font-weight:700}
+strong{color:#fff}
+ul,ol{margin:8px 0 8px 22px;color:#cdd7f2}li{margin:5px 0}
+/* hero */
+.hero{min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(36px,5.6vw,70px);line-height:1.14;letter-spacing:-1px;margin:14px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(15px,1.9vw,20px);color:var(--muted);max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.typing{border-left:3px solid var(--c2);padding:13px 16px;background:rgba(139,124,255,.07);border-radius:0 12px 12px 0;font-size:15px;max-width:780px;min-height:54px}
+.scroll-hint{margin-top:40px;color:var(--muted);font-size:13px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+/* stage */
+.stage{position:relative;height:280px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#0e1530,#1b2350);border:1px solid var(--line);display:grid;place-items:center}
+.person{position:absolute;font-size:14px;padding:14px 16px;border-radius:14px;width:190px;text-align:center;transition:.6s;box-shadow:var(--shadow)}
+.p-you{left:7%;background:rgba(110,231,255,.14);border:1px solid var(--c1);top:36%}
+.p-ai{right:7%;background:rgba(255,122,184,.12);border:1px solid var(--c3);top:36%}
+.person b{display:block;font-size:20px;margin-bottom:6px}
+.arrow-flow{position:absolute;width:46%;height:3px;top:50%;left:27%;background:linear-gradient(90deg,var(--c1),var(--c3));border-radius:2px;opacity:.5}
+.codebit{position:absolute;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ok);background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.25);padding:4px 10px;border-radius:8px;opacity:0;transform:scale(.7)}
+.run-btn{position:relative;z-index:3;margin-top:180px;padding:11px 24px;border:none;border-radius:12px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#06122a;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(110,231,255,.3)}
+.run-btn:hover{filter:brightness(1.1)}
+.stage .result{position:absolute;bottom:14px;font-size:13px;color:var(--ok);opacity:0;transition:.4s}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:22px 0}
+@media(max-width:820px){.flow{grid-template-columns:1fr 1fr}}
+.step{position:relative;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:18px 16px;cursor:pointer;transition:.35s;overflow:hidden}
+.step:hover{transform:translateY(-6px);border-color:rgba(110,231,255,.4)}
+.step .num{font-size:32px;font-weight:900;background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h4{font-size:16px;margin:6px 0 8px}.step p{font-size:12px;color:var(--muted);line-height:1.55}
+.step .bar{position:absolute;bottom:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .6s}
+.step.done .bar{width:100%}.step.done{border-color:rgba(110,231,255,.35)}
+.step-panel{margin-top:14px;padding:18px;border-radius:14px;background:rgba(110,231,255,.06);border:1px solid rgba(110,231,255,.18);min-height:76px;font-size:14px}
+/* tuning lab */
+.lab{display:grid;grid-template-columns:1fr 320px;gap:16px;margin:18px 0}
+@media(max-width:820px){.lab{grid-template-columns:1fr}}
+.lab-canvas{background:linear-gradient(135deg,#0e1530,#1b2350);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:300px}
+.lab-canvas svg{width:100%;height:100%;min-height:280px}
+.ctrl{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px}
+.ctrl input[type=range]{width:100%;accent-color:var(--c1);cursor:pointer}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;background:rgba(110,231,255,.06);border-radius:12px;padding:14px;font-size:13px}
+.readout b{display:block;font-family:ui-monospace,Consolas,monospace;font-size:20px;color:var(--c1)}
+.readout .full{grid-column:1/-1}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+.tab{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font-size:13px;font-family:inherit;transition:.2s}
+.tab.active{color:#06122a;background:var(--c1);border-color:var(--c1);font-weight:800}
+.tabpane{display:none;animation:fade .4s}.tabpane.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+/* table */
+.tbl-wrap{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--c1);font-weight:700;background:rgba(110,231,255,.06)}
+tr:hover td{background:rgba(255,255,255,.025)}
+td.toolname{color:#fff;font-weight:700;white-space:nowrap}
+/* accordion */
+.accordion{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:9px;background:var(--card)}
+.acc-head{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:10px}
+.acc-head:hover{background:rgba(255,255,255,.04)}
+.acc-head .badge{font-size:11px;color:var(--muted);font-weight:500;margin-left:auto}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease;padding:0 18px}
+.accordion.open .acc-body{max-height:4200px;padding:0 18px 16px}
+.accordion.open .acc-head .arr{transform:rotate(90deg)}
+.arr{transition:.3s;color:var(--c1);flex:none}
+code{font-family:ui-monospace,Consolas,monospace;background:rgba(110,231,255,.1);color:var(--c1);padding:2px 7px;border-radius:6px;font-size:13px}
+pre{background:#0a0f22;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;margin:10px 0;font-size:13px;color:#cfe6ff;line-height:1.55}
+.code-wrap{position:relative}.code-wrap pre{padding-right:88px}
+.copy-btn{position:absolute;top:8px;right:8px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(110,231,255,.1);color:var(--c1);font-size:12px;cursor:pointer;font-family:inherit}
+.copy-btn:hover{background:rgba(110,231,255,.2)}
+/* note */
+.note{padding:12px 16px;border-radius:10px;background:rgba(139,124,255,.08);border:1px solid rgba(139,124,255,.25);font-size:14px;margin:14px 0}
+.note.warn{border-color:rgba(255,159,104,.35);background:rgba(255,159,104,.08)}
+.note.ok{border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.08)}
+.path-rule{display:flex;gap:12px;align-items:flex-start;background:rgba(255,159,104,.07);border:1px solid rgba(255,159,104,.3);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13px}
+.path-rule .ic{font-size:20px;flex:none}
+.steps{counter-reset:stp;list-style:none;margin:12px 0;padding:0}
+.steps li{position:relative;padding:12px 14px 12px 46px;margin:8px 0;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;font-size:14px;color:#cdd7f2}
+.steps li::before{counter-increment:stp;content:counter(stp);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:8px;background:linear-gradient(120deg,var(--c1),var(--c2));color:#06122a;font-weight:800;font-size:13px;display:grid;place-items:center}
+.tip-inline{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;background:rgba(255,209,102,.14);color:var(--c4);border:1px solid rgba(255,209,102,.3);margin-left:4px}
+.attention{background:rgba(255,122,184,.07);border:1px solid rgba(255,122,184,.3);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13px}
+.good-path{color:var(--ok);font-weight:700}.bad-path{color:var(--c3);font-weight:700}
+/* install timeline */
+.timeline-step{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.timeline-step .dot{width:26px;height:26px;border-radius:50%;background:rgba(110,231,255,.15);border:1px solid var(--c1);display:grid;place-items:center;flex:none;font-size:12px;color:var(--c1);font-weight:800}
+/* config filled */
+.cfg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.cfg{grid-template-columns:1fr}}
+.ph{background:rgba(255,209,102,.18);color:var(--c4);border-radius:4px;padding:1px 5px;cursor:pointer}
+.ph.filled{background:rgba(61,220,151,.15);color:var(--ok)}
+/* scenario */
+.scn-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.scn-grid{grid-template-columns:1fr}}
+.scn{border-radius:16px;padding:20px;border:1px solid var(--line)}
+.scn.good{background:linear-gradient(160deg,rgba(61,220,151,.1),transparent);border-color:rgba(61,220,151,.3)}
+.scn.bad{background:linear-gradient(160deg,rgba(255,159,104,.1),transparent);border-color:rgba(255,159,104,.3)}
+/* mode meter */
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:760px){.modes{grid-template-columns:1fr 1fr}}
+.mode{padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.25s}
+.mode:hover,.mode.on{border-color:var(--c1);background:linear-gradient(160deg,rgba(110,231,255,.12),transparent)}
+.mode b{display:block;font-size:15px}.mode span{font-size:12px;color:var(--muted)}
+.meter{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--ok),var(--c4),var(--warn),var(--c3));transition:width .5s}
+/* prompt */
+.prompt-box{background:#0a0f22;border:1px solid rgba(139,124,255,.35);border-radius:12px;padding:16px;color:#d9e2ff;font-size:13px;line-height:1.75}
+/* quiz */
+.quiz-q{margin:14px 0;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.quiz-q h4{font-size:15px;margin-bottom:10px}
+.opt{display:block;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;cursor:pointer;transition:.2s;background:rgba(255,255,255,.02);font-size:14px}
+.opt:hover{background:rgba(255,255,255,.07)}
+.opt.correct{background:rgba(61,220,151,.16);border-color:var(--ok);color:#bbffdf}
+.opt.wrong{background:rgba(255,122,184,.14);border-color:var(--c3);color:#ffc6e0}
+.quiz-score{margin-top:14px;font-size:17px;font-weight:800;color:var(--c4)}
+details.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+details.summary summary{cursor:pointer;color:var(--c1);font-weight:700}
+details.summary p{margin-top:8px}
+/* flip */
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.flip{perspective:1000px;height:160px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.show .flip-in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);font-size:14px}
+.flip .f{background:linear-gradient(160deg,var(--card),var(--card2))}
+.flip .f small{color:var(--c1);letter-spacing:1px}.flip .f b{font-size:16px;margin-top:8px}
+.flip .b{background:linear-gradient(160deg,#1d3a34,#123028);transform:rotateY(180deg);color:#c9ffe6}
+/* search */
+.search-panel{position:fixed;inset:60px 0 auto 0;z-index:95;background:rgba(11,16,32,.97);border-bottom:1px solid var(--line);padding:18px 22px;transform:translateY(-140%);transition:transform .25s;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.search-panel.open{transform:translateY(0)}
+.search-inner{max-width:900px;margin:0 auto;display:flex;gap:12px}
+.search-inner input{flex:1;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:15px;font-family:inherit;outline:none}
+.search-inner input:focus{border-color:var(--c1)}
+.search-results{max-width:900px;margin:14px auto 0;max-height:50vh;overflow:auto}
+.search-result{display:block;padding:10px 14px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:4px}
+.search-result:hover{background:rgba(110,231,255,.1);color:var(--ink);text-decoration:none}
+.search-result mark{background:var(--c4);color:#111;padding:0 2px;border-radius:3px}
+.search-empty{color:var(--muted);font-size:14px;padding:10px 0}
+/* misc */
+.to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--c1);font-size:18px;cursor:pointer;z-index:90;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow)}
+.to-top.show{opacity:1;pointer-events:auto}.to-top:hover{transform:translateY(-3px)}
+body.focus-mode aside{opacity:.25;transition:opacity .3s}body.focus-mode aside:hover{opacity:1}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:4px}
+.foot{padding:46px 0 20px;color:var(--muted);font-size:13px;text-align:center}
+.toc-note{font-size:12px;color:var(--muted);padding:0 10px}
+/* light theme */
+body.light{--bg:#f5f3ee;--bg2:#ffffff;--card:#ffffff;--card2:#f0eee8;--ink:#182033;--muted:#5c6477;--line:rgba(20,28,45,.12);background:radial-gradient(1200px 700px at 85% -10%,#e7e3f7 0%,transparent 55%),radial-gradient(900px 600px at -10% 20%,#e3eef5 0%,transparent 50%),var(--bg)}
+body.light .topbar{background:rgba(245,243,238,.9)}
+body.light .hero h1 em{background:linear-gradient(100deg,#0e7490,#6d28d9 55%,#be185d);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light h2{background:linear-gradient(100deg,#1f2937,#4c1d95);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light strong{color:#111827}
+body.light .card,body.light .step,body.light .quiz-q,body.light details.summary,body.light .accordion,body.light .flip,body.light .ctrl{background:linear-gradient(160deg,#fff,#f5f4f0)}
+body.light .stage,body.light .lab-canvas{background:linear-gradient(135deg,#e8eef7,#dfe7f3)}
+body.light .person{color:#111827}
+body.light .codebit,body.light .step-panel{color:#0f766e}
+body.light .prompt-box,body.light pre{background:#1f2433;color:#e5e7eb}
+body.light .btn-ghost:hover{background:rgba(20,28,45,.08)}
+body.light .ph{color:#8a5a00}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{position:fixed;left:0;top:60px;bottom:0;z-index:99;background:var(--bg2);transform:translateX(-105%);transition:transform .25s;box-shadow:20px 0 50px rgba(0,0,0,.3)}
+  aside.open{transform:translateX(0)}
+  .mobile-menu-btn{display:inline-block}
+  .topbar{gap:8px;padding:0 14px}.brand small{display:none}
+  .progress-wrap{max-width:none}.progress-txt{display:none}
+  .top-actions .btn-ghost{font-size:12px;padding:6px 9px}
+}
+@media print{
+  .topbar,aside,.to-top,.search-panel,.btn-ghost,.run-btn,.scroll-hint,.copy-btn{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .layout{display:block;margin:0}main{padding:0}
+  section{page-break-inside:avoid;border-color:#ccc}
+  h2{color:#000!important;background:none!important;-webkit-text-fill-color:#000!important}
+  .card,.step,.quiz-q{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="btn-ghost mobile-menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+  <div class="brand"><span class="dot"></span> VibeCoding <small>第一章 · 详细互动笔记（PDF 讲义完整复现）</small></div>
+  <div class="progress-wrap"><div class="progress"><i id="bar"></i></div><div class="progress-txt"><span id="pct">0</span>% 已阅读 · VibeCoding 初识</div></div>
+  <div class="top-actions">
+    <button class="btn-ghost" id="searchBtn">🔍 搜索</button>
+    <button class="btn-ghost" id="focusBtn">🎯 专注</button>
+    <button class="btn-ghost" id="themeBtn">🌙 主题</button>
+    <button class="btn-ghost" id="autoBtn">▶ 自动播放</button>
+  </div>
+</div>
+<div class="search-panel" id="searchPanel" role="dialog" aria-label="全文搜索">
+  <div class="search-inner"><input type="search" id="searchInput" placeholder="搜索讲义内容，如：上下文、API_KEY、权限模式、config…" autocomplete="off"><button class="btn-ghost" id="searchClose">关闭 Esc</button></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词搜索全文，点击结果跳转。</div></div>
+</div>
+<div class="layout">
+<aside>
+  <h5>讲义目录</h5>
+  <nav id="nav">
+    <a href="#s0" class="active"><span class="n">00</span>封面</a>
+    <a href="#s1"><span class="n">01</span>1. VibeCoding 介绍</a>
+    <a href="#s1b" class="sub">· 边界的界定</a>
+    <a href="#s2"><span class="n">02</span>2. AI 编程工具生态</a>
+    <a href="#s2a" class="sub">· 2.1 生态全景</a>
+    <a href="#s2b" class="sub">· 2.2 人群与优缺点</a>
+    <a href="#s3"><span class="n">03</span>3.1 环境介绍</a>
+    <a href="#s4"><span class="n">04</span>3.2.1 Git 安装</a>
+    <a href="#s5"><span class="n">05</span>3.2.2 NodeJS 安装</a>
+    <a href="#s6"><span class="n">06</span>3.2.3 大模型准备</a>
+    <a href="#s7"><span class="n">07</span>3.3.1 安装配置</a>
+    <a href="#s8"><span class="n">08</span>3.3.2 CC-Switch</a>
+    <a href="#s9"><span class="n">09</span>3.4 初体验 · 消消乐</a>
+    <a href="#s10"><span class="n">10</span>3.4.2 常见模式</a>
+    <a href="#s11"><span class="n">11</span>3.4.3 常见命令</a>
+    <a href="#s12"><span class="n">12</span>章末小测</a>
+  </nav>
+  <h5>提示</h5>
+  <p class="toc-note">点卡片交互、拖滑块、展开步骤、复制命令、完成小测。Ctrl+F 搜索，← → 翻章。内容按 PDF 讲义 31 页完整复现。</p>
+</aside>
+
+<main>
+<!-- 00 封面 -->
+<section id="s0" class="hero">
+  <div class="kicker">第一章 · VibeCoding 初识 · PDF 讲义完整版</div>
+  <h1>你以为编程要先<em>学语法</em>？<br>其实写代码变成了<em>说话</em>。</h1>
+  <p class="sub">这一章从概念到工具，从环境搭建到第一个游戏，把 VibeCoding 完整走一遍。所有内容依据 31 页 PDF 讲义逐条整理，细节一致。</p>
+  <div class="chips"><span class="tag">Andrej Karpathy（安德烈·卡帕西）</span><span class="tag v">2025 年 2 月提出</span><span class="tag p">氛围编程</span><span class="tag g">自然语言驱动</span><span class="tag y">31 页讲义完整复现</span></div>
+  <div class="typing" id="hookText">你先别急着打开代码编辑器。先把你想做的事，用一句话说出来——</div>
+  <div class="scroll-hint">↓ 向下滚动，开始学习</div>
+</section>
+
+<!-- 01 介绍 -->
+<section id="s1" class="reveal">
+  <div class="kicker">1. VibeCoding 介绍</div>
+  <h2>什么是 VibeCoding（氛围编程）？</h2>
+  <p class="lead">Vibe Coding（氛围编程）是 <span class="hl">2025 年 2 月</span>由 <span class="hl2">Andrej Karpathy（安德烈·卡帕西）</span> 提出的 AI 辅助编程风格 —— 用自然语言描述“想要什么”，让 AI 写代码，开发者主要靠“运行起来对不对”来验证，而不是逐行读懂代码。它与普通“AI 辅助编程”的区别，在于开发者对代码的参与和审查程度。</p>
+
+  <div class="card">
+    <h3>🎬 3 秒实验：你说话 → AI 写代码 → 运行看效果</h3>
+    <div class="stage" id="stage">
+      <div class="arrow-flow"></div>
+      <div class="person p-you"><b>🧑 你</b>“帮我做个登录页面，蓝白色，能跳转”</div>
+      <div class="person p-ai"><b>🤖 AI</b>理解需求 → 生成代码</div>
+      <div class="codebit" id="cb1" style="left:30%;top:22%">const login = () =&gt; {…}</div>
+      <div class="codebit" id="cb2" style="right:30%;top:28%">&lt;Button color="blue"&gt;</div>
+      <div class="codebit" id="cb3" style="left:44%;top:64%">npm run dev ✓</div>
+      <div class="result" id="result">✅ 页面跑起来了！你没写一行代码。</div>
+    </div>
+    <button class="run-btn" id="runBtn">▶ 运行这个实验</button>
+  </div>
+
+  <h3>与传统编码的对比 · 四步工作流</h3>
+  <div class="flow" id="flow">
+    <div class="step" data-i="0"><div class="num">1</div><h4>描述需求</h4><p>用自然语言说明“想要什么”，包括代码风格、语气、用户体验等，不必急于写代码。</p><div class="bar"></div></div>
+    <div class="step" data-i="1"><div class="num">2</div><h4>AI 生成/修改代码</h4><p>AI 根据描述生成代码，关键在于“接受建议”——不必逐行深究内部逻辑，拿来用即可。</p><div class="bar"></div></div>
+    <div class="step" data-i="2"><div class="num">3</div><h4>运行验证</h4><p>把代码跑起来看行为、看效果是否符合预期，而不是靠读代码判断对错。</p><div class="bar"></div></div>
+    <div class="step" data-i="3"><div class="num">4</div><h4>反馈循环</h4><p>效果不满意或报错，把错误症状或期望结果再次用自然语言描述给 AI，让它继续修改，如此迭代直到完成。</p><div class="bar"></div></div>
+  </div>
+  <div class="step-panel" id="stepPanel">👆 点击上方任一卡片，展开该步骤的详细讲解。</div>
+
+  <h3 id="s1b">🎉 边界的界定（讲义原文）</h3>
+  <div class="note warn" style="font-size:16px">如果 LLM 写了每一行代码，但你<strong>全部审查、测试并理解了</strong>——那<strong>不算</strong> vibe coding，只是把 LLM 当打字助手。区别不在于“用没用 AI”，而在于<strong>开发者是否脱离了对代码的理解</strong>。</div>
+</section>
+
+<!-- 02 工具生态 -->
+<section id="s2" class="reveal">
+  <div class="kicker">2. AI 编程工具生态</div>
+  <p class="lead">2021 年 GitHub Copilot 发布，开创了“AI 编程助手”赛道；2023 年起 Cursor 等 AI 原生 IDE 兴起；2025 年 Andrej Karpathy 提出 Vibe Coding 后，AI 编程工具全面向“Agent 化”演进——从“帮你补全代码”升级为“帮你完成任务”。</p>
+  <p>到 <strong>2026 年</strong>，主流 AI 编程工具已形成 <span class="hl">IDE 内嵌、终端 Agent、云端 Agent、国产 AI IDE</span> 四大流派，选择工具是开发者进入 Vibe Coding 的第一步。</p>
+
+  <h3 id="s2a">2.1 AI 编程生态全景 · 演进三阶段</h3>
+  <div class="card">
+    <div class="tabs" id="evoTabs">
+      <button class="tab active" data-t="0">① 补全时代 2021—2024</button>
+      <button class="tab" data-t="1">② 对话时代 2023—2025</button>
+      <button class="tab" data-t="2">③ Agent 时代 2025 至今</button>
+    </div>
+    <div class="tabpane active" data-p="0"><p><strong>补全时代（2021—2024）：</strong>Copilot、通义灵码/QoderCN、MarsCode、Cline 等 AI 插件，可以根据上下文预测补全代码，开发者仍需逐行编写与审查。</p></div>
+    <div class="tabpane" data-p="1"><p><strong>对话时代（2023—2025）：</strong>Cursor、Windsurf、Trae、CodeBuddy、Qoder 等 AI 原生 IDE 兴起，支持自然语言对话、多文件修改与代码重构。</p></div>
+    <div class="tabpane" data-p="2"><p><strong>Agent 时代（2025 至今）：</strong>Vibe Coding 提出后，Claude Code、Codex、OpenCode 等 Agent 工具能自主完成“理解需求 → 编写代码 → 运行验证 → 迭代修复”的完整闭环。</p></div>
+  </div>
+
+  <div class="grid2" style="margin:16px 0">
+    <div class="card flat"><h4>市场规模</h4><p>据 IDC、QYResearch 统计，2025 年中国 AI 编程工具市场规模约 <span class="hl">24.5 亿元</span>，同比增长 <span class="hl">187.3%</span>。</p></div>
+    <div class="card flat"><h4>使用率调研</h4><p>2026 年 JetBrains 对全球 1.5 万名开发者调研显示：<span class="hl2">Claude Code 使用率 39%</span>，超越 GitHub Copilot（21%）与 Cursor（12%），成为使用率最高的 AI 编程工具。</p>
+      <div class="meter"><i style="width:39%"></i></div><p class="muted" style="font-size:12px">Claude Code 39% · Copilot 21% · Cursor 12%（点下方按钮看数值动画）</p><button class="btn-ghost" id="chartBtn">▶ 播放数据动画</button></div>
+  </div>
+
+  <h3 id="s2b">2.2 适用人群与优缺点（讲义原表完整复现）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>工具</th><th>适用人群</th><th>优点</th><th>缺点</th></tr></thead>
+    <tbody>
+      <tr><td class="toolname">Copilot / 通义灵码 / QoderCN</td><td>VS Code/JetBrains 主流开发者、企业研发团队、AI 编程初学者</td><td>生态最成熟、用户基数最大；企业合规（IP 赔偿、审计日志）最完善；行级补全体验成熟稳定</td><td>偏向行级补全与对话式交互，自主执行复杂 Agent 任务的能力较弱；处理超大型多文件重构时略显吃力；官方订阅在企业级规模下成本不低</td></tr>
+      <tr><td class="toolname">Cursor</td><td>追求极致 AI 原生 IDE 体验的专业开发者、Vibe Coding 深度用户</td><td>Agent 模式跨文件修改/重构能力强；代码库索引精准；多模型可选；交互体验标杆</td><td>订阅费用较高（Pro 约 20 美元/月），重度使用成本高；闭源生态，锁定在自身 IDE 内；对新手有学习曲线；无法完美兼容所有 VS Code 原生插件</td></tr>
+      <tr><td class="toolname">CodeBuddy</td><td>腾讯云生态与微信小程序开发者、需要“需求→设计→研发→部署”全流程的团队</td><td>全流程 AI 一体化；插件/IDE/CLI 三形态齐全；Craft Agent 协同开发；深度整合腾讯云与微信小程序生态</td><td>起步晚于国际主流，Agent 生态与第三方工具链仍在完善中；对非腾讯生态（如阿里云、字节生态）的用户吸引力一般</td></tr>
+      <tr><td class="toolname">Trae</td><td>国内开发者、Vibe Coding 入门者、中小项目快速原型与课程学习用户</td><td>免费且中文原生；内置豆包/DeepSeek/Claude 等多模型切换；国内 AI IDE 市占率第一（约 41%）；Builder/SOLO 模式可自主开发</td><td>生态与插件市场远弱于 VS Code 系；企业级/超大代码库能力仍在追赶；国际版与国内版功能存在差异（国内版受限较多）</td></tr>
+      <tr><td class="toolname">Qoder</td><td>全球开发者、需要 Agentic 编程与超强上下文（一次检索约 10 万个代码文件）的复杂项目团队</td><td>上下文工程能力强；集成全球顶级编程模型；CLI/IDE/云端多形态；免费+BYOK 社区版；与通义灵码（Qoder CN）同源联动</td><td>发布最晚，生态仍在构建中；与 Qoder CN/通义灵码的品牌关系容易混淆（导致用户认知混乱）；国内用户更熟悉旧品牌</td></tr>
+      <tr><td class="toolname">Claude Code</td><td>终端重度用户、专业工程师、需要复杂任务编排（多文件修改、长任务）的团队</td><td>Agent 能力标杆（2026-08 调研使用率 39% 居首）；subagent 并行编排、CLAUDE.md 长期记忆、Plan 模式；终端原生、与 Git/Shell 无缝配合</td><td>按量计费，重度使用每月约 20-100 美元，成本高昂；对新手有门槛，需要熟悉 CLI 操作；官方渠道依赖 Claude 模型，国内直连不便（但可通过配置国内 API 代理解决）</td></tr>
+      <tr><td class="toolname">Codex</td><td>OpenAI/ChatGPT 生态深度用户、需要云端并行多任务 Agent 的团队</td><td>与 ChatGPT 账号联动；云端 Agent 可并行处理多任务；CLI/IDE/Web 三形态；GPT-5-Codex 等模型持续升级；被 Gartner 2026 魔力象限评为领导者</td><td>需 ChatGPT 订阅（Pro/Team/Enterprise），门槛较高；云端任务对隐私敏感项目有顾虑；模型调用成本较高；官方渠道国内直连不便（同样可通过 API 代理解决）</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 03 环境介绍 -->
+<section id="s3" class="reveal">
+  <div class="kicker">3. ClaudeCode 安装与配置 · 3.1 环境介绍</div>
+  <h2>准备项目开发的基础环境</h2>
+  <p class="lead">要想基于 AI 智能体，将想法快速落地实现，需要在自己电脑上准备项目开发的基础环境。<strong>Claude Code 是全球领先的编程智能体，也是市场占有率最高的智能体之一</strong>。本课程将全程基于 ClaudeCode 进行项目的设计、开发、测试。</p>
+  <div class="note warn"><strong>依赖关系：</strong>ClaudeCode 运行时依赖 <span class="hl">NodeJS</span>、<span class="hl">Git</span> 环境，所以在安装 ClaudeCode 之前，需要先安装这两项。</div>
+  <div class="path-rule"><span class="ic">🧭</span><div><b>安装总顺序：</b>Git → Node.js → 大模型 API_KEY → ClaudeCode → CC-Switch。<br><b>路径规则：</b>所有软件放在<strong>没有中文、不带空格</strong>的独立目录下（如 D 盘 develop 文件夹，里面再分别建 git、node 子文件夹）。</div></div>
+</section>
+
+<!-- 04 Git -->
+<section id="s4" class="reveal">
+  <div class="kicker">3.2 前置环境 · 3.2.1 Git 安装</div>
+  <h2>先装 Git（代码管理）</h2>
+  <div class="card flat"><p><strong>软件介绍：</strong>git 是用来进行代码管理的，claudecode 也依赖 git 的代码管理功能。如果 git 没有安装，claudecode 无法正常运行。</p><p><strong>下载地址：</strong><a href="https://git-scm.com" target="_blank" rel="noopener">https://git-scm.com</a>，在提供的资料文件夹中也有提供，直接使用即可。</p></div>
+  <h3>安装与验证（讲义步骤）</h3>
+  <ol class="steps">
+    <li><b>傻瓜式安装：</b>直接点击下一步即可。建议把所有软件都放在一个<strong>没有中文、不带空格</strong>的目录下，比如在 D 盘创建 <code>develop</code> 文件夹，再在其中新建 <code>git</code> 文件夹，git 安装到此文件夹。</li>
+    <li><b>打开命令行：</b>安装完毕后，同时按下键盘 <code>Windows + R</code>，调出运行窗口，输入 <code>cmd</code>，打开命令行。</li>
+    <li><b>验证：</b>输入 <code>git --version</code>，只要在命令行中能输出 git 的版本号，就说明 git 已经成功安装好了。</li>
+  </ol>
+</section>
+
+<!-- 05 Node -->
+<section id="s5" class="reveal">
+  <div class="kicker">3.2 前置环境 · 3.2.2 NodeJS 安装</div>
+  <h2>安装 Node.js（运行环境）</h2>
+  <div class="card flat"><p><strong>软件介绍：</strong>Nodejs 是 claudecode 的依赖环境。可以这样理解：玩游戏前要先确认 Windows 操作系统正常，否则游戏无法安装；claudecode 依赖 nodejs 才能运行，所以想运行 claudecode，必须先安装 Node.js 环境。</p><p><strong>下载地址：</strong><a href="https://nodejs.org/zh-cn" target="_blank" rel="noopener">https://nodejs.org/zh-cn</a>，资料文件夹中也有提供。</p></div>
+  <h3>选择版本（讲义原文）</h3>
+  <ul><li><code>x64</code>：一般是 Windows 64 位操作系统【基本上选的就是这个版本】</li><li><code>x86</code>：一般是 Windows 32 位操作系统（从 Win11 开始已无 32 位版本，32 位安装包已不支持下载）</li><li><code>arm64</code>：给搭载 ARM 架构 CPU 使用，而不是普通 Intel/AMD 的 x86/x64 电脑</li></ul>
+  <h3>安装步骤（讲义 1—5 步，点击展开细节）</h3>
+  <div id="accNode">
+    <div class="accordion"><div class="acc-head"><span>1—2. 双击 msi，勾选接受，选无中文无空格目录</span><span class="badge">develop 里新建 node 文件夹</span><span class="arr">▸</span></div><div class="acc-body"><p>傻瓜式安装直接点下一步。先在 develop 文件夹中新建 <code>node</code> 文件夹，把 nodejs 安装到此文件夹中。选择安装到一个<strong>没有中文、不带空格</strong>的目录下。</p></div></div>
+    <div class="accordion"><div class="acc-head"><span>3—4. Next 到底，验证环境变量</span><span class="badge">node -v</span><span class="arr">▸</span></div><div class="acc-body"><p>点击 Next，下一步下一步安装即可。NodeJS 安装完毕后会自动配置好环境变量，通过以下命令验证：</p><pre>node -v</pre><div class="attention">注：如果 node 或 npm 命令无法执行，检查 npm 的环境变量（重开 cmd 再试）。</div></div></div>
+    <div class="accordion"><div class="acc-head"><span>5. 修改 NodeJS 配置信息（镜像 + 全局路径）</span><span class="badge">讲义要点</span><span class="arr">▸</span></div><div class="acc-body"><p>默认镜像下载地址从国外网站下载，速度较慢，调整为国内（加速软件包下载安装）：</p><pre>npm config set registry https://registry.npmmirror.com</pre><p>修改 nodejs 的全局安装路径：如果安装时没有修改路径，默认安装到 C 盘。把 npm 后续下载的工具放到 D 盘 nodejs 文件夹中，不占用 C 盘空间：</p><pre>npm config set prefix "D:\develop\NodeJS"</pre></div></div>
+  </div>
+</section>
+
+<!-- 06 大模型 -->
+<section id="s6" class="reveal">
+  <div class="kicker">3.2.3 AI 大模型准备</div>
+  <h2>给智能体接上 AI 大模型</h2>
+  <p class="lead">要使用 ClaudeCode 这类智能体帮我们开发项目、完成日常工作，就需要在智能体中<strong>集成 AI 大模型</strong>。常见两种方式：</p>
+  <div class="grid2">
+    <div class="card"><h4>本地部署大模型</h4><p><span class="tag g">优点</span> 不需要额外付费</p><p><span class="tag w">缺点</span> 对本地电脑性能要求极高；部署的参数量小的模型，能力相对较弱</p></div>
+    <div class="card"><h4>使用云端大模型 ✓ 本课程采用</h4><p><span class="tag g">优点</span> 不需要自己部署，能力很强</p><p><span class="tag w">缺点</span> 需要按 token 用量付费，或根据模型提供商政策包月 codingplan</p></div>
+  </div>
+  <p>模型提供商很多：<strong>DeepSeek、智谱 GLM、小米 Mimo、月之暗面 Kimi</strong>；大模型平台：<strong>阿里云百炼、硅基流动、百度千帆、字节火山引擎</strong>等。本课程选用最常见、性能优秀的 <span class="hl2">DeepSeek</span>。</p>
+  <div class="accordion" style="margin-top:16px"><div class="acc-head"><span>DeepSeek 注册 / 充值 / 创建 API_KEY（讲义 1—3 步）</span><span class="badge">deepseek.com</span><span class="arr">▸</span></div>
+    <div class="acc-body">
+      <p><strong>官方网站：</strong><a href="https://www.deepseek.com/" target="_blank" rel="noopener">https://www.deepseek.com/</a></p>
+      <ol class="steps">
+        <li><b>注册账号。</b></li>
+        <li><b>充值：</b>登录进入 DeepSeek 开放平台后，左侧菜单栏找到“充值”，点击后在右侧进行账号充值（这里可以先充值 10 元）。</li>
+        <li><b>准备 API_KEY：</b>输入本次创建的 API_KEY 的名字（后续如果自己的 API_KEY 泄露了，可以删除后重新创建一个）。</li>
+        <li><b>复制保存：</b>创建完 API_KEY 后，记得将其复制并保存起来（后面要使用）——后续在这个管理界面中将<strong>再也看不到</strong>这个 API_KEY 了。</li>
+      </ol>
+      <p><strong>官方文档：</strong><a href="https://api-docs.deepseek.com/zh-cn/" target="_blank" rel="noopener">https://api-docs.deepseek.com/zh-cn/</a></p>
+      <div class="note ok">最新的 DeepSeek 模型名为 <code>deepseek-flash</code>，该模型不仅支持文本，还支持图片识别。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 安装配置 -->
+<section id="s7" class="reveal">
+  <div class="kicker">3.3 ClaudeCode 安装 · 3.3.1 安装配置</div>
+  <h2>安装并启动 ClaudeCode</h2>
+  <p class="lead"><strong>软件介绍：</strong>利用 AI 大模型生成代码的编程智能体。</p>
+  <ol class="steps">
+    <li><b>以管理员身份运行 cmd：</b>点击开始菜单，输入 <code>cmd</code>，选择右侧的“以管理员身份运行”。</li>
+    <li><b>安装 ClaudeCode：</b>输入命令 <code>npm install -g @anthropic-ai/claude-code</code></li>
+    <li><b>确认安装成功：</b>执行 <code>claude -v</code>，只要能查看到版本号，就说明已经安装好了。</li>
+    <li><b>启动 ClaudeCode：</b>在命令行输入 <code>claude</code> 回车即可启动。如果出现报错，请检查 git 是否安装成功。</li>
+  </ol>
+  <div class="code-wrap"><pre>npm install -g @anthropic-ai/claude-code
+claude -v
+claude</pre><button class="copy-btn">复制</button></div>
+
+  <h3>常见报错处理：无法连接 Anthropic services（讲义原文）</h3>
+  <div class="accordion"><div class="acc-head"><span>看到启动图标但有红色报错：Failed to connect to api.anthropic.com</span><span class="badge">跳过新手引导</span><span class="arr">▸</span></div>
+    <div class="acc-body">
+      <p>翻译：无法连接官方的服务。因为 claudecode 屏蔽了国内的 IP，在新手引导时期会检测 IP，需要跳过新手引导，后续使用不受影响。</p>
+      <ol class="steps">
+        <li><b>打开用户目录</b>，找到 <code>.claude.json</code> 文件（例如 <code>C:\Users\Lenovo\.claude.json</code>，Lenovo 是电脑名）。</li>
+        <li><b>用记事本打开</b>（没有就新建），末尾添加新设置选项 <code>"hasCompletedOnboarding": true</code>，表示跳过新用户引导流程。</li>
+        <li><b>找到用户目录下的 <code>.claude</code> 文件夹</b>（如 <code>C:\Users\Lenovo\.claude\</code>），打开里面的 <code>settings.json</code>（没有就新建）。</li>
+        <li><b>把下面内容粘贴进去</b>，再启动 ClaudeCode。</li>
+      </ol>
+      <div class="code-wrap"><pre>{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
+    "ANTHROPIC_AUTH_TOKEN": "sk-95f8783d49fc412fb78d3xxxxxxxxxxxxxxxxx",
+    "API_TIMEOUT_MS": "3000000",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "ANTHROPIC_MODEL": "deepseek-flash",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-flash",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash"
+  }
+}</pre><button class="copy-btn">复制</button></div>
+      <p class="muted" style="font-size:12px">注意：ANTHROPIC_AUTH_TOKEN 对应的值就是前面申请的 DeepSeek API_KEY，<strong>须替换成自己的</strong>。</p>
+      <h4>配置项解读（点击每项查看）</h4>
+      <div class="grid2" id="cfgCards">
+        <div class="card flat cfg-item" data-tip="大模型访问地址"><b>ANTHROPIC_BASE_URL</b><p class="muted">大模型访问地址</p></div>
+        <div class="card flat cfg-item" data-tip="注册大模型时保存的 API_KEY"><b>ANTHROPIC_AUTH_TOKEN</b><p class="muted">身份凭证</p></div>
+        <div class="card flat cfg-item" data-tip="单位毫秒，超时时间"><b>API_TIMEOUT_MS</b><p class="muted">超时时间</p></div>
+        <div class="card flat cfg-item" data-tip="是否禁用非必要网络流量，1 为禁用；如检查更新、匿名使用统计等"><b>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC</b><p class="muted">禁用非必要流量</p></div>
+        <div class="card flat cfg-item" data-tip="默认选择的模型"><b>ANTHROPIC_MODEL</b><p class="muted">默认模型</p></div>
+        <div class="card flat cfg-item" data-tip="推理任务选择的模型：复杂任务、深度思考，如编码、分析"><b>ANTHROPIC_DEFAULT_SONNET_MODEL</b><p class="muted">推理任务模型</p></div>
+        <div class="card flat cfg-item" data-tip="高端复杂任务选择的模型，如架构设计"><b>ANTHROPIC_DEFAULT_OPUS_MODEL</b><p class="muted">高端复杂任务模型</p></div>
+        <div class="card flat cfg-item" data-tip="轻量级任务选择的模型：延迟低，如自动补全、简单编辑"><b>ANTHROPIC_DEFAULT_HAIKU_MODEL</b><p class="muted">轻量级任务模型</p></div>
+      </div>
+      <p class="note" id="cfgNote">点上面的配置项卡片查看解释。</p>
+      <p>再次启动 ClaudeCode：按上下箭头移动光标选择 <code>yes</code>，信任这个文件夹；即可看到 ClaudeCode 已跟大模型对接完毕，底层依赖的大模型就是配置的 deepseek。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 CC-Switch -->
+<section id="s8" class="reveal">
+  <div class="kicker">3.3.2 CC-Switch</div>
+  <h2>用 CC-Switch 灵活切换模型</h2>
+  <p class="lead"><strong>CC Switch</strong> 是一款跨平台桌面应用，专为使用 AI 工具的开发者设计。它帮助你统一管理 Claude Code、Claude Desktop、Codex、Gemini CLI、OpenCode、OpenClaw 和 Hermes 等 AI 应用的模型供应商配置，配置完毕后可以按需灵活切换模型。</p>
+  <p><strong>下载地址：</strong><a href="https://github.com/farion1231/cc-switch/releases" target="_blank" rel="noopener">https://github.com/farion1231/cc-switch/releases</a>（安装包在资料中已提供）。</p>
+  <h3>配置步骤（点击展开）</h3>
+  <div id="accCC">
+    <div class="accordion"><div class="acc-head"><span>1. 选择模型供应商</span><span class="arr">▸</span></div><div class="acc-body"><p>打开 CC-Switch，在模型列表中选择要配置的供应商。</p></div></div>
+    <div class="accordion"><div class="acc-head"><span>2. 填写 API_KEY，配置使用的模型</span><span class="badge">deepseek-flash</span><span class="arr">▸</span></div><div class="acc-body"><p>填写 API_KEY，并配置使用的模型（<code>deepseek-flash</code> 为最新的 DeepSeek 官方模型名）。</p></div></div>
+    <div class="accordion"><div class="acc-head"><span>3. 点击“启动”按钮</span><span class="arr">▸</span></div><div class="acc-body"><p>配置完毕后，点击模型列表中的“启动”按钮，此时 ClaudeCode 就会使用配置的 DeepSeek 模型。</p></div></div>
+    <div class="accordion"><div class="acc-head"><span>4. 切换其他模型（mimo-v2.5 / minimax / GLM 等）</span><span class="arr">▸</span></div><div class="acc-body"><p>按相同方式配置即可（配置前需到对应官方开通账号、充值、申请 API_KEY），配置完毕后在模型列表页启动即可。这样就能通过 CC-Switch 灵活切换模型了。</p></div></div>
+  </div>
+</section>
+
+<!-- 09 初体验 -->
+<section id="s9" class="reveal">
+  <div class="kicker">3.4 ClaudeCode 初体验 · 3.4.1 体验</div>
+  <h2>第一个应用：水果消消乐</h2>
+  <p class="lead">接下来通过 ClaudeCode 开发第一个应用程序——<strong>水果消消乐游戏</strong>。讲义提示词原文如下：</p>
+  <div class="prompt-box">请帮我开发一个水果消消乐（三消）网页游戏，要求如下：<br>
+  1. 纯前端实现，所有代码放在一个 HTML 文件里（内嵌 CSS 和 JavaScript），双击就能在浏览器打开玩，不依赖任何外部库和网络；<br>
+  2. 10×10 棋盘，用 6 种水果（emoji：🍎🍊🍇🍓🍉🍒）表示，开局随机填充；<br>
+  3. 当棋盘上没有任何可消除的交换时，提示“没有可用步数”并自动重新洗牌；<br>
+  4. 界面：顶部计分板显示当前得分和剩余步数（初始 30 步），消除时水果有简单的放大消失动画和得分飘字，整体配色鲜艳活泼；<br>
+  5. 有不清楚的地方，可以直接和我确认。</div>
+  <div style="margin:14px 0"><button class="btn-ghost" id="copyPrompt">📋 复制完整提示词</button></div>
+  <div class="note ok"><strong>操作步骤：</strong>直接创建一个目录 <code>VibeCoding 演示</code>，然后在该目录下打开 <code>claude</code>，输入上述提示词。执行完毕后，如果哪里不满足需求，可以继续与 Claude 交互让它调整。调整完毕后打开目录中的 HTML 页面双击，就能在浏览器里玩游戏了。</div>
+</section>
+
+<!-- 10 模式 -->
+<section id="s10" class="reveal">
+  <div class="kicker">3.4.2 常见模式（权限模式 Permission Modes）</div>
+  <h2>四种权限模式：从最谨慎到最放手</h2>
+  <p class="lead">四种模式的区别在于权限不同，即 <strong>AI 执行操作时是否需要你手动确认</strong>。可以理解为从“最谨慎”到“最放手”的梯度，选择哪个取决于当前任务的敏感程度和你的信任度。</p>
+  <div class="modes" id="modes">
+    <div class="mode" data-i="0" data-tip="不确定 / 怕出事时用：每一步 AI 操作都要你手动确认，最安全。"><b>Manual Mode</b><span>最谨慎 · 怕出事</span></div>
+    <div class="mode" data-i="1" data-tip="日常写代码、想少点弹窗时用：自动接受编辑，减少确认。"><b>Accept Edits</b><span>日常开发 · 少弹窗</span></div>
+    <div class="mode" data-i="2" data-tip="只想让 AI 看看、先别动手时用：只读不改，先出方案。"><b>Plan Mode</b><span>只看 · 先别动手</span></div>
+    <div class="mode" data-i="3" data-tip="任务很长、信任 AI 大方向时用；但别在敏感环境里用。"><b>Auto Mode</b><span>最放手 · 长任务</span></div>
+  </div>
+  <div class="meter"><i id="modeMeter" style="width:0%"></i></div>
+  <p class="note" id="modeNote">点上面的模式卡片，看它适合什么场景。</p>
+  <div class="note warn">切换方式：按下 <code>Shift + Tab</code> 即可切换模式。</div>
+</section>
+
+<!-- 11 命令 -->
+<section id="s11" class="reveal">
+  <div class="kicker">3.4.3 常见命令</div>
+  <h2>常用命令一览</h2>
+  <p class="lead">进入 Claude 之后输入 <code>/xxxx</code>，这些命令都以 <code>/</code> 开头，否则 ClaudeCode 会认为你输入的是提示词。讲义原表完整复现：</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>命令</th><th>作用</th><th>使用场景</th></tr></thead>
+    <tbody>
+      <tr><td class="toolname">/help</td><td>显示帮助信息</td><td>忘记命令时查看</td></tr>
+      <tr><td class="toolname">/model</td><td>查看/切换当前模型（高/中/低档）</td><td>我们设置的模型都是一样的，暂时没用</td></tr>
+      <tr><td class="toolname">/clear</td><td>完全清空当前对话</td><td>开始全新的任务时</td></tr>
+      <tr><td class="toolname">/btw</td><td>该命令下的对话不会记入上下文，适合临时提问</td><td>主任务进行中想问个无关问题</td></tr>
+      <tr><td class="toolname">/context</td><td>详细查看上下文中每个模块占比</td><td>优化 token、诊断哪里占用了上下文</td></tr>
+      <tr><td class="toolname">/compact</td><td>压缩当前对话的上下文</td><td>对话太长，AI 开始“遗忘”早期内容时</td></tr>
+      <tr><td class="toolname">/init</td><td>自动生成项目的 CLAUDE.md</td><td>进入新项目后的第一件事</td></tr>
+      <tr><td class="toolname">/rewind</td><td>回退到某个节点</td><td>说错几句话，不污染上下文</td></tr>
+      <tr><td class="toolname">双击 esc</td><td>停止/回退</td><td>正在执行：停止当前操作；没有执行：等同于 /rewind</td></tr>
+      <tr><td class="toolname">/simplify</td><td>从“代码质量”、“运行效率”、“可复用性”三个角度去审核并修改项目代码</td><td>开发完毕之后，项目优化时使用</td></tr>
+      <tr><td class="toolname">/resume</td><td>选择历史对话</td><td>异常终止</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="font-size:12px">注：部分内容由豆包 AI 生成（见原讲义末）。</p>
+</section>
+
+<!-- 12 章末小测 -->
+<section id="s12" class="reveal">
+  <div class="kicker">章末巩固 · 自测</div>
+  <h2>检验你真的懂了</h2>
+  <div class="flip-grid" id="flips">
+    <div class="flip"><div class="flip-in"><div class="f"><small>问题</small><b>谁提出的 VibeCoding？</b></div><div class="b">Andrej Karpathy（安德烈·卡帕西），2025 年 2 月</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="f"><small>问题</small><b>演进三阶段？</b></div><div class="b">补全时代 → 对话时代 → Agent 时代</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="f"><small>问题</small><b>最新 DeepSeek 模型名？</b></div><div class="b">deepseek-flash（支持文本与图片识别）</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="f"><small>问题</small><b>Claude Code 使用率？</b></div><div class="b">39%（JetBrains 2026 调研，居首）</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="f"><small>问题</small><b>跳过新手引导的设置？</b></div><div class="b">.claude.json 里加 "hasCompletedOnboarding": true</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="f"><small>问题</small><b>/init 的作用？</b></div><div class="b">进入新项目第一件事，生成 CLAUDE.md</div></div></div>
+  </div>
+  <h3>章末小测（5 题）</h3>
+  <div id="quiz">
+    <div class="quiz-q" data-qi="0"><h4>1. Vibe Coding 是由谁在什么时候提出的？</h4>
+      <div class="opt" data-q="0" data-o="0">A. Andrej Karpathy（安德烈·卡帕西），2025 年 2 月</div>
+      <div class="opt" data-q="0" data-o="1">B. 比尔·盖茨，2020 年</div>
+      <div class="opt" data-q="0" data-o="2">C. 马云，2023 年</div>
+      <div class="opt" data-q="0" data-o="3">D. 图灵，1950 年</div></div>
+    <div class="quiz-q" data-qi="1"><h4>2. AI 编程工具演进三阶段正确的是？</h4>
+      <div class="opt" data-q="1" data-o="0">A. 补全时代 → 对话时代 → Agent 时代</div>
+      <div class="opt" data-q="1" data-o="1">B. Agent → 补全 → 对话</div>
+      <div class="opt" data-q="1" data-o="2">C. 对话 → Agent → 补全</div>
+      <div class="opt" data-q="1" data-o="3">D. 补全 → Agent → 对话</div></div>
+    <div class="quiz-q" data-qi="2"><h4>3. 最新的 DeepSeek 模型名是？</h4>
+      <div class="opt" data-q="2" data-o="0">A. deepseek-flash</div>
+      <div class="opt" data-q="2" data-o="1">B. deepseek-v3</div>
+      <div class="opt" data-q="2" data-o="2">C. gpt-5-codex</div>
+      <div class="opt" data-q="2" data-o="3">D. claude-opus</div></div>
+    <div class="quiz-q" data-qi="3"><h4>4. Claude Code 国内无法连接 Anthropic 服务时，应如何处理？</h4>
+      <div class="opt" data-q="3" data-o="0">A. 卸载重装</div>
+      <div class="opt" data-q="3" data-o="1">B. 在 .claude.json 加 hasCompletedOnboarding:true 跳过新手引导</div>
+      <div class="opt" data-q="3" data-o="2">C. 关闭电脑</div>
+      <div class="opt" data-q="3" data-o="3">D. 改用记事本写代码</div></div>
+    <div class="quiz-q" data-qi="4"><h4>5. 进入新项目后，自动生成 CLAUDE.md 的命令是？</h4>
+      <div class="opt" data-q="4" data-o="0">A. /help</div>
+      <div class="opt" data-q="4" data-o="1">B. /clear</div>
+      <div class="opt" data-q="4" data-o="2">C. /init</div>
+      <div class="opt" data-q="4" data-o="3">D. /model</div></div>
+  </div>
+  <div class="quiz-score" id="score">得分：0 / 5</div>
+</section>
+
+<div class="foot">第一章 · VibeCoding 初识 ｜ 详细互动笔记 · 依据 31 页 PDF 讲义完整复现 · 键盘 ← → 切换章节</div>
+</main>
+</div>
+<button class="to-top" id="toTop" aria-label="返回顶部">↑</button>
+
+<script>
+/* reveal */
+const reveals=[...document.querySelectorAll('.reveal')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+reveals.forEach(r=>io.observe(r));
+/* nav + progress */
+const sections=[...document.querySelectorAll('section')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+const bar=document.getElementById('bar'),pctTxt=document.getElementById('pct');
+const toTop=document.getElementById('toTop');
+function onScroll(){
+  const st=scrollY,h=document.body.scrollHeight-innerHeight;
+  const p=h>0?Math.min(100,Math.round(st/h*100)):0;
+  bar.style.width=p+'%';pctTxt.textContent=p;
+  let idx=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=120)idx=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===idx));
+  toTop.classList.toggle('show',scrollY>600);
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* typing */
+const hook="你先别急着打开代码编辑器。先把你想做的事，用一句话说出来——让 AI 去写，你只管看结果对不对。";
+const hookEl=document.getElementById('hookText');let hi=0;
+function typeHook(){if(hi<hook.length){hookEl.textContent=hook.slice(0,++hi);setTimeout(typeHook,50)}}
+setTimeout(typeHook,400);
+/* stage */
+document.getElementById('runBtn').addEventListener('click',()=>{
+  ['cb1','cb2','cb3'].forEach((id,i)=>setTimeout(()=>{const b=document.getElementById(id);b.style.opacity=1;b.style.transform='scale(1)'},i*420));
+  setTimeout(()=>{document.getElementById('result').style.opacity=1},1400);
+});
+/* workflow steps */
+const details=[
+ "① 描述需求：用自然语言说明“想要什么”，包括代码风格、语气、用户体验等，不必急于写代码。",
+ "② AI 生成/修改代码：AI 根据描述生成代码，关键在于“接受建议”——不必逐行深究内部逻辑，拿来用即可。",
+ "③ 运行验证：把代码跑起来看行为、看效果是否符合预期，而不是靠读代码判断对错。",
+ "④ 反馈循环：若效果不满意或程序报错，把错误症状或期望结果再次用自然语言描述给 AI，让它继续修改，如此迭代直到完成。"
+];
+document.querySelectorAll('.step').forEach(el=>el.addEventListener('click',()=>{
+  const i=+el.dataset.i;
+  document.getElementById('stepPanel').textContent=details[i];
+  document.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('done',j<=i));
+}));
+/* evolution tabs */
+document.querySelectorAll('#evoTabs .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#evoTabs .tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tabpane').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.querySelector('.tabpane[data-p="'+t.dataset.t+'"]').classList.add('active');
+}));
+/* chart animation */
+document.getElementById('chartBtn').addEventListener('click',()=>{
+  const meter=document.querySelector('.meter i');meter.style.width='0%';
+  setTimeout(()=>meter.style.width='39%',100);
+});
+/* accordions */
+document.querySelectorAll('.acc-head').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
+/* config cards */
+document.querySelectorAll('.cfg-item').forEach(c=>c.addEventListener('click',()=>{
+  const n=document.getElementById('cfgNote');n.className='note ok';n.textContent=c.dataset.tip;
+}));
+/* modes */
+document.querySelectorAll('#modes .mode').forEach(m=>m.addEventListener('click',()=>{
+  document.querySelectorAll('#modes .mode').forEach(x=>x.classList.remove('on'));
+  m.classList.add('on');
+  document.getElementById('modeMeter').style.width=((+m.dataset.i+1)*25)+'%';
+  const n=document.getElementById('modeNote');n.className='note ok';n.textContent=m.dataset.tip;
+}));
+/* flip */
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('show')));
+/* copy buttons */
+document.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',async()=>{
+  const pre=btn.parentElement.querySelector('pre');
+  try{await navigator.clipboard.writeText(pre.textContent);btn.textContent='已复制✓';setTimeout(()=>btn.textContent='复制',1600)}catch(e){btn.textContent='复制失败';setTimeout(()=>btn.textContent='复制',1600)}
+}));
+document.getElementById('copyPrompt').addEventListener('click',async function(){
+  const t=document.querySelector('.prompt-box').innerText;
+  try{await navigator.clipboard.writeText(t);this.textContent='已复制✓';setTimeout(()=>this.textContent='📋 复制完整提示词',1600)}catch(e){}
+});
+/* quiz */
+const quizData=[
+ {q:"Vibe Coding 是由谁在什么时候提出的？",o:["Andrej Karpathy（安德烈·卡帕西），2025 年 2 月","比尔·盖茨，2020 年","马云，2023 年","图灵，1950 年"],a:0},
+ {q:"AI 编程工具演进三阶段正确的是？",o:["补全时代 → 对话时代 → Agent 时代","Agent → 补全 → 对话","对话 → Agent → 补全","补全 → Agent → 对话"],a:0},
+ {q:"最新的 DeepSeek 模型名是？",o:["deepseek-flash","deepseek-v3","gpt-5-codex","claude-opus"],a:0},
+ {q:"Claude Code 国内无法连接 Anthropic 服务时，应如何处理？",o:["卸载重装","在 .claude.json 加 hasCompletedOnboarding:true 跳过新手引导","关闭电脑","改用记事本写代码"],a:1},
+ {q:"进入新项目后，自动生成 CLAUDE.md 的命令是？",o:["/help","/clear","/init","/model"],a:2}
+];
+const quiz=document.getElementById('quiz');let score=0;const attempts={};
+quiz.addEventListener('click',e=>{
+  const opt=e.target.closest('.opt');if(!opt)return;
+  const q=+opt.dataset.q,o=+opt.dataset.o;
+  if(attempts[q])return;attempts[q]=true;
+  const all=quiz.querySelectorAll('.opt[data-q="'+q+'"]');
+  if(o===quizData[q].a){opt.classList.add('correct');score++}
+  else{opt.classList.add('wrong');all[quizData[q].a].classList.add('correct')}
+  document.getElementById('score').textContent='得分：'+score+' / 5';
+});
+/* theme */
+const themeBtn=document.getElementById('themeBtn');
+function applyTheme(light){
+  document.body.classList.toggle('light',light);
+  themeBtn.textContent=light?'☀️ 主题':'🌙 主题';
+  try{localStorage.setItem('vc-theme2',light?'light':'dark')}catch(e){}
+}
+let savedTheme=null;try{savedTheme=localStorage.getItem('vc-theme2')}catch(e){}
+applyTheme(savedTheme==='light');
+themeBtn.addEventListener('click',()=>applyTheme(!document.body.classList.contains('light')));
+/* search */
+const searchPanel=document.getElementById('searchPanel'),searchInput=document.getElementById('searchInput'),searchResults=document.getElementById('searchResults');
+function closeSearch(){searchPanel.classList.remove('open')}
+document.getElementById('searchBtn').addEventListener('click',()=>{searchPanel.classList.add('open');searchInput.focus();searchInput.value='';searchResults.innerHTML='<div class="search-empty">输入关键词搜索讲义全文。</div>'});
+document.getElementById('searchClose').addEventListener('click',closeSearch);
+searchInput.addEventListener('input',()=>{
+  const q=searchInput.value.trim().toLowerCase();
+  if(!q){searchResults.innerHTML='<div class="search-empty">输入关键词搜索讲义全文。</div>';return}
+  const found=[];
+  sections.forEach((sec,i)=>{
+    const text=(sec.textContent||'').replace(/\s+/g,' ');
+    const pos=text.toLowerCase().indexOf(q);
+    if(pos>=0){
+      const nav=navLinks[i];
+      const label=nav?nav.textContent.trim():sec.id;
+      const snippet=text.slice(Math.max(0,pos-30),pos+q.length+50);
+      found.push({i,label,snippet});
+    }
+  });
+  if(!found.length){searchResults.innerHTML='<div class="search-empty">没有找到“'+q+'”。</div>';return}
+  searchResults.innerHTML=found.map(f=>{
+    const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+    const sn=f.snippet.replace(re,'<mark>$1</mark>');
+    return '<a class="search-result" href="#'+sections[f.i].id+'">['+f.label+'] …'+sn+'…</a>';
+  }).join('');
+});
+searchResults.addEventListener('click',e=>{if(e.target.closest('.search-result'))closeSearch()});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();searchPanel.classList.add('open');searchInput.focus()}
+  if(e.key==='Escape'){closeSearch();aside.classList.remove('open')}
+});
+/* mobile menu */
+const aside=document.querySelector('aside');
+document.getElementById('menuBtn').addEventListener('click',()=>aside.classList.toggle('open'));
+aside.addEventListener('click',e=>{if(e.target.closest('a'))aside.classList.remove('open')});
+/* to top */
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+/* focus */
+const focusBtn=document.getElementById('focusBtn');
+focusBtn.addEventListener('click',()=>{
+  const on=document.body.classList.toggle('focus-mode');
+  focusBtn.textContent=on?'✕ 退出专注':'🎯 专注';
+});
+/* keyboard nav */
+addEventListener('keydown',e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  if(searchPanel.classList.contains('open'))return;
+  let idx=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=120)idx=i});
+  const t=idx+(e.key==='ArrowRight'?1:-1);
+  if(t>=0&&t<sections.length)sections[t].scrollIntoView({behavior:'smooth'});
+});
+/* auto play */
+let autoTimer=null;
+document.getElementById('autoBtn').addEventListener('click',function(){
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;this.textContent='▶ 自动播放';return}
+  this.textContent='⏸ 暂停讲解';let i=0;
+  sections[0].scrollIntoView({behavior:'smooth'});
+  autoTimer=setInterval(()=>{i++;if(i>=sections.length){clearInterval(autoTimer);autoTimer=null;document.getElementById('autoBtn').textContent='▶ 自动播放';return}sections[i].scrollIntoView({behavior:'smooth'})},3800);
+});
+</script>
+</body>
+</html>

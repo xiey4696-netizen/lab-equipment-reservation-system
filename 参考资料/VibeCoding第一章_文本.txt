@@ -1,0 +1,517 @@
+第一章 · VibeCoding 初识 ｜ 详细互动笔记
+☰
+VibeCoding
+第一章 · 详细互动笔记（PDF 讲义完整复现）
+0
+% 已阅读 · VibeCoding 初识
+🔍 搜索
+🎯 专注
+🌙 主题
+▶ 自动播放
+关闭 Esc
+输入关键词搜索全文，点击结果跳转。
+讲义目录
+00
+封面
+01
+1. VibeCoding 介绍
+· 边界的界定
+02
+2. AI 编程工具生态
+· 2.1 生态全景
+· 2.2 人群与优缺点
+03
+3.1 环境介绍
+04
+3.2.1 Git 安装
+05
+3.2.2 NodeJS 安装
+06
+3.2.3 大模型准备
+07
+3.3.1 安装配置
+08
+3.3.2 CC-Switch
+09
+3.4 初体验 · 消消乐
+10
+3.4.2 常见模式
+11
+3.4.3 常见命令
+12
+章末小测
+提示
+点卡片交互、拖滑块、展开步骤、复制命令、完成小测。Ctrl+F 搜索，← → 翻章。内容按 PDF 讲义 31 页完整复现。
+第一章 · VibeCoding 初识 · PDF 讲义完整版
+你以为编程要先
+学语法
+？
+其实写代码变成了
+说话
+。
+这一章从概念到工具，从环境搭建到第一个游戏，把 VibeCoding 完整走一遍。所有内容依据 31 页 PDF 讲义逐条整理，细节一致。
+Andrej Karpathy（安德烈·卡帕西）
+2025 年 2 月提出
+氛围编程
+自然语言驱动
+31 页讲义完整复现
+你先别急着打开代码编辑器。先把你想做的事，用一句话说出来——
+↓ 向下滚动，开始学习
+1. VibeCoding 介绍
+什么是 VibeCoding（氛围编程）？
+Vibe Coding（氛围编程）是
+2025 年 2 月
+由
+Andrej Karpathy（安德烈·卡帕西）
+提出的 AI 辅助编程风格 —— 用自然语言描述“想要什么”，让 AI 写代码，开发者主要靠“运行起来对不对”来验证，而不是逐行读懂代码。它与普通“AI 辅助编程”的区别，在于开发者对代码的参与和审查程度。
+🎬 3 秒实验：你说话 → AI 写代码 → 运行看效果
+🧑 你
+“帮我做个登录页面，蓝白色，能跳转”
+🤖 AI
+理解需求 → 生成代码
+const login = () => {…}
+<Button color="blue">
+npm run dev ✓
+✅ 页面跑起来了！你没写一行代码。
+▶ 运行这个实验
+与传统编码的对比 · 四步工作流
+1
+描述需求
+用自然语言说明“想要什么”，包括代码风格、语气、用户体验等，不必急于写代码。
+2
+AI 生成/修改代码
+AI 根据描述生成代码，关键在于“接受建议”——不必逐行深究内部逻辑，拿来用即可。
+3
+运行验证
+把代码跑起来看行为、看效果是否符合预期，而不是靠读代码判断对错。
+4
+反馈循环
+效果不满意或报错，把错误症状或期望结果再次用自然语言描述给 AI，让它继续修改，如此迭代直到完成。
+👆 点击上方任一卡片，展开该步骤的详细讲解。
+🎉 边界的界定（讲义原文）
+如果 LLM 写了每一行代码，但你
+全部审查、测试并理解了
+——那
+不算
+vibe coding，只是把 LLM 当打字助手。区别不在于“用没用 AI”，而在于
+开发者是否脱离了对代码的理解
+。
+2. AI 编程工具生态
+2021 年 GitHub Copilot 发布，开创了“AI 编程助手”赛道；2023 年起 Cursor 等 AI 原生 IDE 兴起；2025 年 Andrej Karpathy 提出 Vibe Coding 后，AI 编程工具全面向“Agent 化”演进——从“帮你补全代码”升级为“帮你完成任务”。
+到
+2026 年
+，主流 AI 编程工具已形成
+IDE 内嵌、终端 Agent、云端 Agent、国产 AI IDE
+四大流派，选择工具是开发者进入 Vibe Coding 的第一步。
+2.1 AI 编程生态全景 · 演进三阶段
+① 补全时代 2021—2024
+② 对话时代 2023—2025
+③ Agent 时代 2025 至今
+补全时代（2021—2024）：
+Copilot、通义灵码/QoderCN、MarsCode、Cline 等 AI 插件，可以根据上下文预测补全代码，开发者仍需逐行编写与审查。
+对话时代（2023—2025）：
+Cursor、Windsurf、Trae、CodeBuddy、Qoder 等 AI 原生 IDE 兴起，支持自然语言对话、多文件修改与代码重构。
+Agent 时代（2025 至今）：
+Vibe Coding 提出后，Claude Code、Codex、OpenCode 等 Agent 工具能自主完成“理解需求 → 编写代码 → 运行验证 → 迭代修复”的完整闭环。
+市场规模
+据 IDC、QYResearch 统计，2025 年中国 AI 编程工具市场规模约
+24.5 亿元
+，同比增长
+187.3%
+。
+使用率调研
+2026 年 JetBrains 对全球 1.5 万名开发者调研显示：
+Claude Code 使用率 39%
+，超越 GitHub Copilot（21%）与 Cursor（12%），成为使用率最高的 AI 编程工具。
+Claude Code 39% · Copilot 21% · Cursor 12%（点下方按钮看数值动画）
+▶ 播放数据动画
+2.2 适用人群与优缺点（讲义原表完整复现）
+工具
+适用人群
+优点
+缺点
+Copilot / 通义灵码 / QoderCN
+VS Code/JetBrains 主流开发者、企业研发团队、AI 编程初学者
+生态最成熟、用户基数最大；企业合规（IP 赔偿、审计日志）最完善；行级补全体验成熟稳定
+偏向行级补全与对话式交互，自主执行复杂 Agent 任务的能力较弱；处理超大型多文件重构时略显吃力；官方订阅在企业级规模下成本不低
+Cursor
+追求极致 AI 原生 IDE 体验的专业开发者、Vibe Coding 深度用户
+Agent 模式跨文件修改/重构能力强；代码库索引精准；多模型可选；交互体验标杆
+订阅费用较高（Pro 约 20 美元/月），重度使用成本高；闭源生态，锁定在自身 IDE 内；对新手有学习曲线；无法完美兼容所有 VS Code 原生插件
+CodeBuddy
+腾讯云生态与微信小程序开发者、需要“需求→设计→研发→部署”全流程的团队
+全流程 AI 一体化；插件/IDE/CLI 三形态齐全；Craft Agent 协同开发；深度整合腾讯云与微信小程序生态
+起步晚于国际主流，Agent 生态与第三方工具链仍在完善中；对非腾讯生态（如阿里云、字节生态）的用户吸引力一般
+Trae
+国内开发者、Vibe Coding 入门者、中小项目快速原型与课程学习用户
+免费且中文原生；内置豆包/DeepSeek/Claude 等多模型切换；国内 AI IDE 市占率第一（约 41%）；Builder/SOLO 模式可自主开发
+生态与插件市场远弱于 VS Code 系；企业级/超大代码库能力仍在追赶；国际版与国内版功能存在差异（国内版受限较多）
+Qoder
+全球开发者、需要 Agentic 编程与超强上下文（一次检索约 10 万个代码文件）的复杂项目团队
+上下文工程能力强；集成全球顶级编程模型；CLI/IDE/云端多形态；免费+BYOK 社区版；与通义灵码（Qoder CN）同源联动
+发布最晚，生态仍在构建中；与 Qoder CN/通义灵码的品牌关系容易混淆（导致用户认知混乱）；国内用户更熟悉旧品牌
+Claude Code
+终端重度用户、专业工程师、需要复杂任务编排（多文件修改、长任务）的团队
+Agent 能力标杆（2026-08 调研使用率 39% 居首）；subagent 并行编排、CLAUDE.md 长期记忆、Plan 模式；终端原生、与 Git/Shell 无缝配合
+按量计费，重度使用每月约 20-100 美元，成本高昂；对新手有门槛，需要熟悉 CLI 操作；官方渠道依赖 Claude 模型，国内直连不便（但可通过配置国内 API 代理解决）
+Codex
+OpenAI/ChatGPT 生态深度用户、需要云端并行多任务 Agent 的团队
+与 ChatGPT 账号联动；云端 Agent 可并行处理多任务；CLI/IDE/Web 三形态；GPT-5-Codex 等模型持续升级；被 Gartner 2026 魔力象限评为领导者
+需 ChatGPT 订阅（Pro/Team/Enterprise），门槛较高；云端任务对隐私敏感项目有顾虑；模型调用成本较高；官方渠道国内直连不便（同样可通过 API 代理解决）
+3. ClaudeCode 安装与配置 · 3.1 环境介绍
+准备项目开发的基础环境
+要想基于 AI 智能体，将想法快速落地实现，需要在自己电脑上准备项目开发的基础环境。
+Claude Code 是全球领先的编程智能体，也是市场占有率最高的智能体之一
+。本课程将全程基于 ClaudeCode 进行项目的设计、开发、测试。
+依赖关系：
+ClaudeCode 运行时依赖
+NodeJS
+、
+Git
+环境，所以在安装 ClaudeCode 之前，需要先安装这两项。
+🧭
+安装总顺序：
+Git → Node.js → 大模型 API_KEY → ClaudeCode → CC-Switch。
+路径规则：
+所有软件放在
+没有中文、不带空格
+的独立目录下（如 D 盘 develop 文件夹，里面再分别建 git、node 子文件夹）。
+3.2 前置环境 · 3.2.1 Git 安装
+先装 Git（代码管理）
+软件介绍：
+git 是用来进行代码管理的，claudecode 也依赖 git 的代码管理功能。如果 git 没有安装，claudecode 无法正常运行。
+下载地址：
+https://git-scm.com
+，在提供的资料文件夹中也有提供，直接使用即可。
+安装与验证（讲义步骤）
+傻瓜式安装：
+直接点击下一步即可。建议把所有软件都放在一个
+没有中文、不带空格
+的目录下，比如在 D 盘创建
+develop
+文件夹，再在其中新建
+git
+文件夹，git 安装到此文件夹。
+打开命令行：
+安装完毕后，同时按下键盘
+Windows + R
+，调出运行窗口，输入
+cmd
+，打开命令行。
+验证：
+输入
+git --version
+，只要在命令行中能输出 git 的版本号，就说明 git 已经成功安装好了。
+3.2 前置环境 · 3.2.2 NodeJS 安装
+安装 Node.js（运行环境）
+软件介绍：
+Nodejs 是 claudecode 的依赖环境。可以这样理解：玩游戏前要先确认 Windows 操作系统正常，否则游戏无法安装；claudecode 依赖 nodejs 才能运行，所以想运行 claudecode，必须先安装 Node.js 环境。
+下载地址：
+https://nodejs.org/zh-cn
+，资料文件夹中也有提供。
+选择版本（讲义原文）
+x64
+：一般是 Windows 64 位操作系统【基本上选的就是这个版本】
+x86
+：一般是 Windows 32 位操作系统（从 Win11 开始已无 32 位版本，32 位安装包已不支持下载）
+arm64
+：给搭载 ARM 架构 CPU 使用，而不是普通 Intel/AMD 的 x86/x64 电脑
+安装步骤（讲义 1—5 步，点击展开细节）
+1—2. 双击 msi，勾选接受，选无中文无空格目录
+develop 里新建 node 文件夹
+▸
+傻瓜式安装直接点下一步。先在 develop 文件夹中新建
+node
+文件夹，把 nodejs 安装到此文件夹中。选择安装到一个
+没有中文、不带空格
+的目录下。
+3—4. Next 到底，验证环境变量
+node -v
+▸
+点击 Next，下一步下一步安装即可。NodeJS 安装完毕后会自动配置好环境变量，通过以下命令验证：
+node -v
+注：如果 node 或 npm 命令无法执行，检查 npm 的环境变量（重开 cmd 再试）。
+5. 修改 NodeJS 配置信息（镜像 + 全局路径）
+讲义要点
+▸
+默认镜像下载地址从国外网站下载，速度较慢，调整为国内（加速软件包下载安装）：
+npm config set registry https://registry.npmmirror.com
+修改 nodejs 的全局安装路径：如果安装时没有修改路径，默认安装到 C 盘。把 npm 后续下载的工具放到 D 盘 nodejs 文件夹中，不占用 C 盘空间：
+npm config set prefix "D:\develop\NodeJS"
+3.2.3 AI 大模型准备
+给智能体接上 AI 大模型
+要使用 ClaudeCode 这类智能体帮我们开发项目、完成日常工作，就需要在智能体中
+集成 AI 大模型
+。常见两种方式：
+本地部署大模型
+优点
+不需要额外付费
+缺点
+对本地电脑性能要求极高；部署的参数量小的模型，能力相对较弱
+使用云端大模型 ✓ 本课程采用
+优点
+不需要自己部署，能力很强
+缺点
+需要按 token 用量付费，或根据模型提供商政策包月 codingplan
+模型提供商很多：
+DeepSeek、智谱 GLM、小米 Mimo、月之暗面 Kimi
+；大模型平台：
+阿里云百炼、硅基流动、百度千帆、字节火山引擎
+等。本课程选用最常见、性能优秀的
+DeepSeek
+。
+DeepSeek 注册 / 充值 / 创建 API_KEY（讲义 1—3 步）
+deepseek.com
+▸
+官方网站：
+https://www.deepseek.com/
+注册账号。
+充值：
+登录进入 DeepSeek 开放平台后，左侧菜单栏找到“充值”，点击后在右侧进行账号充值（这里可以先充值 10 元）。
+准备 API_KEY：
+输入本次创建的 API_KEY 的名字（后续如果自己的 API_KEY 泄露了，可以删除后重新创建一个）。
+复制保存：
+创建完 API_KEY 后，记得将其复制并保存起来（后面要使用）——后续在这个管理界面中将
+再也看不到
+这个 API_KEY 了。
+官方文档：
+https://api-docs.deepseek.com/zh-cn/
+最新的 DeepSeek 模型名为
+deepseek-flash
+，该模型不仅支持文本，还支持图片识别。
+3.3 ClaudeCode 安装 · 3.3.1 安装配置
+安装并启动 ClaudeCode
+软件介绍：
+利用 AI 大模型生成代码的编程智能体。
+以管理员身份运行 cmd：
+点击开始菜单，输入
+cmd
+，选择右侧的“以管理员身份运行”。
+安装 ClaudeCode：
+输入命令
+npm install -g @anthropic-ai/claude-code
+确认安装成功：
+执行
+claude -v
+，只要能查看到版本号，就说明已经安装好了。
+启动 ClaudeCode：
+在命令行输入
+claude
+回车即可启动。如果出现报错，请检查 git 是否安装成功。
+npm install -g @anthropic-ai/claude-code
+claude -v
+claude
+复制
+常见报错处理：无法连接 Anthropic services（讲义原文）
+看到启动图标但有红色报错：Failed to connect to api.anthropic.com
+跳过新手引导
+▸
+翻译：无法连接官方的服务。因为 claudecode 屏蔽了国内的 IP，在新手引导时期会检测 IP，需要跳过新手引导，后续使用不受影响。
+打开用户目录
+，找到
+.claude.json
+文件（例如
+C:\Users\Lenovo\.claude.json
+，Lenovo 是电脑名）。
+用记事本打开
+（没有就新建），末尾添加新设置选项
+"hasCompletedOnboarding": true
+，表示跳过新用户引导流程。
+找到用户目录下的
+.claude
+文件夹
+（如
+C:\Users\Lenovo\.claude\
+），打开里面的
+settings.json
+（没有就新建）。
+把下面内容粘贴进去
+，再启动 ClaudeCode。
+{
+"env": {
+"ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
+"ANTHROPIC_AUTH_TOKEN": "sk-95f8783d49fc412fb78d3xxxxxxxxxxxxxxxxx",
+"API_TIMEOUT_MS": "3000000",
+"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+"ANTHROPIC_MODEL": "deepseek-flash",
+"ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash",
+"ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-flash",
+"ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash"
+}
+}
+复制
+注意：ANTHROPIC_AUTH_TOKEN 对应的值就是前面申请的 DeepSeek API_KEY，
+须替换成自己的
+。
+配置项解读（点击每项查看）
+ANTHROPIC_BASE_URL
+大模型访问地址
+ANTHROPIC_AUTH_TOKEN
+身份凭证
+API_TIMEOUT_MS
+超时时间
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC
+禁用非必要流量
+ANTHROPIC_MODEL
+默认模型
+ANTHROPIC_DEFAULT_SONNET_MODEL
+推理任务模型
+ANTHROPIC_DEFAULT_OPUS_MODEL
+高端复杂任务模型
+ANTHROPIC_DEFAULT_HAIKU_MODEL
+轻量级任务模型
+点上面的配置项卡片查看解释。
+再次启动 ClaudeCode：按上下箭头移动光标选择
+yes
+，信任这个文件夹；即可看到 ClaudeCode 已跟大模型对接完毕，底层依赖的大模型就是配置的 deepseek。
+3.3.2 CC-Switch
+用 CC-Switch 灵活切换模型
+CC Switch
+是一款跨平台桌面应用，专为使用 AI 工具的开发者设计。它帮助你统一管理 Claude Code、Claude Desktop、Codex、Gemini CLI、OpenCode、OpenClaw 和 Hermes 等 AI 应用的模型供应商配置，配置完毕后可以按需灵活切换模型。
+下载地址：
+https://github.com/farion1231/cc-switch/releases
+（安装包在资料中已提供）。
+配置步骤（点击展开）
+1. 选择模型供应商
+▸
+打开 CC-Switch，在模型列表中选择要配置的供应商。
+2. 填写 API_KEY，配置使用的模型
+deepseek-flash
+▸
+填写 API_KEY，并配置使用的模型（
+deepseek-flash
+为最新的 DeepSeek 官方模型名）。
+3. 点击“启动”按钮
+▸
+配置完毕后，点击模型列表中的“启动”按钮，此时 ClaudeCode 就会使用配置的 DeepSeek 模型。
+4. 切换其他模型（mimo-v2.5 / minimax / GLM 等）
+▸
+按相同方式配置即可（配置前需到对应官方开通账号、充值、申请 API_KEY），配置完毕后在模型列表页启动即可。这样就能通过 CC-Switch 灵活切换模型了。
+3.4 ClaudeCode 初体验 · 3.4.1 体验
+第一个应用：水果消消乐
+接下来通过 ClaudeCode 开发第一个应用程序——
+水果消消乐游戏
+。讲义提示词原文如下：
+请帮我开发一个水果消消乐（三消）网页游戏，要求如下：
+1. 纯前端实现，所有代码放在一个 HTML 文件里（内嵌 CSS 和 JavaScript），双击就能在浏览器打开玩，不依赖任何外部库和网络；
+2. 10×10 棋盘，用 6 种水果（emoji：🍎🍊🍇🍓🍉🍒）表示，开局随机填充；
+3. 当棋盘上没有任何可消除的交换时，提示“没有可用步数”并自动重新洗牌；
+4. 界面：顶部计分板显示当前得分和剩余步数（初始 30 步），消除时水果有简单的放大消失动画和得分飘字，整体配色鲜艳活泼；
+5. 有不清楚的地方，可以直接和我确认。
+📋 复制完整提示词
+操作步骤：
+直接创建一个目录
+VibeCoding 演示
+，然后在该目录下打开
+claude
+，输入上述提示词。执行完毕后，如果哪里不满足需求，可以继续与 Claude 交互让它调整。调整完毕后打开目录中的 HTML 页面双击，就能在浏览器里玩游戏了。
+3.4.2 常见模式（权限模式 Permission Modes）
+四种权限模式：从最谨慎到最放手
+四种模式的区别在于权限不同，即
+AI 执行操作时是否需要你手动确认
+。可以理解为从“最谨慎”到“最放手”的梯度，选择哪个取决于当前任务的敏感程度和你的信任度。
+Manual Mode
+最谨慎 · 怕出事
+Accept Edits
+日常开发 · 少弹窗
+Plan Mode
+只看 · 先别动手
+Auto Mode
+最放手 · 长任务
+点上面的模式卡片，看它适合什么场景。
+切换方式：按下
+Shift + Tab
+即可切换模式。
+3.4.3 常见命令
+常用命令一览
+进入 Claude 之后输入
+/xxxx
+，这些命令都以
+/
+开头，否则 ClaudeCode 会认为你输入的是提示词。讲义原表完整复现：
+命令
+作用
+使用场景
+/help
+显示帮助信息
+忘记命令时查看
+/model
+查看/切换当前模型（高/中/低档）
+我们设置的模型都是一样的，暂时没用
+/clear
+完全清空当前对话
+开始全新的任务时
+/btw
+该命令下的对话不会记入上下文，适合临时提问
+主任务进行中想问个无关问题
+/context
+详细查看上下文中每个模块占比
+优化 token、诊断哪里占用了上下文
+/compact
+压缩当前对话的上下文
+对话太长，AI 开始“遗忘”早期内容时
+/init
+自动生成项目的 CLAUDE.md
+进入新项目后的第一件事
+/rewind
+回退到某个节点
+说错几句话，不污染上下文
+双击 esc
+停止/回退
+正在执行：停止当前操作；没有执行：等同于 /rewind
+/simplify
+从“代码质量”、“运行效率”、“可复用性”三个角度去审核并修改项目代码
+开发完毕之后，项目优化时使用
+/resume
+选择历史对话
+异常终止
+注：部分内容由豆包 AI 生成（见原讲义末）。
+章末巩固 · 自测
+检验你真的懂了
+问题
+谁提出的 VibeCoding？
+Andrej Karpathy（安德烈·卡帕西），2025 年 2 月
+问题
+演进三阶段？
+补全时代 → 对话时代 → Agent 时代
+问题
+最新 DeepSeek 模型名？
+deepseek-flash（支持文本与图片识别）
+问题
+Claude Code 使用率？
+39%（JetBrains 2026 调研，居首）
+问题
+跳过新手引导的设置？
+.claude.json 里加 "hasCompletedOnboarding": true
+问题
+/init 的作用？
+进入新项目第一件事，生成 CLAUDE.md
+章末小测（5 题）
+1. Vibe Coding 是由谁在什么时候提出的？
+A. Andrej Karpathy（安德烈·卡帕西），2025 年 2 月
+B. 比尔·盖茨，2020 年
+C. 马云，2023 年
+D. 图灵，1950 年
+2. AI 编程工具演进三阶段正确的是？
+A. 补全时代 → 对话时代 → Agent 时代
+B. Agent → 补全 → 对话
+C. 对话 → Agent → 补全
+D. 补全 → Agent → 对话
+3. 最新的 DeepSeek 模型名是？
+A. deepseek-flash
+B. deepseek-v3
+C. gpt-5-codex
+D. claude-opus
+4. Claude Code 国内无法连接 Anthropic 服务时，应如何处理？
+A. 卸载重装
+B. 在 .claude.json 加 hasCompletedOnboarding:true 跳过新手引导
+C. 关闭电脑
+D. 改用记事本写代码
+5. 进入新项目后，自动生成 CLAUDE.md 的命令是？
+A. /help
+B. /clear
+C. /init
+D. /model
+得分：0 / 5
+第一章 · VibeCoding 初识 ｜ 详细互动笔记 · 依据 31 页 PDF 讲义完整复现 · 键盘 ← → 切换章节
+↑

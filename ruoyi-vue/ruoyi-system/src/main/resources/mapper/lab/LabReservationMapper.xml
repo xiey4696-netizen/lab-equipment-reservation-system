@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.lab.mapper.LabReservationMapper">
+
+    <resultMap type="LabReservation" id="LabReservationResult">
+        <id     property="reservationId"  column="reservation_id"   />
+        <result property="reservationNo"  column="reservation_no"   />
+        <result property="equipmentId"    column="equipment_id"     />
+        <result property="applicantId"    column="applicant_id"     />
+        <result property="applicantName"  column="applicant_name"   />
+        <result property="useDate"        column="use_date"         />
+        <result property="startTime"      column="start_time"       />
+        <result property="endTime"        column="end_time"         />
+        <result property="purpose"        column="purpose"          />
+        <result property="status"         column="status"           />
+        <result property="approverId"     column="approver_id"      />
+        <result property="approverName"   column="approver_name"    />
+        <result property="approveTime"    column="approve_time"     />
+        <result property="rejectReason"   column="reject_reason"    />
+        <result property="delFlag"        column="del_flag"         />
+        <result property="createBy"       column="create_by"        />
+        <result property="createTime"     column="create_time"      />
+        <result property="updateBy"       column="update_by"        />
+        <result property="updateTime"     column="update_time"      />
+        <result property="remark"         column="remark"           />
+        <result property="equipmentName"  column="equipment_name"   />
+        <result property="assetNo"        column="asset_no"         />
+        <result property="labName"        column="lab_name"         />
+        <result property="equipmentStatus" column="equipment_status" />
+    </resultMap>
+
+    <sql id="selectReservationVo">
+        select r.reservation_id, r.reservation_no, r.equipment_id, r.applicant_id, r.applicant_name, r.use_date,
+               r.start_time, r.end_time, r.purpose, r.status, r.approver_id, r.approver_name, r.approve_time,
+               r.reject_reason, r.del_flag, r.create_by, r.create_time, r.update_by, r.update_time, r.remark,
+               e.equipment_name, e.asset_no, e.status as equipment_status, l.lab_name
+        from lab_reservation r
+        left join lab_equipment e on e.equipment_id = r.equipment_id
+        left join lab_laboratory l on l.lab_id = e.lab_id
+    </sql>
+
+    <select id="selectReservationList" parameterType="LabReservation" resultMap="LabReservationResult">
+        <include refid="selectReservationVo"/>
+        <where>
+            r.del_flag = '0'
+            <if test="reservationNo != null and reservationNo != ''">
+                AND r.reservation_no like concat('%', #{reservationNo}, '%')
+            </if>
+            <if test="applicantName != null and applicantName != ''">
+                AND r.applicant_name like concat('%', #{applicantName}, '%')
+            </if>
+            <if test="equipmentId != null">
+                AND r.equipment_id = #{equipmentId}
+            </if>
+            <if test="applicantId != null">
+                AND r.applicant_id = #{applicantId}
+            </if>
+            <if test="status != null and status != ''">
+                AND r.status = #{status}
+            </if>
+            <if test="useDate != null">
+                AND r.use_date = date(#{useDate})
+            </if>
+            <if test="equipmentName != null and equipmentName != ''">
+                AND e.equipment_name like concat('%', #{equipmentName}, '%')
+            </if>
+        </where>
+        order by r.create_time desc, r.reservation_id desc
+    </select>
+
+    <select id="selectReservationById" parameterType="Long" resultMap="LabReservationResult">
+        <include refid="selectReservationVo"/>
+        where r.reservation_id = #{reservationId} and r.del_flag = '0'
+    </select>
+
+    <insert id="insertReservation" parameterType="LabReservation" useGeneratedKeys="true" keyProperty="reservationId">
+        insert into lab_reservation (reservation_no, equipment_id, applicant_id, applicant_name, use_date, start_time, end_time,
+                                     purpose, status, del_flag, create_by, create_time, remark)
+        values (#{reservationNo}, #{equipmentId}, #{applicantId}, #{applicantName}, #{useDate}, #{startTime}, #{endTime},
+                #{purpose}, '0', '0', #{createBy}, sysdate(), #{remark})
+    </insert>
+
+    <update id="updateReservation" parameterType="LabReservation">
+        update lab_reservation
+        <set>
+            <if test="equipmentId != null">equipment_id = #{equipmentId},</if>
+            <if test="useDate != null">use_date = #{useDate},</if>
+            <if test="startTime != null and startTime != ''">start_time = #{startTime},</if>
+            <if test="endTime != null and endTime != ''">end_time = #{endTime},</if>
+            <if test="purpose != null and purpose != ''">purpose = #{purpose},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where reservation_id = #{reservationId} and status = '0' and del_flag = '0'
+    </update>
+
+    <update id="approveReservation" parameterType="LabReservation">
+        update lab_reservation
+        set status = #{status}, approver_id = #{approverId}, approver_name = #{approverName},
+            approve_time = sysdate(), reject_reason = #{rejectReason}, update_by = #{updateBy}, update_time = sysdate()
+        where reservation_id = #{reservationId} and status = '0' and del_flag = '0'
+    </update>
+
+    <update id="cancelReservation">
+        update lab_reservation
+        set status = '3', update_by = #{updateBy}, update_time = sysdate()
+        where reservation_id = #{reservationId} and status in ('0', '1') and del_flag = '0'
+    </update>
+
+    <update id="completeReservation">
+        update lab_reservation
+        set status = '4', update_by = #{updateBy}, update_time = sysdate()
+        where reservation_id = #{reservationId} and status = '1' and del_flag = '0'
+    </update>
+
+    <update id="deleteReservationById" parameterType="Long">
+        update lab_reservation set del_flag = '2', update_time = sysdate() where reservation_id = #{reservationId}
+    </update>
+
+    <update id="deleteReservationByIds" parameterType="Long[]">
+        update lab_reservation set del_flag = '2', update_time = sysdate()
+        where reservation_id in
+        <foreach item="reservationId" collection="array" open="(" separator="," close=")">
+            #{reservationId}
+        </foreach>
+    </update>
+
+    <select id="countConflict" resultType="int">
+        select count(*) from lab_reservation
+        where del_flag = '0'
+          and equipment_id = #{equipmentId}
+          and use_date = date(#{useDate})
+          and status in ('0', '1')
+          and start_time &lt; #{endTime}
+          and end_time &gt; #{startTime}
+        <if test="excludeId != null">
+          and reservation_id != #{excludeId}
+        </if>
+    </select>
+</mapper>

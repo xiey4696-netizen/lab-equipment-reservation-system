@@ -1,0 +1,52 @@
+实验室设备预约与借用管理系统 · 公网访问信息
+更新时间：2026-12-28 22:20（北京时间）
+
+一、当前公网地址（HTTPS，任何人直接打开）
+https://well-shaved-britney-atmospheric.trycloudflare.com
+
+打开后看到登录页；页面不再预填管理员账号密码。点击“立即注册”即可自助注册，注册成功后自动登录，登录态通过 Cookie 保存 7 天，刷新或重新打开浏览器仍保持登录。
+
+二、当前服务器与运行方式
+- 云服务器：阿里云 ECS，公网 IP 8.217.41.14，地域中国香港
+- 部署目录：/root/lab-equip/第十组_公网部署版（Workbench 中中文目录名可能显示为乱码，属正常现象）
+- 容器：lab-equip-mysql、lab-equip-redis、lab-equip-backend、lab-equip-caddy、lab-equip-caddy-tunnel 均为 unless-stopped
+- 隧道：宿主机 cloudflared-tunnel.service，已设置 systemd 开机自启和 Restart=always
+- 数据库：MySQL 库 lab_equip，账号密码保存在服务器 .env，未对公网开放 3306/6379/8080
+
+三、演示账号（密码均为 admin123；公网首页不展示、不预填）
+超级管理员：admin / admin123
+实验室管理员：labadmin / admin123
+教师账号：teacher01 / admin123
+学生账号：student01 ～ student05 / admin123
+自助注册的新用户默认绑定 student 角色，拥有学生端设备查询、预约、借用、维修和个人记录等权限。
+
+四、本轮公网真实链路验收结果
+1. 前端：公网登录页、注册页均正常渲染；登录表单账号密码为空，“立即注册”入口可见。
+2. 注册：浏览器 UI 注册新账号 ui20261228f01 / Test123456，注册成功后自动进入系统。
+3. 登录态：刷新 /lab/reservation 后仍为登录状态，未跳回登录页；前端 Cookie 有效期为 7 天。
+4. 权限：getInfo 返回角色 student，学生端菜单包含实验室管理、设备台账、预约申请、我的预约、借用归还、维修报修、统计看板等。
+5. 真实写入：新用户提交预约成功，预约单 RS20261228211602345，预约 ID 102，设备 EQ-2026-0001 / 高性能图形工作站，使用日期 2026-12-30，时段 10:00-11:00，预约列表页面可查询并显示。
+6. 后端 API：/prod-api/register、/prod-api/login、/prod-api/getInfo、/prod-api/lab/reservation 均已通过公网地址验证；数据写入 ECS 上的 MySQL，不是浏览器本地假数据。
+7. 静态资源：最新前端构建 index-D3txk_d5.js、login-B2z_Lfak.js 均由公网 HTTPS 返回 200，Node 语法检查通过。
+8. 后续真实注册验收：账号 chuyang（user_id=111，学生角色 student）已于 2026-12-28 22:00:37 写入 sys_user，22:00:38 登录成功；账号 zmx（user_id=112，学生角色 student）已于 22:03:15 注册并登录成功。检查时数据库共有 14 个未删除用户、47 条预约记录、63 条登录日志；chuyang 尚未提交预约属于正常业务状态，不影响注册登录链路验收。
+
+五、备用地址与临时隧道说明
+备用固定地址：https://8-217-41-14.sslip.io
+该地址依赖 ECS 安全组和 443 端口放行；若当前网络访问超时，请优先使用上面的 Cloudflare 地址。
+
+Cloudflare 免费临时隧道在 cloudflared 进程或服务器重启后可能生成新地址。当前 ECS 可在 Workbench 终端执行以下命令查看最新地址：
+grep -Eo 'https://[a-zA-Z0-9-]+\.trycloudflare\.com' /var/log/cloudflared-systemd.log | tail -1
+
+部署包内 Docker 隧道模式可在部署目录执行：
+docker compose logs cloudflared | grep -Eo 'https://[a-zA-Z0-9-]+\.trycloudflare\.com' | tail -1
+
+六、复制到其他 Ubuntu 公网服务器重新部署
+1. 将“软件工程242班+第十组+实验室设备预约与借用管理系统.zip”解压到新的 Ubuntu 22.04/24.04 服务器。
+2. 先解压提交包根目录的“第十组_公网一键部署版.zip”，再进入解压出的“第十组_公网部署版”目录。
+3. 无域名、只需要公网临时 HTTPS 地址时执行：
+   sudo bash deploy_public.sh --tunnel
+4. 有域名并已解析到服务器、安全组放行 80/443 时执行：
+   sudo bash deploy_public.sh 你的域名
+5. 脚本会自动安装/检查 Docker，启动 MySQL、Redis、后端、前端和反向代理，首次启动自动导入 SQL，并在结束时输出公网地址。
+6. 部署包内 app/ruoyi-admin.jar、web/dist、sql、docker-compose.yml、deploy_public.sh 与 ECS 当前运行版本一致；SQL 默认开启注册、关闭图形验证码，便于答辩现场自助注册。源码另见 `交付材料/06_运行材料/第十组_源码快照_20261228.zip`。
+7. 最新一键部署包：第十组_公网一键部署版.zip，82.55 MB，SHA256=8556A442874EF0C35C941F5C58E8549A81B88A5FA026B700FD9999600A925D45。

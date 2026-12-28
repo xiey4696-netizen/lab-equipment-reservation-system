@@ -1,0 +1,777 @@
+{
+  "total": 77,
+  "passed": 77,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "TC-01",
+      "module": "登录鉴权",
+      "title": "超级管理员账号登录成功",
+      "precondition": "系统已启动，账号 admin 存在",
+      "steps": "POST /login 提交 admin/admin123",
+      "expected": "返回 code=200 且携带 token",
+      "actual": "code=200，token=有",
+      "result": "通过"
+    },
+    {
+      "id": "TC-02",
+      "module": "登录鉴权",
+      "title": "错误密码登录失败",
+      "precondition": "账号 admin 存在",
+      "steps": "POST /login 提交 admin/wrong_pass_123",
+      "expected": "登录失败，code=500，提示密码错误",
+      "actual": "code=500，msg=用户不存在/密码错误",
+      "result": "通过"
+    },
+    {
+      "id": "TC-03",
+      "module": "登录鉴权",
+      "title": "未携带 token 访问业务接口被拦截",
+      "precondition": "不携带 Authorization",
+      "steps": "GET /lab/equipment/list",
+      "expected": "返回 code=401，提示认证失败，无法访问系统资源",
+      "actual": "HTTP 200，code=401，msg=请求访问：/lab/equipment/list，认证失败，无法访问系统资源",
+      "result": "通过"
+    },
+    {
+      "id": "TC-04",
+      "module": "登录鉴权",
+      "title": "学生与设备管理员演示账号均可正常登录",
+      "precondition": "student01、student02、labadmin 账号存在",
+      "steps": "分别 POST /login 登录",
+      "expected": "三个账号均返回 code=200 且携带 token",
+      "actual": "student01=200，student02=200，labadmin=200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-05",
+      "module": "权限控制",
+      "title": "学生角色无权限新增设备分类",
+      "precondition": "使用 student01 的 token",
+      "steps": "POST /lab/category 新增分类",
+      "expected": "拒绝访问，code=403",
+      "actual": "code=403，msg=没有权限，请联系管理员授权",
+      "result": "通过"
+    },
+    {
+      "id": "TC-06",
+      "module": "权限控制",
+      "title": "学生角色无权限审批预约",
+      "precondition": "使用 student01 的 token",
+      "steps": "PUT /lab/reservation/approve 审批预约 7",
+      "expected": "拒绝访问，code=403",
+      "actual": "code=403，msg=没有权限，请联系管理员授权",
+      "result": "通过"
+    },
+    {
+      "id": "TC-07",
+      "module": "数据权限",
+      "title": "学生预约列表仅返回本人数据",
+      "precondition": "student01（用户ID=100）登录",
+      "steps": "GET /lab/reservation/list?pageSize=100",
+      "expected": "所有记录 applicantId 均为 100，共 11 条",
+      "actual": "total=11，applicantIds=[100]",
+      "result": "通过"
+    },
+    {
+      "id": "TC-08",
+      "module": "数据权限",
+      "title": "另一学生账号仅能查看自己的预约",
+      "precondition": "student02（用户ID=102）登录",
+      "steps": "GET /lab/reservation/list?pageSize=100",
+      "expected": "total=2，applicantId 均为 102",
+      "actual": "total=2，applicantIds=[102]",
+      "result": "通过"
+    },
+    {
+      "id": "TC-09",
+      "module": "数据权限",
+      "title": "学生查看他人预约详情被拒绝",
+      "precondition": "预约 12 属于 student02",
+      "steps": "student01 调用 GET /lab/reservation/12",
+      "expected": "拒绝访问，提示“无权查看他人的预约信息”",
+      "actual": "code=500，msg=无权查看他人的预约信息",
+      "result": "通过"
+    },
+    {
+      "id": "TC-10",
+      "module": "数据权限",
+      "title": "超级管理员可查看全部预约",
+      "precondition": "admin 登录",
+      "steps": "GET /lab/reservation/list?pageSize=100",
+      "expected": "total=44",
+      "actual": "total=44",
+      "result": "通过"
+    },
+    {
+      "id": "TC-11",
+      "module": "数据权限",
+      "title": "学生借用记录仅返回本人数据",
+      "precondition": "student01 有 5 条借用记录，student02 无借用记录",
+      "steps": "分别查询 /lab/borrow/list",
+      "expected": "student01 total=5，student02 total=0",
+      "actual": "student01 total=5，student02 total=0",
+      "result": "通过"
+    },
+    {
+      "id": "TC-12",
+      "module": "数据权限",
+      "title": "学生报修记录仅返回本人数据",
+      "precondition": "student01 有 1 条报修记录，全库共 9 条",
+      "steps": "student02 与 admin 分别查询 /lab/repair/list",
+      "expected": "student02 total=0，admin total=9",
+      "actual": "student02 total=0，admin total=9",
+      "result": "通过"
+    },
+    {
+      "id": "TC-13",
+      "module": "设备分类",
+      "title": "新增设备分类成功",
+      "precondition": "admin 登录",
+      "steps": "POST /lab/category",
+      "expected": "code=200",
+      "actual": "code=200，msg=操作成功",
+      "result": "通过"
+    },
+    {
+      "id": "TC-14",
+      "module": "设备分类",
+      "title": "新增同名分类被拒绝",
+      "precondition": "已存在“测试分类-信号源”",
+      "steps": "POST /lab/category 提交重复名称",
+      "expected": "code=500，提示分类名称已存在",
+      "actual": "code=500，msg=新增失败：分类名称【测试分类-信号源】已存在",
+      "result": "通过"
+    },
+    {
+      "id": "TC-15",
+      "module": "设备分类",
+      "title": "修改设备分类成功",
+      "precondition": "分类 ID=100",
+      "steps": "PUT /lab/category 修改名称后查询详情",
+      "expected": "code=200，名称变为“测试分类-信号源改”",
+      "actual": "code=200，name=测试分类-信号源改",
+      "result": "通过"
+    },
+    {
+      "id": "TC-16",
+      "module": "设备分类",
+      "title": "删除仍有设备的分类被拒绝",
+      "precondition": "分类 1 下存在 3 台设备",
+      "steps": "DELETE /lab/category/1",
+      "expected": "code=500，提示仍有设备",
+      "actual": "code=500，msg=删除失败：分类【分析仪器】下仍有 3 台设备",
+      "result": "通过"
+    },
+    {
+      "id": "TC-17",
+      "module": "设备分类",
+      "title": "删除空分类成功",
+      "precondition": "测试分类下无设备",
+      "steps": "DELETE /lab/category/100",
+      "expected": "code=200",
+      "actual": "code=200，msg=操作成功",
+      "result": "通过"
+    },
+    {
+      "id": "TC-18",
+      "module": "实验室信息",
+      "title": "新增实验室成功",
+      "precondition": "admin 登录",
+      "steps": "POST /lab/laboratory",
+      "expected": "code=200",
+      "actual": "code=200，msg=操作成功",
+      "result": "通过"
+    },
+    {
+      "id": "TC-19",
+      "module": "实验室信息",
+      "title": "删除仍有设备的实验室被拒绝",
+      "precondition": "实验室 1 下存在 5 台设备",
+      "steps": "DELETE /lab/laboratory/1",
+      "expected": "code=500，提示仍有设备",
+      "actual": "code=500，msg=删除失败：实验室【计算机基础实验室】下仍有 5 台设备",
+      "result": "通过"
+    },
+    {
+      "id": "TC-20",
+      "module": "实验室信息",
+      "title": "修改实验室房间号成功",
+      "precondition": "实验室 ID=100",
+      "steps": "PUT /lab/laboratory 后查询详情",
+      "expected": "code=200，roomNo 变为 C-102",
+      "actual": "code=200，roomNo=C-102",
+      "result": "通过"
+    },
+    {
+      "id": "TC-21",
+      "module": "实验室信息",
+      "title": "删除空实验室成功",
+      "precondition": "测试实验室下无设备",
+      "steps": "DELETE /lab/laboratory/100",
+      "expected": "code=200",
+      "actual": "code=200，msg=操作成功",
+      "result": "通过"
+    },
+    {
+      "id": "TC-22",
+      "module": "设备台账",
+      "title": "新增设备成功",
+      "precondition": "资产编号 EQ-TEST-0001 未被占用",
+      "steps": "POST /lab/equipment",
+      "expected": "code=200",
+      "actual": "code=200，msg=操作成功",
+      "result": "通过"
+    },
+    {
+      "id": "TC-23",
+      "module": "设备台账",
+      "title": "新增重复资产编号设备被拒绝",
+      "precondition": "已存在 EQ-TEST-0001",
+      "steps": "POST /lab/equipment 重复资产编号",
+      "expected": "code=500，提示资产编号已存在",
+      "actual": "code=500，msg=新增失败：资产编号【EQ-TEST-0001】已存在（含历史归档设备）",
+      "result": "通过"
+    },
+    {
+      "id": "TC-24",
+      "module": "设备台账",
+      "title": "修改设备规格型号成功",
+      "precondition": "设备 ID=100",
+      "steps": "PUT /lab/equipment 修改 model 为 UTG962",
+      "expected": "code=200，model=UTG962",
+      "actual": "code=200，model=UTG962",
+      "result": "通过"
+    },
+    {
+      "id": "TC-25",
+      "module": "预约申请",
+      "title": "学生提交预约申请成功",
+      "precondition": "设备 EQ-TEST-0001 在库，日期 2026-12-31 09:00-12:00",
+      "steps": "student01 POST /lab/reservation",
+      "expected": "code=200，生成待审批预约单",
+      "actual": "code=200，msg=操作成功",
+      "result": "通过"
+    },
+    {
+      "id": "TC-26",
+      "module": "预约申请",
+      "title": "预约单号自动生成且初始状态为待审批",
+      "precondition": "预约已提交",
+      "steps": "查询该设备预约列表",
+      "expected": "存在 student01 的预约，status=0，预约单号以 RS 开头",
+      "actual": "reservationNo=RS20261228123549583，status=0",
+      "result": "通过"
+    },
+    {
+      "id": "TC-27",
+      "module": "预约申请",
+      "title": "预约日期早于今天被拒绝",
+      "precondition": "当前日期 2026-12-28",
+      "steps": "POST /lab/reservation useDate=2026-12-27",
+      "expected": "code=500，提示不能早于今天",
+      "actual": "code=500，msg=预约失败：预约使用日期不能早于今天",
+      "result": "通过"
+    },
+    {
+      "id": "TC-28",
+      "module": "预约申请",
+      "title": "结束时间早于开始时间被拒绝",
+      "precondition": "开始 15:00，结束 14:00",
+      "steps": "POST /lab/reservation",
+      "expected": "code=500，提示结束时间必须晚于开始时间",
+      "actual": "code=500，msg=预约失败：结束时间必须晚于开始时间",
+      "result": "通过"
+    },
+    {
+      "id": "TC-29",
+      "module": "预约申请",
+      "title": "非“在库”设备不可预约",
+      "precondition": "设备 3（24口千兆交换机）状态为借出",
+      "steps": "POST /lab/reservation equipmentId=3",
+      "expected": "code=500，提示暂不可预约",
+      "actual": "code=500，msg=预约失败：设备【24口千兆交换机】当前状态为“借出”，暂不可预约",
+      "result": "通过"
+    },
+    {
+      "id": "TC-30",
+      "module": "预约申请",
+      "title": "同一设备同一日期时段重叠的预约被拒绝",
+      "precondition": "已存在 2026-12-31 09:00-12:00 的待审批预约",
+      "steps": "student02 预约 10:00-14:00",
+      "expected": "code=500，提示该设备在所选日期和时段已被预约",
+      "actual": "code=500，msg=预约失败：该设备在所选日期和时段已被预约，请更换时段",
+      "result": "通过"
+    },
+    {
+      "id": "TC-31",
+      "module": "预约申请",
+      "title": "首尾相接不重叠的相邻时段可以预约成功",
+      "precondition": "已有预约 09:00-12:00",
+      "steps": "student02 预约 12:00-14:00",
+      "expected": "code=200",
+      "actual": "code=200，msg=操作成功",
+      "result": "通过"
+    },
+    {
+      "id": "TC-32",
+      "module": "预约申请",
+      "title": "申请人取消待审批预约成功",
+      "precondition": "预约 RS20261228123549583 状态为待审批",
+      "steps": "student01 PUT /lab/reservation/cancel/{id}",
+      "expected": "code=200，预约状态变为 3（已取消）",
+      "actual": "code=200，status=3",
+      "result": "通过"
+    },
+    {
+      "id": "TC-33",
+      "module": "预约申请",
+      "title": "已取消的预约不能再次取消",
+      "precondition": "预约状态为已取消",
+      "steps": "再次调用取消接口",
+      "expected": "code=500，提示只有待审批或已通过可取消",
+      "actual": "code=500，msg=取消失败：只有“待审批”或“已通过”的预约可以取消",
+      "result": "通过"
+    },
+    {
+      "id": "TC-34",
+      "module": "预约审批",
+      "title": "设备管理员审批通过预约，设备锁定为已预约",
+      "precondition": "预约 RS20261228123549597 待审批，设备在库",
+      "steps": "labadmin PUT /lab/reservation/approve status=1",
+      "expected": "预约状态=1（已通过），审批人为王老师，设备状态=1（已预约）",
+      "actual": "预约状态=1，审批人=王老师，设备状态=1",
+      "result": "通过"
+    },
+    {
+      "id": "TC-35",
+      "module": "预约审批",
+      "title": "已处理的预约不能重复审批",
+      "precondition": "预约已通过",
+      "steps": "再次调用审批接口",
+      "expected": "code=500，提示请勿重复审批",
+      "actual": "code=500，msg=审批失败：该预约已处理，请勿重复审批",
+      "result": "通过"
+    },
+    {
+      "id": "TC-36",
+      "module": "预约申请",
+      "title": "学生为另一台在库设备提交预约成功",
+      "precondition": "设备 7（STM32 开发板）在库",
+      "steps": "student02 POST /lab/reservation",
+      "expected": "code=200，生成待审批预约",
+      "actual": "code=200，reservationNo=RS20261228123549261",
+      "result": "通过"
+    },
+    {
+      "id": "TC-37",
+      "module": "预约审批",
+      "title": "驳回预约未填写原因被拒绝",
+      "precondition": "预约待审批",
+      "steps": "审批接口 status=2，rejectReason 为空",
+      "expected": "code=500，提示请填写驳回原因",
+      "actual": "code=500，msg=驳回失败：请填写驳回原因",
+      "result": "通过"
+    },
+    {
+      "id": "TC-38",
+      "module": "预约审批",
+      "title": "填写原因后驳回预约成功且设备保持在库",
+      "precondition": "预约待审批",
+      "steps": "审批接口 status=2 并填写原因",
+      "expected": "预约状态=2（已驳回），驳回原因记录，设备 7 状态仍为 0（在库）",
+      "actual": "预约状态=2，驳回原因=接口测试：设备维护安排调整，设备状态=0",
+      "result": "通过"
+    },
+    {
+      "id": "TC-39",
+      "module": "借用归还",
+      "title": "未审批通过的预约不能办理借出",
+      "precondition": "预约 RS20261228123549261 状态为已驳回",
+      "steps": "POST /lab/borrow 提交该预约",
+      "expected": "code=500，提示只有“已通过”状态的预约单才能办理借出",
+      "actual": "code=500，msg=借出失败：只有“已通过”状态的预约单才能办理借出",
+      "result": "通过"
+    },
+    {
+      "id": "TC-40",
+      "module": "借用归还",
+      "title": "已通过的预约办理借出登记成功",
+      "precondition": "预约 RS20261228123549597 已通过，设备状态为已预约",
+      "steps": "labadmin POST /lab/borrow",
+      "expected": "code=200，生成借用单（借用中），设备状态变为 2（借出）",
+      "actual": "code=200，borrowNo=BR20261228123549334，借用状态=0，设备状态=2",
+      "result": "通过"
+    },
+    {
+      "id": "TC-41",
+      "module": "借用归还",
+      "title": "同一预约单不能重复办理借出",
+      "precondition": "该预约已借出且未归还，设备状态为借出",
+      "steps": "再次 POST /lab/borrow",
+      "expected": "code=500，提示设备当前状态为“借出”无法办理借出",
+      "actual": "code=500，msg=借出失败：设备【测试设备-函数信号发生器】当前状态为“借出”，无法办理借出",
+      "result": "通过"
+    },
+    {
+      "id": "TC-42",
+      "module": "借用归还",
+      "title": "归还验收成功，设备回库且预约自动完成",
+      "precondition": "借用单 BR20261228123549334 借用中",
+      "steps": "PUT /lab/borrow/return",
+      "expected": "借用状态=1（已归还），设备状态=0（在库），预约状态=4（已完成）",
+      "actual": "借用状态=1，设备状态=0，预约状态=4，验收=接口测试归还：外观完好，配件齐全",
+      "result": "通过"
+    },
+    {
+      "id": "TC-43",
+      "module": "借用归还",
+      "title": "已归还的借用记录不能重复归还",
+      "precondition": "借用单状态为已归还",
+      "steps": "再次 PUT /lab/borrow/return",
+      "expected": "code=500，提示请勿重复操作",
+      "actual": "code=500，msg=归还失败：该借用记录已归还，请勿重复操作",
+      "result": "通过"
+    },
+    {
+      "id": "TC-44",
+      "module": "借用归还",
+      "title": "未归还的借用记录不能删除",
+      "precondition": "借用单 1 状态为借用中",
+      "steps": "DELETE /lab/borrow/1",
+      "expected": "code=500，提示尚未归还，不能删除",
+      "actual": "code=500，msg=删除失败：借用单【BR202612260001】尚未归还，不能删除",
+      "result": "通过"
+    },
+    {
+      "id": "TC-45",
+      "module": "借用归还",
+      "title": "到期未归还的借用记录被标记为逾期",
+      "precondition": "借用单 2 应归还时间为 2026-12-27 18:00，已过期",
+      "steps": "GET /lab/borrow/list?status=2",
+      "expected": "存在逾期记录且包含借用单 BR202612200001",
+      "actual": "total=2，borrowNos=['BR202612240001', 'BR202612200001']",
+      "result": "通过"
+    },
+    {
+      "id": "TC-46",
+      "module": "维修报修",
+      "title": "在库设备提交报修成功，设备变为维修中",
+      "precondition": "设备 EQ-TEST-0001 在库",
+      "steps": "student01 POST /lab/repair",
+      "expected": "code=200，生成待处理报修单，设备状态=3（维修中）",
+      "actual": "code=200，repairNo=RP20261228123550729，状态=0，设备状态=3",
+      "result": "通过"
+    },
+    {
+      "id": "TC-47",
+      "module": "维修报修",
+      "title": "维修中设备不能重复报修",
+      "precondition": "设备状态为维修中",
+      "steps": "再次 POST /lab/repair",
+      "expected": "code=500，提示仅“在库”设备可提交报修",
+      "actual": "code=500，msg=报修失败：设备【测试设备-函数信号发生器】当前状态为“维修中”，仅“在库”设备可提交报修（借用中请先归还，已预约请先取消预约）",
+      "result": "通过"
+    },
+    {
+      "id": "TC-48",
+      "module": "维修报修",
+      "title": "维修中设备不能被预约",
+      "precondition": "设备状态为维修中",
+      "steps": "POST /lab/reservation 预约该设备",
+      "expected": "code=500，提示暂不可预约",
+      "actual": "code=500，msg=预约失败：设备【测试设备-函数信号发生器】当前状态为“维修中”，暂不可预约",
+      "result": "通过"
+    },
+    {
+      "id": "TC-49",
+      "module": "维修报修",
+      "title": "开始维修：报修单状态变为维修中",
+      "precondition": "报修单待处理",
+      "steps": "PUT /lab/repair/handle status=1",
+      "expected": "code=200，status=1，记录维修人",
+      "actual": "code=200，status=1，repairUser=校内维修-测试员",
+      "result": "通过"
+    },
+    {
+      "id": "TC-50",
+      "module": "维修报修",
+      "title": "完成维修未填写维修结果被拒绝",
+      "precondition": "报修单维修中",
+      "steps": "PUT /lab/repair/handle status=2，repairResult 为空",
+      "expected": "code=500，提示请填写维修结果",
+      "actual": "code=500，msg=处理失败：请填写维修结果",
+      "result": "通过"
+    },
+    {
+      "id": "TC-51",
+      "module": "维修报修",
+      "title": "完成维修：报修单完成且设备恢复在库",
+      "precondition": "报修单维修中",
+      "steps": "PUT /lab/repair/handle status=2 并填写维修结果",
+      "expected": "code=200，报修状态=2（已完成），finishTime 非空，设备状态=0（在库）",
+      "actual": "code=200，报修状态=2，finishTime=2026-12-28 12:35:50，设备状态=0",
+      "result": "通过"
+    },
+    {
+      "id": "TC-52",
+      "module": "维修报修",
+      "title": "未完成的报修单不能删除",
+      "precondition": "报修单 1 状态为维修中",
+      "steps": "DELETE /lab/repair/1",
+      "expected": "code=500，提示尚未完成维修，不能删除",
+      "actual": "code=500，msg=删除失败：报修单【RP202612240001】尚未完成维修，不能删除",
+      "result": "通过"
+    },
+    {
+      "id": "TC-53",
+      "module": "维修报修",
+      "title": "已完成的报修单可以删除",
+      "precondition": "测试报修单已完成",
+      "steps": "DELETE /lab/repair/100",
+      "expected": "code=200",
+      "actual": "code=200，msg=操作成功",
+      "result": "通过"
+    },
+    {
+      "id": "TC-54",
+      "module": "设备台账",
+      "title": "删除测试设备后台账恢复 30 台",
+      "precondition": "测试设备状态为在库",
+      "steps": "DELETE /lab/equipment/100",
+      "expected": "code=200，设备总数回到 30",
+      "actual": "code=200，total=30",
+      "result": "通过"
+    },
+    {
+      "id": "TC-55",
+      "module": "统计看板",
+      "title": "看板接口返回完整统计指标",
+      "precondition": "admin 登录",
+      "steps": "GET /lab/dashboard/data",
+      "expected": "包含设备总览、待办、图表数据，且各状态设备数之和等于设备总数",
+      "actual": "total=30，各状态合计=30，图表键=['categoryStat', 'labStat', 'reservationTrend', 'borrowStatusStat', 'repairStatusStat']",
+      "result": "通过"
+    },
+    {
+      "id": "TC-56",
+      "module": "统计看板",
+      "title": "学生角色可以查看统计看板",
+      "precondition": "student01 登录",
+      "steps": "GET /lab/dashboard/data",
+      "expected": "code=200",
+      "actual": "code=200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-57",
+      "module": "数据字典",
+      "title": "设备状态字典包含 5 个状态项",
+      "precondition": "字典 lab_equipment_status 已配置",
+      "steps": "GET /system/dict/data/type/lab_equipment_status",
+      "expected": "返回 5 项：在库、已预约、借出、维修中、报废",
+      "actual": "共 5 项：['在库', '已预约', '借出', '维修中', '报废']",
+      "result": "通过"
+    },
+    {
+      "id": "TC-58",
+      "module": "定时任务",
+      "title": "借用逾期扫描定时任务已注册",
+      "precondition": "sys_job 已初始化任务 100",
+      "steps": "GET /monitor/job/list?jobName=实验室设备借用逾期扫描",
+      "expected": "存在任务，调用目标为 labOverdueTask.markOverdue()，cron 为 0 */5 * * * ?",
+      "actual": "jobId=100，invokeTarget=labOverdueTask.markOverdue()，cron=0 */5 * * * ?",
+      "result": "通过"
+    },
+    {
+      "id": "TC-59",
+      "module": "定时任务",
+      "title": "手动执行一次逾期扫描任务成功并生成调度日志",
+      "precondition": "任务已注册",
+      "steps": "PUT /monitor/job/run 后查询 /monitor/jobLog/list",
+      "expected": "code=200，生成调度日志且 status=0（成功）",
+      "actual": "run code=200，日志条数=1，最新日志状态=0，异常=",
+      "result": "通过"
+    },
+    {
+      "id": "TC-60",
+      "module": "数据隔离加固",
+      "title": "学生查看他人借用详情被拒绝",
+      "precondition": "借用单 6 属于 student03（陈思远），student01 与其无关",
+      "steps": "student01 调用 GET /lab/borrow/6",
+      "expected": "code=500，提示“无权查看他人的借用信息”",
+      "actual": "code=500，msg=无权查看他人的借用信息",
+      "result": "通过"
+    },
+    {
+      "id": "TC-61",
+      "module": "数据隔离加固",
+      "title": "学生查看他人报修详情被拒绝",
+      "precondition": "报修单 6 属于 student04（赵雨桐）",
+      "steps": "student01 调用 GET /lab/repair/6",
+      "expected": "code=500，提示“无权查看他人的报修信息”",
+      "actual": "code=500，msg=无权查看他人的报修信息",
+      "result": "通过"
+    },
+    {
+      "id": "TC-62",
+      "module": "数据隔离加固",
+      "title": "本人可正常查看自己的借用与报修详情",
+      "precondition": "student03 拥有借用单 6；student04 拥有报修单 6",
+      "steps": "分别用本人 token 查询详情",
+      "expected": "两个请求均 code=200 且返回对应单号",
+      "actual": "borrow code=200（BR202612270001），repair code=200（RP202612120001）",
+      "result": "通过"
+    },
+    {
+      "id": "TC-63",
+      "module": "状态机加固",
+      "title": "已办理借出且未归还的预约不能取消",
+      "precondition": "预约 1 状态为已通过，且关联借用单 1 处于借用中",
+      "steps": "student01 PUT /lab/reservation/cancel/1",
+      "expected": "code=500，提示该预约已办理借出，请先归还设备",
+      "actual": "code=500，msg=取消失败：该预约已办理借出且设备尚未归还，请先归还设备",
+      "result": "通过"
+    },
+    {
+      "id": "TC-64",
+      "module": "状态机加固",
+      "title": "编辑设备台账不能直接篡改设备状态",
+      "precondition": "设备 4（数字示波器）状态为在库(0)",
+      "steps": "admin PUT /lab/equipment 携带 status=4 修改设备 4",
+      "expected": "接口返回 200，但设备状态仍保持 0（在库），状态只能由业务流程驱动",
+      "actual": "code=200，设备状态=0",
+      "result": "通过"
+    },
+    {
+      "id": "TC-65",
+      "module": "状态机加固",
+      "title": "新增设备强制以“在库”状态入库",
+      "precondition": "提交新增设备时故意携带 status=4",
+      "steps": "POST /lab/equipment 后查询该设备",
+      "expected": "新增成功且设备状态为 0（在库）",
+      "actual": "code=200，assetNo=EQ-TEST-SCRAP，status=0",
+      "result": "通过"
+    },
+    {
+      "id": "TC-66",
+      "module": "设备报废",
+      "title": "在库设备办理报废登记成功",
+      "precondition": "测试设备 EQ-TEST-SCRAP 状态为在库",
+      "steps": "PUT /lab/equipment/scrap/{id}",
+      "expected": "code=200，设备状态变为 4（报废）",
+      "actual": "code=200，status=4",
+      "result": "通过"
+    },
+    {
+      "id": "TC-67",
+      "module": "设备报废",
+      "title": "已报废设备不能重复报废",
+      "precondition": "设备状态已为报废(4)",
+      "steps": "再次调用报废接口",
+      "expected": "code=500，提示已处于报废状态",
+      "actual": "code=500，msg=报废失败：设备【测试设备-待报废信号源】已处于报废状态，请勿重复操作",
+      "result": "通过"
+    },
+    {
+      "id": "TC-68",
+      "module": "设备报废",
+      "title": "借出中的设备不能办理报废",
+      "precondition": "设备 2 状态为借出(2)",
+      "steps": "PUT /lab/equipment/scrap/2",
+      "expected": "code=500，提示仅“在库”设备可办理报废",
+      "actual": "code=500，msg=报废失败：仅“在库”设备可办理报废，设备【高性能图形工作站】当前状态为“借出”",
+      "result": "通过"
+    },
+    {
+      "id": "TC-69",
+      "module": "设备报废",
+      "title": "已报废的测试设备可以归档删除",
+      "precondition": "测试设备状态为报废(4)",
+      "steps": "DELETE /lab/equipment/{id}",
+      "expected": "code=200",
+      "actual": "code=200，msg=操作成功",
+      "result": "通过"
+    },
+    {
+      "id": "TC-70",
+      "module": "实验室信息",
+      "title": "新增同名实验室被拒绝",
+      "precondition": "已存在实验室“计算机基础实验室”",
+      "steps": "POST /lab/laboratory 提交重复名称",
+      "expected": "code=500，提示实验室名称已存在",
+      "actual": "code=500，msg=新增失败：实验室名称【计算机基础实验室】已存在",
+      "result": "通过"
+    },
+    {
+      "id": "TC-71",
+      "module": "设备分类",
+      "title": "分类列表返回关联设备数量统计",
+      "precondition": "分类 1（分析仪器）下有 3 台设备",
+      "steps": "GET /lab/category/list",
+      "expected": "categoryId=1 的 equipmentCount=3",
+      "actual": "equipmentCount=3",
+      "result": "通过"
+    },
+    {
+      "id": "TC-72",
+      "module": "实验室信息",
+      "title": "实验室列表返回设备数量且共 6 间实验室",
+      "precondition": "扩展后共 6 间实验室，人工智能实验室有 4 台设备",
+      "steps": "GET /lab/laboratory/list",
+      "expected": "total=6，labId=5 的 equipmentCount=4",
+      "actual": "total=6，lab5 equipmentCount=4",
+      "result": "通过"
+    },
+    {
+      "id": "TC-73",
+      "module": "状态机加固",
+      "title": "已完成的报修单不能被再次处理",
+      "precondition": "报修单 6 状态为已完成(2)",
+      "steps": "PUT /lab/repair/handle status=2",
+      "expected": "code=500，提示报修单已维修完成，请勿重复处理",
+      "actual": "code=500，msg=处理失败：该报修单已维修完成，请勿重复处理",
+      "result": "通过"
+    },
+    {
+      "id": "TC-74",
+      "module": "统计看板",
+      "title": "管理端看板返回扩展指标与待办清单",
+      "precondition": "admin 登录，基线数据为 30 台设备 / 5 个分类 / 6 间实验室",
+      "steps": "GET /lab/dashboard/data",
+      "expected": "isManager=true，activeAssetValue=454865，待审批清单 5 条，逾期清单 2 条，含 mySummary",
+      "actual": "isManager=True，asset=454865.0，cats=5，labs=6，pendingList=5，overdueList=2",
+      "result": "通过"
+    },
+    {
+      "id": "TC-75",
+      "module": "统计看板",
+      "title": "学生端看板返回“我的预约/借用”个人视角数据",
+      "precondition": "student03（陈思远）有 3 条待审批、2 条已通过、1 条借用中",
+      "steps": "student03 GET /lab/dashboard/data",
+      "expected": "isManager=false，mySummary.pendingReservationCount=3，approvedReservationCount=2，borrowingCount=1，最近预约 5 条，管理端待办清单为空",
+      "actual": "isManager=False，myPending=3，myApproved=2，myBorrowing=1，recent=5，pendingList=0",
+      "result": "通过"
+    },
+    {
+      "id": "TC-76",
+      "module": "数据导出",
+      "title": "设备台账/预约/借用/报修四个模块导出接口均返回有效 xlsx",
+      "precondition": "admin 登录，使用导出接口 POST /**/export",
+      "steps": "依次 POST /lab/equipment|reservation|borrow|repair/export",
+      "expected": "四个接口均返回 HTTP 200、xlsx 文件流（以 PK 开头）且文件大小 > 2.5KB",
+      "actual": "equipment: HTTP 200, 6398 字节；reservation: HTTP 200, 8406 字节；borrow: HTTP 200, 5825 字节；repair: HTTP 200, 5324 字节",
+      "result": "通过"
+    },
+    {
+      "id": "TC-77",
+      "module": "数据导出",
+      "title": "学生导出预约数据仅包含本人记录（文件显著小于管理端全量导出）",
+      "precondition": "student01 仅 11 条预约，管理端全量 44 条",
+      "steps": "student01 POST /lab/reservation/export 与管理端导出对比",
+      "expected": "导出成功（PK 文件头）且体积小于管理端全量导出",
+      "actual": "学生导出 HTTP 200，5518 字节；管理端导出 8406 字节",
+      "result": "通过"
+    }
+  ]
+}

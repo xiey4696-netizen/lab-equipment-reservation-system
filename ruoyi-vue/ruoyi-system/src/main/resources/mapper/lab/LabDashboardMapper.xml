@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.lab.mapper.LabDashboardMapper">
+
+    <select id="countEquipmentTotal" resultType="int">
+        select count(*) from lab_equipment where del_flag = '0'
+    </select>
+
+    <select id="countEquipmentByStatus" parameterType="String" resultType="int">
+        select count(*) from lab_equipment where del_flag = '0' and status = #{status}
+    </select>
+
+    <select id="countReservationByStatus" parameterType="String" resultType="int">
+        select count(*) from lab_reservation where del_flag = '0' and status = #{status}
+    </select>
+
+    <select id="countBorrowByStatus" parameterType="String" resultType="int">
+        select count(*) from lab_borrow_record where del_flag = '0' and status = #{status}
+    </select>
+
+    <select id="countRepairByStatus" parameterType="String" resultType="int">
+        select count(*) from lab_repair_record where del_flag = '0' and status = #{status}
+    </select>
+
+    <select id="sumEquipmentPrice" resultType="java.math.BigDecimal">
+        select ifnull(sum(price), 0) from lab_equipment where del_flag = '0' and status != '4'
+    </select>
+
+    <select id="countLaboratoryTotal" resultType="int">
+        select count(*) from lab_laboratory where del_flag = '0'
+    </select>
+
+    <select id="countCategoryTotal" resultType="int">
+        select count(*) from lab_category where del_flag = '0'
+    </select>
+
+    <select id="countReservationByStatusAndApplicant" resultType="int">
+        select count(*) from lab_reservation
+        where del_flag = '0' and status = #{status} and applicant_id = #{applicantId}
+    </select>
+
+    <select id="countBorrowByStatusAndBorrower" resultType="int">
+        select count(*) from lab_borrow_record
+        where del_flag = '0' and status = #{status} and borrower_id = #{borrowerId}
+    </select>
+
+    <select id="selectPendingReservationList" resultType="java.util.LinkedHashMap">
+        select r.reservation_id as reservationId, r.reservation_no as reservationNo, r.applicant_name as applicantName,
+               e.equipment_name as equipmentName, e.asset_no as assetNo, l.lab_name as labName,
+               date_format(r.use_date, '%Y-%m-%d') as useDate,
+               r.start_time as startTime, r.end_time as endTime, date_format(r.create_time, '%m-%d %H:%i') as createTime
+        from lab_reservation r
+        left join lab_equipment e on e.equipment_id = r.equipment_id
+        left join lab_laboratory l on l.lab_id = e.lab_id
+        where r.del_flag = '0' and r.status = '0'
+        order by r.create_time desc, r.reservation_id desc
+        limit #{limit}
+    </select>
+
+    <select id="selectOverdueBorrowList" resultType="java.util.LinkedHashMap">
+        select b.borrow_id as borrowId, b.borrow_no as borrowNo, b.borrower_name as borrowerName,
+               e.equipment_name as equipmentName, date_format(b.due_time, '%Y-%m-%d %H:%i') as dueTime
+        from lab_borrow_record b
+        left join lab_equipment e on e.equipment_id = b.equipment_id
+        where b.del_flag = '0' and b.status = '2'
+        order by b.due_time asc, b.borrow_id desc
+        limit #{limit}
+    </select>
+
+    <select id="selectMyRecentReservations" resultType="java.util.LinkedHashMap">
+        select r.reservation_id as reservationId, r.reservation_no as reservationNo, e.equipment_name as equipmentName,
+               e.asset_no as assetNo, l.lab_name as labName,
+               date_format(r.use_date, '%Y-%m-%d') as useDate, r.start_time as startTime, r.end_time as endTime,
+               r.status as status, date_format(r.create_time, '%Y-%m-%d %H:%i') as createTime
+        from lab_reservation r
+        left join lab_equipment e on e.equipment_id = r.equipment_id
+        left join lab_laboratory l on l.lab_id = e.lab_id
+        where r.del_flag = '0' and r.applicant_id = #{applicantId}
+        order by r.create_time desc, r.reservation_id desc
+        limit #{limit}
+    </select>
+
+    <select id="selectCategoryStat" resultType="java.util.LinkedHashMap">
+        select c.category_name as name, count(e.equipment_id) as value
+        from lab_category c
+        left join lab_equipment e on e.category_id = c.category_id and e.del_flag = '0'
+        where c.del_flag = '0'
+        group by c.category_id, c.category_name, c.order_num
+        order by c.order_num asc, c.category_id asc
+    </select>
+
+    <select id="selectLabStat" resultType="java.util.LinkedHashMap">
+        select l.lab_name as name, count(e.equipment_id) as value
+        from lab_laboratory l
+        left join lab_equipment e on e.lab_id = l.lab_id and e.del_flag = '0'
+        where l.del_flag = '0'
+        group by l.lab_id, l.lab_name
+        order by l.lab_id asc
+    </select>
+
+    <select id="selectReservationTrend" resultType="java.util.LinkedHashMap">
+        select date_format(d.dt, '%m-%d') as label, ifnull(count(r.reservation_id), 0) as value
+        from (
+            select curdate() as dt
+            union all select date_sub(curdate(), interval 1 day)
+            union all select date_sub(curdate(), interval 2 day)
+            union all select date_sub(curdate(), interval 3 day)
+            union all select date_sub(curdate(), interval 4 day)
+            union all select date_sub(curdate(), interval 5 day)
+            union all select date_sub(curdate(), interval 6 day)
+        ) d
+        left join lab_reservation r on r.use_date = d.dt and r.del_flag = '0'
+        group by d.dt
+        order by d.dt asc
+    </select>
+
+    <select id="selectBorrowStatusStat" resultType="java.util.LinkedHashMap">
+        select status as name, count(*) as value
+        from lab_borrow_record
+        where del_flag = '0'
+        group by status
+        order by status asc
+    </select>
+
+    <select id="selectRepairStatusStat" resultType="java.util.LinkedHashMap">
+        select status as name, count(*) as value
+        from lab_repair_record
+        where del_flag = '0'
+        group by status
+        order by status asc
+    </select>
+</mapper>

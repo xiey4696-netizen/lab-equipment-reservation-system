@@ -1,0 +1,54 @@
+{
+  "baseUrl": "http://127.0.0.1:8088",
+  "time": "2026-12-28 12:33:32",
+  "steps": [
+    {
+      "name": "SPA 路由直接访问回退到登录页",
+      "ok": true,
+      "detail": "http://127.0.0.1:8088/login?redirect=/lab/dashboard"
+    },
+    {
+      "name": "管理员经 Nginx /prod-api 登录成功",
+      "ok": true,
+      "detail": "http://127.0.0.1:8088/index"
+    },
+    {
+      "name": "管理端看板核心指标渲染",
+      "ok": true,
+      "detail": "资产总值 45.49 万 / 待审批清单"
+    },
+    {
+      "name": "看板 6 个 ECharts 图表渲染",
+      "ok": true,
+      "detail": "canvas=6"
+    },
+    {
+      "name": "设备台账导出经 Nginx 代理下载成功",
+      "ok": true,
+      "detail": "设备台账_1798432422318.xlsx 6397 字节"
+    },
+    {
+      "name": "子路由 /lab/audit 刷新不 404 且数据加载",
+      "ok": true,
+      "detail": "待审批行=10"
+    },
+    {
+      "name": "学生端看板个人面板渲染",
+      "ok": true,
+      "detail": "student03 陈思远"
+    },
+    {
+      "name": "学生端看板图表渲染",
+      "ok": true,
+      "detail": "canvas=6"
+    },
+    {
+      "name": "浏览器控制台无报错",
+      "ok": true,
+      "detail": "0 error"
+    }
+  ],
+  "consoleErrors": [],
+  "passed": 9,
+  "total": 9
+}

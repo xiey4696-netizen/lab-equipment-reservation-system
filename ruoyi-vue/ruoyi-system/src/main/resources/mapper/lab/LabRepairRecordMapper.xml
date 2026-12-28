@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.lab.mapper.LabRepairRecordMapper">
+
+    <resultMap type="LabRepairRecord" id="LabRepairRecordResult">
+        <id     property="repairId"      column="repair_id"      />
+        <result property="repairNo"      column="repair_no"      />
+        <result property="equipmentId"   column="equipment_id"   />
+        <result property="reporterId"    column="reporter_id"    />
+        <result property="reporterName"  column="reporter_name"  />
+        <result property="faultDesc"     column="fault_desc"     />
+        <result property="reportTime"    column="report_time"    />
+        <result property="status"        column="status"         />
+        <result property="repairUser"    column="repair_user"    />
+        <result property="repairResult"  column="repair_result"  />
+        <result property="finishTime"    column="finish_time"    />
+        <result property="delFlag"       column="del_flag"       />
+        <result property="createBy"      column="create_by"      />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"      column="update_by"      />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"        column="remark"         />
+        <result property="equipmentName" column="equipment_name" />
+        <result property="assetNo"       column="asset_no"       />
+    </resultMap>
+
+    <sql id="selectRepairVo">
+        select p.repair_id, p.repair_no, p.equipment_id, p.reporter_id, p.reporter_name, p.fault_desc, p.report_time,
+               p.status, p.repair_user, p.repair_result, p.finish_time, p.del_flag,
+               p.create_by, p.create_time, p.update_by, p.update_time, p.remark,
+               e.equipment_name, e.asset_no
+        from lab_repair_record p
+        left join lab_equipment e on e.equipment_id = p.equipment_id
+    </sql>
+
+    <select id="selectRepairList" parameterType="LabRepairRecord" resultMap="LabRepairRecordResult">
+        <include refid="selectRepairVo"/>
+        <where>
+            p.del_flag = '0'
+            <if test="repairNo != null and repairNo != ''">
+                AND p.repair_no like concat('%', #{repairNo}, '%')
+            </if>
+            <if test="reporterName != null and reporterName != ''">
+                AND p.reporter_name like concat('%', #{reporterName}, '%')
+            </if>
+            <if test="reporterId != null">
+                AND p.reporter_id = #{reporterId}
+            </if>
+            <if test="equipmentId != null">
+                AND p.equipment_id = #{equipmentId}
+            </if>
+            <if test="status != null and status != ''">
+                AND p.status = #{status}
+            </if>
+            <if test="equipmentName != null and equipmentName != ''">
+                AND e.equipment_name like concat('%', #{equipmentName}, '%')
+            </if>
+        </where>
+        order by p.report_time desc, p.repair_id desc
+    </select>
+
+    <select id="selectRepairById" parameterType="Long" resultMap="LabRepairRecordResult">
+        <include refid="selectRepairVo"/>
+        where p.repair_id = #{repairId} and p.del_flag = '0'
+    </select>
+
+    <insert id="insertRepair" parameterType="LabRepairRecord" useGeneratedKeys="true" keyProperty="repairId">
+        insert into lab_repair_record (repair_no, equipment_id, reporter_id, reporter_name, fault_desc, report_time,
+                                       status, repair_user, repair_result, del_flag, create_by, create_time, remark)
+        values (#{repairNo}, #{equipmentId}, #{reporterId}, #{reporterName}, #{faultDesc}, #{reportTime},
+                '0', '', '', '0', #{createBy}, sysdate(), #{remark})
+    </insert>
+
+    <update id="updateRepair" parameterType="LabRepairRecord">
+        update lab_repair_record
+        <set>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="repairUser != null">repair_user = #{repairUser},</if>
+            <if test="repairResult != null">repair_result = #{repairResult},</if>
+            <if test="finishTime != null">finish_time = #{finishTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where repair_id = #{repairId} and del_flag = '0'
+    </update>
+
+    <update id="startRepair">
+        update lab_repair_record
+        set status = '1', repair_user = #{repairUser}, update_by = #{updateBy}, update_time = sysdate()
+        where repair_id = #{repairId} and status = '0' and del_flag = '0'
+    </update>
+
+    <update id="finishRepair">
+        update lab_repair_record
+        set status = '2', repair_user = #{repairUser}, repair_result = #{repairResult}, finish_time = #{finishTime},
+            update_by = #{updateBy}, update_time = sysdate()
+        where repair_id = #{repairId} and status in ('0', '1') and del_flag = '0'
+    </update>
+
+    <update id="deleteRepairById" parameterType="Long">
+        update lab_repair_record set del_flag = '2', update_time = sysdate() where repair_id = #{repairId}
+    </update>
+
+    <update id="deleteRepairByIds" parameterType="Long[]">
+        update lab_repair_record set del_flag = '2', update_time = sysdate()
+        where repair_id in
+        <foreach item="repairId" collection="array" open="(" separator="," close=")">
+            #{repairId}
+        </foreach>
+    </update>
+
+    <select id="countUnfinishedByEquipmentId" parameterType="Long" resultType="int">
+        select count(*) from lab_repair_record
+        where del_flag = '0' and equipment_id = #{equipmentId} and status in ('0', '1')
+    </select>
+</mapper>

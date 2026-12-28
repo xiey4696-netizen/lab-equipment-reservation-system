@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.lab.mapper.LabBorrowRecordMapper">
+
+    <resultMap type="LabBorrowRecord" id="LabBorrowRecordResult">
+        <id     property="borrowId"      column="borrow_id"      />
+        <result property="borrowNo"      column="borrow_no"      />
+        <result property="reservationId" column="reservation_id" />
+        <result property="equipmentId"   column="equipment_id"   />
+        <result property="borrowerId"    column="borrower_id"    />
+        <result property="borrowerName"  column="borrower_name"  />
+        <result property="borrowTime"    column="borrow_time"    />
+        <result property="dueTime"       column="due_time"       />
+        <result property="returnTime"    column="return_time"    />
+        <result property="returnCheck"   column="return_check"   />
+        <result property="status"        column="status"         />
+        <result property="delFlag"       column="del_flag"       />
+        <result property="createBy"      column="create_by"      />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"      column="update_by"      />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"        column="remark"         />
+        <result property="equipmentName" column="equipment_name" />
+        <result property="assetNo"       column="asset_no"       />
+        <result property="reservationNo" column="reservation_no" />
+    </resultMap>
+
+    <sql id="selectBorrowVo">
+        select b.borrow_id, b.borrow_no, b.reservation_id, b.equipment_id, b.borrower_id, b.borrower_name,
+               b.borrow_time, b.due_time, b.return_time, b.return_check, b.status, b.del_flag,
+               b.create_by, b.create_time, b.update_by, b.update_time, b.remark,
+               e.equipment_name, e.asset_no, r.reservation_no
+        from lab_borrow_record b
+        left join lab_equipment e on e.equipment_id = b.equipment_id
+        left join lab_reservation r on r.reservation_id = b.reservation_id
+    </sql>
+
+    <select id="selectBorrowList" parameterType="LabBorrowRecord" resultMap="LabBorrowRecordResult">
+        <include refid="selectBorrowVo"/>
+        <where>
+            b.del_flag = '0'
+            <if test="borrowNo != null and borrowNo != ''">
+                AND b.borrow_no like concat('%', #{borrowNo}, '%')
+            </if>
+            <if test="borrowerName != null and borrowerName != ''">
+                AND b.borrower_name like concat('%', #{borrowerName}, '%')
+            </if>
+            <if test="borrowerId != null">
+                AND b.borrower_id = #{borrowerId}
+            </if>
+            <if test="equipmentId != null">
+                AND b.equipment_id = #{equipmentId}
+            </if>
+            <if test="status != null and status != ''">
+                AND b.status = #{status}
+            </if>
+            <if test="equipmentName != null and equipmentName != ''">
+                AND e.equipment_name like concat('%', #{equipmentName}, '%')
+            </if>
+        </where>
+        order by b.borrow_id desc
+    </select>
+
+    <select id="selectBorrowById" parameterType="Long" resultMap="LabBorrowRecordResult">
+        <include refid="selectBorrowVo"/>
+        where b.borrow_id = #{borrowId} and b.del_flag = '0'
+    </select>
+
+    <insert id="insertBorrow" parameterType="LabBorrowRecord" useGeneratedKeys="true" keyProperty="borrowId">
+        insert into lab_borrow_record (borrow_no, reservation_id, equipment_id, borrower_id, borrower_name, borrow_time, due_time,
+                                       return_check, status, del_flag, create_by, create_time, remark)
+        values (#{borrowNo}, #{reservationId}, #{equipmentId}, #{borrowerId}, #{borrowerName}, #{borrowTime}, #{dueTime},
+                '', '0', '0', #{createBy}, sysdate(), #{remark})
+    </insert>
+
+    <update id="returnBorrow" parameterType="LabBorrowRecord">
+        update lab_borrow_record
+        set return_time = #{returnTime}, return_check = #{returnCheck}, status = '1',
+            update_by = #{updateBy}, update_time = sysdate()
+        where borrow_id = #{borrowId} and status in ('0', '2') and del_flag = '0'
+    </update>
+
+    <update id="deleteBorrowById" parameterType="Long">
+        update lab_borrow_record set del_flag = '2', update_time = sysdate() where borrow_id = #{borrowId}
+    </update>
+
+    <update id="deleteBorrowByIds" parameterType="Long[]">
+        update lab_borrow_record set del_flag = '2', update_time = sysdate()
+        where borrow_id in
+        <foreach item="borrowId" collection="array" open="(" separator="," close=")">
+            #{borrowId}
+        </foreach>
+    </update>
+
+    <update id="markOverdue">
+        update lab_borrow_record
+        set status = '2', update_time = sysdate()
+        where del_flag = '0' and status = '0' and due_time &lt; sysdate()
+    </update>
+
+    <select id="countActiveByReservationId" parameterType="Long" resultType="int">
+        select count(*) from lab_borrow_record
+        where del_flag = '0' and reservation_id = #{reservationId} and status in ('0', '2')
+    </select>
+</mapper>
