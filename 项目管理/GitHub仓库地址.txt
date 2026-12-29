@@ -13,12 +13,12 @@ https://github.com/xiey4696-netizen/lab-equipment-reservation-system
 2. 提交材料目录：项目计划书、任务清单、测试材料、答辩 PPT、演示视频、6 份个人实验报告和运行截图；
 3. 项目管理目录：任务清单、总方案、公网地址、钉钉提交清单和提交说明；
 4. 参考资料目录：老师提供的 RuoYi 基线工程、规则文件和学习资料；
-5. GitHub Release 附件：136 MB 完整提交压缩包（超过 GitHub 单文件 100 MB 限制，因此通过 Release 发布）。
+5. GitHub Release 附件：约 178 MB 的完整提交压缩包（超过 GitHub 单文件 100 MB 限制，因此通过 Release 发布）。
 
 Release 地址：
 https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/tag/v1.0.0
 
-Release 页面显示中文附件名称“软件工程242班+第十组+实验室设备预约与借用管理系统.zip”；为兼容 GitHub 下载链路，实际下载文件名为 lab-equipment-reservation-system-final.zip，文件内容与本地正式提交压缩包完全一致。
+Release 附件下载文件名为 lab-equipment-reservation-system-final.zip；为兼容 GitHub 下载链路使用英文文件名，文件内容与本地中文命名的正式提交压缩包完全一致；最终字节数和 SHA256 以 GitHub Release 附件页面及发布时校验结果为准。
 
 公网演示地址：
 https://well-shaved-britney-atmospheric.trycloudflare.com

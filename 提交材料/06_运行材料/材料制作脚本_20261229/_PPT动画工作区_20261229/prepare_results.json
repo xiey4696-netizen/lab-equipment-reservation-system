@@ -1,0 +1,122 @@
+[
+  {
+    "index": 1,
+    "slide_id": "pmw",
+    "effects": 8,
+    "file": "slide_01_pmw.xml"
+  },
+  {
+    "index": 2,
+    "slide_id": "pmJ",
+    "effects": 29,
+    "file": "slide_02_pmJ.xml"
+  },
+  {
+    "index": 3,
+    "slide_id": "pmj",
+    "effects": 28,
+    "file": "slide_03_pmj.xml"
+  },
+  {
+    "index": 4,
+    "slide_id": "pmu",
+    "effects": 44,
+    "file": "slide_04_pmu.xml"
+  },
+  {
+    "index": 5,
+    "slide_id": "pmo",
+    "effects": 37,
+    "file": "slide_05_pmo.xml"
+  },
+  {
+    "index": 6,
+    "slide_id": "pmZ",
+    "effects": 44,
+    "file": "slide_06_pmZ.xml"
+  },
+  {
+    "index": 7,
+    "slide_id": "pmY",
+    "effects": 64,
+    "file": "slide_07_pmY.xml"
+  },
+  {
+    "index": 8,
+    "slide_id": "pms",
+    "effects": 24,
+    "file": "slide_08_pms.xml"
+  },
+  {
+    "index": 9,
+    "slide_id": "pmM",
+    "effects": 12,
+    "file": "slide_09_pmM.xml"
+  },
+  {
+    "index": 10,
+    "slide_id": "pmq",
+    "effects": 51,
+    "file": "slide_10_pmq.xml"
+  },
+  {
+    "index": 11,
+    "slide_id": "pmg",
+    "effects": 56,
+    "file": "slide_11_pmg.xml"
+  },
+  {
+    "index": 12,
+    "slide_id": "pmN",
+    "effects": 28,
+    "file": "slide_12_pmN.xml"
+  },
+  {
+    "index": 13,
+    "slide_id": "pmm",
+    "effects": 11,
+    "file": "slide_13_pmm.xml"
+  },
+  {
+    "index": 14,
+    "slide_id": "pmi",
+    "effects": 11,
+    "file": "slide_14_pmi.xml"
+  },
+  {
+    "index": 15,
+    "slide_id": "pmW",
+    "effects": 19,
+    "file": "slide_15_pmW.xml"
+  },
+  {
+    "index": 16,
+    "slide_id": "pmT",
+    "effects": 25,
+    "file": "slide_16_pmT.xml"
+  },
+  {
+    "index": 17,
+    "slide_id": "pmC",
+    "effects": 29,
+    "file": "slide_17_pmC.xml"
+  },
+  {
+    "index": 18,
+    "slide_id": "pmb",
+    "effects": 43,
+    "file": "slide_18_pmb.xml"
+  },
+  {
+    "index": 19,
+    "slide_id": "pmK",
+    "effects": 19,
+    "file": "slide_19_pmK.xml"
+  },
+  {
+    "index": 20,
+    "slide_id": "pmV",
+    "effects": 17,
+    "file": "slide_20_pmV.xml"
+  }
+]

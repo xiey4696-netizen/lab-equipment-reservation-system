@@ -1,0 +1,211 @@
+[
+  {
+    "index": 1,
+    "title": "开场总览 · 公网可访问的完整系统",
+    "narration": "大家好，这是第十组《实验室设备预约与借用管理系统》课程设计演示。系统已经部署在公网服务器，使用浏览器即可访问，不需要安装客户端。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_01.wav",
+    "audio_duration": 12.01,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_01.png",
+    "overlay": null,
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_01.ass",
+    "clip_duration": 12.73
+  },
+  {
+    "index": 2,
+    "title": "公网登录 · 前后端分离与 JWT 认证",
+    "narration": "首先打开公网地址，进入系统登录页。系统采用前后端分离架构，登录认证由 Spring Security、JWT 和 Redis 共同支撑。公网环境开放自助注册，方便老师和同学现场体验。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_02.wav",
+    "audio_duration": 13.89,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_02.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_02.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_02.ass",
+    "clip_duration": 14.610000000000001
+  },
+  {
+    "index": 3,
+    "title": "自助注册 · 账号校验与密码确认",
+    "narration": "点击“立即注册”，填写账号、密码并确认密码。当前公网环境关闭图形验证码，注册接口会校验账号长度、密码规则和两次密码是否一致。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_03.wav",
+    "audio_duration": 13.48,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_03.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_03.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_03.ass",
+    "clip_duration": 14.200000000000001
+  },
+  {
+    "index": 4,
+    "title": "注册成功 · 学生角色与数据落库",
+    "narration": "注册成功后，系统默认分配学生角色并自动登录，进入学生工作台。新账号和登录日志会真实写入服务器 MySQL 数据库，而不是只保存在浏览器中。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_04.wav",
+    "audio_duration": 11.95,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_04.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_04.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_04.ass",
+    "clip_duration": 12.67
+  },
+  {
+    "index": 5,
+    "title": "学生工作台 · 指标卡与图表看板",
+    "narration": "学生端看板展示设备总数、在库、已预约、借出、维修中和报废数量，同时显示我的待审批、已通过待借出、借用中和逾期记录，以及预约趋势和设备状态图表。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_05.wav",
+    "audio_duration": 12.36,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_05.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_05.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_05.ass",
+    "clip_duration": 13.08
+  },
+  {
+    "index": 6,
+    "title": "设备台账 · 多条件查询与实时状态",
+    "narration": "在设备台账中，可以按设备名称、资产编号、设备分类、实验室和状态进行查询。列表展示资产编号、所属实验室、规格型号、保管人和实时状态，是预约、借用和维修的数据基础。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_06.wav",
+    "audio_duration": 14.27,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_06.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_06.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_06.ass",
+    "clip_duration": 14.99
+  },
+  {
+    "index": 7,
+    "title": "我的预约 · 申请记录与审批状态",
+    "narration": "在预约申请页面，学生可以查看本人的预约单号、设备、使用日期、时段、事由、审批状态、审批人和驳回原因。待审批或已通过的预约可以按规则取消。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_07.wav",
+    "audio_duration": 12.56,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_07.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_07.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_07.ass",
+    "clip_duration": 13.280000000000001
+  },
+  {
+    "index": 8,
+    "title": "新增预约 · 时段联动与冲突校验",
+    "narration": "点击“新增预约”，选择在库设备、使用日期、开始和结束时段，并填写使用事由。系统会校验设备状态、时间顺序以及同一设备在同一日期的时段冲突，提交后生成预约单号。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_08.wav",
+    "audio_duration": 16.32,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_08.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_08.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_08.ass",
+    "clip_duration": 17.04
+  },
+  {
+    "index": 9,
+    "title": "维修报修 · 本人故障记录可追溯",
+    "narration": "设备出现故障时，学生可以在维修报修页面查看本人报修记录，包括报修单号、故障描述、维修状态、维修人和维修结果，形成可追溯的维修台账。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_09.wav",
+    "audio_duration": 14.01,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_09.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_09.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_09.ass",
+    "clip_duration": 14.73
+  },
+  {
+    "index": 10,
+    "title": "新增报修 · 设备状态自动联动",
+    "narration": "点击“新增报修”，选择故障设备并详细描述故障现象。提交后设备进入维修中状态，暂时不能被预约，维修完成后自动恢复为在库。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_10.wav",
+    "audio_duration": 11.57,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_10.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_10.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_10.ass",
+    "clip_duration": 12.290000000000001
+  },
+  {
+    "index": 11,
+    "title": "管理员工作台 · 待办与逾期提醒",
+    "narration": "切换到设备管理员账号后，看板会增加最新待审批预约和逾期未还提醒。管理员可以从待办卡片直接进入审批、借用归还或逾期处理页面。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_11.wav",
+    "audio_duration": 14.19,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_11.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_11.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_11.ass",
+    "clip_duration": 14.91
+  },
+  {
+    "index": 12,
+    "title": "设备档案 · 分类实验室与导出",
+    "narration": "管理员可以维护设备台账、实验室信息和设备分类，也可以按条件查询和导出设备数据。设备状态在在库、已预约、借出、维修中和报废之间流转。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_12.wav",
+    "audio_duration": 13.26,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_12.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_12.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_12.ass",
+    "clip_duration": 13.98
+  },
+  {
+    "index": 13,
+    "title": "预约审批 · 筛选、通过与驳回",
+    "narration": "在预约审批页面，管理员可以按预约单号、申请人、设备名称和状态筛选，对待审批申请执行通过或驳回。列表同时展示审批人和审批时间，便于审计追溯。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_13.wav",
+    "audio_duration": 13.45,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_13.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_13.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_13.ass",
+    "clip_duration": 14.17
+  },
+  {
+    "index": 14,
+    "title": "驳回原因 · 审批意见同步学生",
+    "narration": "驳回预约时必须填写驳回原因，例如设备已安排集中实训或时段冲突。驳回原因会同步展示给学生，学生可以调整时间后重新提交。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_14.wav",
+    "audio_duration": 11.31,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_14.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_14.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_14.ass",
+    "clip_duration": 12.030000000000001
+  },
+  {
+    "index": 15,
+    "title": "借出登记 · 已通过预约办理借用",
+    "narration": "预约审批通过后，在借用归还页面办理借出登记。系统只允许选择已通过的预约单，并记录借用人、借出时间和应归还时间；逾期未还记录由定时任务自动扫描标记。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_15.wav",
+    "audio_duration": 16.44,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_15.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_15.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_15.ass",
+    "clip_duration": 17.16
+  },
+  {
+    "index": 16,
+    "title": "归还验收 · 借还预约状态联动",
+    "narration": "借出登记时选择预约单并填写应归还时间。归还时填写外观和配件验收情况，系统会同步更新借用单、预约单和设备状态，保证账实一致。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_16.wav",
+    "audio_duration": 13.61,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_16.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_16.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_16.ass",
+    "clip_duration": 14.33
+  },
+  {
+    "index": 17,
+    "title": "维修处理 · 故障到修复闭环",
+    "narration": "管理员在维修报修页面处理报修单，填写维修人和维修过程、结果。维修完成后，报修单状态更新为已完成，设备恢复在库，形成故障到修复的闭环。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_17.wav",
+    "audio_duration": 15.8,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_17.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_17.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_17.ass",
+    "clip_duration": 16.52
+  },
+  {
+    "index": 18,
+    "title": "权限管理 · RBAC、日志与定时任务",
+    "narration": "系统还复用了若依框架的用户、角色、菜单、字典、日志和定时任务管理能力。学生、设备管理员和系统管理员拥有不同菜单与接口权限，保障数据安全。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_18.wav",
+    "audio_duration": 13.39,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_18.png",
+    "overlay": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\overlays\\top_18.png",
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_18.ass",
+    "clip_duration": 14.110000000000001
+  },
+  {
+    "index": 19,
+    "title": "总结致谢 · 材料与仓库完整交付",
+    "narration": "以上就是第十组实验室设备预约与借用管理系统的完整演示。公网地址、演示账号、源代码和部署说明已随提交材料提供，感谢老师观看。",
+    "audio": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\audio\\scene_19.wav",
+    "audio_duration": 13.31,
+    "frame": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\frames\\scene_19.png",
+    "overlay": null,
+    "ass": "C:\\Users\\chuyang\\Desktop\\学习\\实训项目\\_视频重做工作区_20261229\\assets\\subs\\scene_19.ass",
+    "clip_duration": 14.030000000000001
+  }
+]
