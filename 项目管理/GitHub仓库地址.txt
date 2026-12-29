@@ -13,7 +13,7 @@ https://github.com/xiey4696-netizen/lab-equipment-reservation-system
 2. 提交材料目录：项目计划书、任务清单、测试材料、答辩 PPT、演示视频、6 份个人实验报告和运行截图；
 3. 项目管理目录：任务清单、总方案、公网地址、钉钉提交清单和提交说明；
 4. 参考资料目录：老师提供的 RuoYi 基线工程、规则文件和学习资料；
-5. GitHub Release 附件：约 178 MB 的完整提交压缩包（超过 GitHub 单文件 100 MB 限制，因此通过 Release 发布）。
+5. GitHub Release 附件：约 177 MiB（185.9 MB）的完整提交压缩包（超过 GitHub 单文件 100 MB 限制，因此通过 Release 发布）。
 
 Release 地址：
 https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/tag/v1.0.0

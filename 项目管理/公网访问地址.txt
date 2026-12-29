@@ -1,5 +1,5 @@
 实验室设备预约与借用管理系统 · 公网访问信息
-更新时间：2026-12-29 10:45（北京时间）
+更新时间：2026-12-29 12:45（北京时间）
 
 一、当前公网地址（HTTPS，任何人直接打开）
 https://well-shaved-britney-atmospheric.trycloudflare.com
@@ -30,12 +30,14 @@ https://well-shaved-britney-atmospheric.trycloudflare.com
 7. 静态资源：最新前端构建 index-D3txk_d5.js、login-B2z_Lfak.js 均由公网 HTTPS 返回 200，Node 语法检查通过。
 8. 后续真实注册验收：账号 chuyang（user_id=111，学生角色 student）已于 2026-12-28 22:00:37 写入 sys_user，22:00:38 登录成功；账号 zmx（user_id=112，学生角色 student）已于 22:03:15 注册并登录成功。检查时数据库共有 14 个未删除用户、47 条预约记录、63 条登录日志；chuyang 尚未提交预约属于正常业务状态，不影响注册登录链路验收。
 
-五、2026-12-29 最终复核
+五、2026-12-29 12:45 最终复核
 
 1. 主地址 https://well-shaved-britney-atmospheric.trycloudflare.com/login 复测返回 HTTP 200，登录页正常。
 2. 注册页路由 /register 由前端统一返回登录/注册单页，HTTP 200；页面保留“立即注册”入口，登录表单不预填账号密码。
 3. 备用固定地址 https://8-217-41-14.sslip.io/login 复测同样返回 HTTP 200。
-4. GitHub 公开仓库已更新至最新提交：https://github.com/xiey4696-netizen/lab-equipment-reservation-system ；完整提交包 Release：https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/tag/v1.0.0 。
+4. /prod-api/captchaImage 在主地址和备用地址均返回 code=200、registerEnabled=true、captchaEnabled=false。
+5. 使用 admin 登录公网后台成功，并按用户名查询到 chuyang（user_id=111，status=0，部门 103）已真实写入数据库；注册链路和后台查询链路均正常。
+6. GitHub 公开仓库已更新为“六份报告删除附录并更新目录排版”的最终版本：https://github.com/xiey4696-netizen/lab-equipment-reservation-system ；完整提交包 Release：https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/tag/v1.0.0 。
 
 六、备用地址与临时隧道说明
 备用固定地址：https://8-217-41-14.sslip.io
