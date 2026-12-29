@@ -40,14 +40,14 @@
 ### 2.1 生成发布目录（本地 Windows 执行）
 
 ```powershell
-cd D:\UserData\Desktop\学习\实训项目\lab-equip
+cd C:\Users\chuyang\Desktop\学习\实训项目\GitHub仓库
 # 只组装已有的 jar 与 dist（如用最近一次编译产物）
 powershell -ExecutionPolicy Bypass -File deploy\scripts\make_release.ps1
 # 或者先重新编译前后端再组装（推荐发版前执行）
 powershell -ExecutionPolicy Bypass -File deploy\scripts\make_release.ps1 -Build
 ```
 
-生成 `lab-equip\release\` 目录，结构如下：
+生成 `GitHub仓库\release\` 目录，结构如下：
 
 | 路径 | 说明 |
 |---|---|
@@ -109,7 +109,7 @@ powershell -ExecutionPolicy Bypass -File deploy\scripts\make_release.ps1 -Build
 
 ```bash
 # 在自己电脑的 PowerShell / cmd 中执行（把 IP 换成你的 ECS 公网 IP）
-scp -r D:\UserData\Desktop\学习\实训项目\lab-equip\release root@<ECS公网IP>:/tmp/lab-equip-release
+scp -r C:\Users\chuyang\Desktop\学习\实训项目\GitHub仓库\release root@<ECS公网IP>:/tmp/lab-equip-release
 ```
 
 也可以使用 WinSCP / Xftp / FinalShell 等工具把 `release` 文件夹上传为 `/tmp/lab-equip-release`。
@@ -224,7 +224,7 @@ systemctl start lab-equip
 ```powershell
 # 本地：重新编译并组装发布目录
 powershell -ExecutionPolicy Bypass -File deploy\scripts\make_release.ps1 -Build
-scp -r D:\UserData\Desktop\学习\实训项目\lab-equip\release root@<ECS公网IP>:/tmp/lab-equip-release
+scp -r C:\Users\chuyang\Desktop\学习\实训项目\GitHub仓库\release root@<ECS公网IP>:/tmp/lab-equip-release
 ```
 
 ```bash
@@ -251,15 +251,15 @@ sudo bash /tmp/lab-equip-release/scripts/deploy_all.sh <域名或公网IP>
 
 ```powershell
 # 1) 复制生产构建产物与配置到 ASCII 演练目录
-robocopy "D:\UserData\Desktop\学习\实训项目\lab-equip\ruoyi-vue3\dist" "C:\Users\chuyang\lab-equip-deploy\web\dist" /MIR
-copy "D:\UserData\Desktop\学习\实训项目\lab-equip\deploy\nginx\nginx.local.conf" "C:\Users\chuyang\lab-equip-deploy\conf\nginx.local.conf"
+robocopy "C:\Users\chuyang\Desktop\学习\实训项目\GitHub仓库\ruoyi-vue3\dist" "C:\Users\chuyang\lab-equip-deploy\web\dist" /MIR
+copy "C:\Users\chuyang\Desktop\学习\实训项目\GitHub仓库\deploy\nginx\nginx.local.conf" "C:\Users\chuyang\lab-equip-deploy\conf\nginx.local.conf"
 # 2) 校验配置并启动
 cd /d E:\DevEnv\nginx
 nginx.exe -t -p E:/DevEnv/nginx -c C:/Users/chuyang/lab-equip-deploy/conf/nginx.local.conf
 start "" nginx.exe -p E:/DevEnv/nginx -c C:/Users/chuyang/lab-equip-deploy/conf/nginx.local.conf
 ```
 
-演练验证结果（`lab-equip/scripts/prod_smoke.py`，结果文件 `prod_smoke_result.json`）：
+演练验证结果（`GitHub仓库/scripts/prod_smoke.py`，结果文件 `prod_smoke_result.json`）：
 
 | 验证项 | 结果 |
 |---|---|

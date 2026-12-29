@@ -14,16 +14,16 @@ https://well-shaved-britney-atmospheric.trycloudflare.com
 
 二、本轮公网验收结果
 1. 已用浏览器完成：公网打开登录页 → 注册新账号 ui20261228f01 → 自动登录 → 刷新保持登录 → 提交预约 RS20261228211602345（预约 ID 102，高性能图形工作站，2026-12-30 10:00-11:00）→ 预约列表真实显示。数据写入阿里云中国香港 ECS 上的 MySQL，不是浏览器本地假数据。
-2. 后续真实注册验收：账号 chuyang（user_id=111，学生角色 student）已于 2026-12-28 22:00:37 写入 sys_user，22:00:38 登录成功；账号 zmx（user_id=112，学生角色 student）已于 22:03:15 注册并登录成功。
-3. 终版打包前复测：公网首页 HTTP 200；/prod-api/captchaImage 返回 code=200、registerEnabled=True、captchaEnabled=False；student01 登录接口返回 code=200。
-4. 检查时数据库共有 14 个未删除用户、47 条预约记录、63 条登录日志；chuyang 尚未提交预约属于正常业务状态，不影响注册、登录和数据落库链路验收。
+2. 后续真实注册验收：账号 chuyang（学生角色 student）已于 2026-12-28 22:00:37 写入 sys_user，22:00:38 登录成功；账号 zmx（学生角色 student）已于 22:03:15 注册并登录成功。
+3. 2026-12-29 13:31 最终复测：主地址 /login HTTP 200；/prod-api/captchaImage 返回 code=200、registerEnabled=True、captchaEnabled=False；admin 登录接口返回 code=200 和 token；备用地址 /login 与验证码接口均正常。
+4. 公网数据库已包含真实注册、登录和预约验收数据；测试账号是否继续提交预约不影响注册、登录和数据落库链路验收。
 
 三、钉钉群 12 月 25 日材料要求对照
 1. 项目计划书：交付材料/00_项目计划书.docx
 2. 项目任务清单：第十组_实训任务清单.xlsx
 3. 演示视频：交付材料/04_答辩/第十组_系统演示视频.mp4（4 分 20 秒，克隆音色中文配音、烧录字幕、转场动画，另附同名 .srt 字幕）
 4. 答辩 PPT：交付材料/04_答辩/第十组_答辩PPT.pptx（20 页，含页面切换和元素动画，放映时可见）
-5. 每个人的课设报告：交付材料/05_个人实验报告/ 下 6 份 Word，已迁移到老师提供的课程设计报告模板；最终版已完整删除附录 A、附录 B 正文及目录中的附录条目，其他正文、插图、表格和参考文献保留。
+5. 每个人的课设报告：交付材料/05_个人实验报告/ 下 6 份 Word，已迁移到老师提供的课程设计报告模板；最终版已完整删除附录 A、附录 B 正文及目录中的附录条目，其他正文、插图、表格和参考文献保留。同目录“打印版PDF”内附 6 份 PDF，学号、姓名、目录页码和分页均已复核，可直接打印。
 6. GitHub 仓库地址：https://github.com/xiey4696-netizen/lab-equipment-reservation-system （Public，所有人可访问）；完整提交压缩包 Release：https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/tag/v1.0.0 。
 7. 钉钉群提交顺序和群消息模板见根目录 钉钉提交清单.txt。按组长要求，本压缩包只负责整理材料，不代为发送钉钉群。
 
@@ -35,7 +35,7 @@ https://well-shaved-britney-atmospheric.trycloudflare.com
    - 02_系统设计：系统设计说明书、数据库/API/架构/原型/联调记录。
    - 03_测试：测试用例、缺陷清单、测试报告、自动化结果。
    - 04_答辩：答辩 PPT、答辩记录、系统演示视频和字幕。
-   - 05_个人实验报告：6 位组员的个人实验报告及配图。
+   - 05_个人实验报告：6 位组员的个人实验报告 DOCX、打印版 PDF 及配图。
    - 06_运行材料：最新源码快照、模块交付快照、部署与运行说明、GitHub 仓库说明。
    - 07_用户记录：用户行为日志、试用反馈表。
    - 运行截图：系统主要页面截图。
@@ -56,4 +56,4 @@ https://well-shaved-britney-atmospheric.trycloudflare.com
    grep -Eo 'https://[a-zA-Z0-9-]+\.trycloudflare\.com' /var/log/cloudflared-systemd.log | tail -1
 2. 备用固定地址为 https://8-217-41-14.sslip.io ，若当前网络访问超时，请优先使用上方 Cloudflare 地址。
 3. 答辩前建议用手机流量再打开一次公网地址，确认隧道和后端在线。
-4. 6 份个人报告中的学号、指导教师、答辩时间地点、评委、成绩签字和线下试用反馈签字，需按学校实际安排补齐；助手不能编造这些信息。
+4. 6 份个人报告的学号已按学生基本信息表回填，指导教师统一为张洁；答辩时间地点、评委、成绩签字和线下试用反馈签字需按学校实际安排补齐，助手不能编造这些信息。

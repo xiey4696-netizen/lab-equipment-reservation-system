@@ -31,12 +31,13 @@
 ## 目录结构
 
 ```text
-lab-equip/
+仓库根目录（即 GitHub 仓库根目录）
 ├── ruoyi-vue/          # Spring Boot 后端多模块工程
 ├── ruoyi-vue3/         # Vue 3 + Vite 前端工程
-├── scripts/sql/        # 业务表、字典、菜单和演示数据 SQL
+├── ruoyi-vue/sql/      # 若依基础库、Quartz、业务库和基线 SQL
+├── scripts/sql/        # 业务表结构 SQL
 ├── deploy/             # Docker、Nginx、systemd、备份和公网部署脚本
-├── docs/                # 课程设计规则与参考资料
+├── docs/               # 课程设计规则与设计文档
 ├── prototype/          # 页面原型
 └── scripts/            # 接口测试、UI 冒烟和验收脚本
 ```
@@ -48,7 +49,7 @@ lab-equip/
 - `提交材料/`：项目计划书、需求与设计文档、测试报告与用例、答辩 PPT/视频、6 份个人实验报告、部署说明、源码快照和运行截图。
 - `项目管理/`：任务清单、项目总方案、公网访问地址、钉钉提交清单和提交说明。
 - `参考资料/`：课程老师提供的 RuoYi 基线工程、规则文件和学习资料。
-- GitHub Release 中提供 约 178 MB 的完整提交压缩包；该文件超过 GitHub 单文件 100 MB 限制，因此不放入 Git 历史，而作为 Release 附件发布。
+- GitHub Release 中提供 约 189 MiB 的完整提交压缩包；该文件超过 GitHub 单文件 100 MB 限制，因此不放入 Git 历史，而作为 Release 附件发布。
 - 2026-12-29 最终材料：六份报告已迁移到课程设计报告模板，答辩 PPT 为 20 页动画增强版，演示视频为 4 分 20 秒克隆音色配音动画版。
 
 ## 本地启动
@@ -66,11 +67,12 @@ lab-equip/
 创建数据库 `lab_equip`，依次导入：
 
 ```bash
-mysql -uroot -p lab_equip < scripts/sql/ry_20250522.sql
-mysql -uroot -p lab_equip < scripts/sql/schema.sql
+mysql -uroot -p lab_equip < ruoyi-vue/sql/ry_20261117.sql
+mysql -uroot -p lab_equip < ruoyi-vue/sql/quartz.sql
+mysql -uroot -p lab_equip < ruoyi-vue/sql/lab_equip_business.sql
 ```
 
-如使用完整基线库，可导入部署包内的 `lab_equip_baseline.sql`。数据库连接和 Redis 配置位于：
+如使用完整演示基线，可直接导入 `ruoyi-vue/sql/lab_equip_baseline.sql`。数据库连接和 Redis 配置位于：
 
 - `ruoyi-vue/ruoyi-admin/src/main/resources/application-druid.yml`
 - `ruoyi-vue/ruoyi-admin/src/main/resources/application.yml`
@@ -126,7 +128,7 @@ sudo bash deploy_public.sh 你的域名
 - 郭子豪：设备档案、维修报修、统计看板后端。
 - 司李昂：预约审批、借还、逾期任务与状态事务。
 - 胡伟涛：Vue 前端、页面交互、看板与截图。
-- 胡秉涵：测试、部署演练、用户记录与材料归档。
+- 胡秉瀚：测试、部署演练、用户记录与材料归档。
 
 ## 说明
 

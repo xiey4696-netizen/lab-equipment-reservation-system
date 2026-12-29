@@ -3,7 +3,7 @@
 # 用法：
 #   powershell -ExecutionPolicy Bypass -File deploy\scripts\make_release.ps1
 #   powershell -ExecutionPolicy Bypass -File deploy\scripts\make_release.ps1 -Build   # 先重新编译前后端再打包
-# 产物：lab-equip\release\  整个目录上传到 ECS 的 /tmp/lab-equip-release 后执行 deploy_all.sh
+# 产物：GitHub仓库\release\  整个目录上传到 ECS 的 /tmp/lab-equip-release 后执行 deploy_all.sh
 # =====================================================================
 param(
   [string]$OutDir = (Join-Path $PSScriptRoot "..\..\release"),

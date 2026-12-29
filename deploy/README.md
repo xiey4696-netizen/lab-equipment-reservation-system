@@ -1,6 +1,6 @@
 # 部署与上云目录说明（deploy）
 
-本目录提供《实验室设备预约与借用管理系统》的生产化部署配置、一键脚本与阿里云 ECS 上云手册。当前已在**本机 Windows + Nginx 8088 端口**完成生产同构演练（9/9 项通过）；由于尚未购买 ECS，真实公网部署按手册在购买服务器后执行即可。
+本目录提供《实验室设备预约与借用管理系统》的生产化部署配置、一键脚本与阿里云 ECS 上云手册。已在**本机 Windows + Nginx 8088 端口**完成生产同构演练（9/9 项通过），并已部署到**阿里云中国香港 ECS（8.217.41.14）**，通过 Cloudflare HTTPS 与备用 sslip 地址验收；重新部署可按本目录手册执行。
 
 ## 目录结构
 
@@ -38,7 +38,7 @@ deploy/
 2. **上传到 ECS**：
 
    ```powershell
-   scp -r D:\UserData\Desktop\学习\实训项目\lab-equip\release root@<ECS公网IP>:/tmp/lab-equip-release
+   scp -r C:\Users\chuyang\Desktop\学习\实训项目\GitHub仓库\release root@<ECS公网IP>:/tmp/lab-equip-release
    ```
 
 3. **登录 ECS 一键部署**：
@@ -55,16 +55,16 @@ deploy/
 
 ```powershell
 # 1) 复制生产构建产物与 Nginx 配置到 ASCII 路径（Windows 版 Nginx 不支持中文路径）
-robocopy "D:\UserData\Desktop\学习\实训项目\lab-equip\ruoyi-vue3\dist" "C:\Users\chuyang\lab-equip-deploy\web\dist" /MIR
-copy "D:\UserData\Desktop\学习\实训项目\lab-equip\deploy\nginx\nginx.local.conf" "C:\Users\chuyang\lab-equip-deploy\conf\nginx.local.conf"
+robocopy "C:\Users\chuyang\Desktop\学习\实训项目\GitHub仓库\ruoyi-vue3\dist" "C:\Users\chuyang\lab-equip-deploy\web\dist" /MIR
+copy "C:\Users\chuyang\Desktop\学习\实训项目\GitHub仓库\deploy\nginx\nginx.local.conf" "C:\Users\chuyang\lab-equip-deploy\conf\nginx.local.conf"
 # 2) 启动（后端 8080 已运行时）
 cd /d E:\DevEnv\nginx
 start "" nginx.exe -p E:/DevEnv/nginx -c C:/Users/chuyang/lab-equip-deploy/conf/nginx.local.conf
 # 3) 自动化验证（9/9 通过）
-python D:\UserData\Desktop\学习\实训项目\lab-equip\scripts\prod_smoke.py
+python C:\Users\chuyang\Desktop\学习\实训项目\GitHub仓库\scripts\prod_smoke.py
 ```
 
-已验证：SPA 路由回退、`/prod-api` 反向代理登录与导出下载、静态资源 `gzip` 与 30 天缓存、`index.html` 不缓存、`/.env` 访问 403、管理端/学生端看板与 6 图表、浏览器零报错。结果文件：`lab-equip/scripts/prod_smoke_result.json`。
+已验证：SPA 路由回退、`/prod-api` 反向代理登录与导出下载、静态资源 `gzip` 与 30 天缓存、`index.html` 不缓存、`/.env` 访问 403、管理端/学生端看板与 6 图表、浏览器零报错。结果文件：`GitHub仓库/scripts/prod_smoke_result.json`。
 
 ## 安全要点
 

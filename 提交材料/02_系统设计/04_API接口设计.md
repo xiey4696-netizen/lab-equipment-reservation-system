@@ -181,12 +181,12 @@ GET /lab/dashboard/data
 
 ## 七、自动化测试
 
-接口测试脚本：`lab-equip/scripts/api_test.py`（Python 3，urllib）；执行结果：`交付材料/03_测试/api_test_results.json`。共 **77 条**接口用例（TC-01~TC-77），覆盖登录鉴权、权限控制、数据权限、设备分类、实验室信息、设备台账、预约申请、预约审批、借用归还、维修报修、统计看板、数据字典、定时任务、数据隔离加固、状态机加固、设备报废、数据导出 17 个方面，全部通过（77/77）。
+接口测试脚本：`GitHub仓库/scripts/api_test.py`（Python 3，urllib）；执行结果：`交付材料/03_测试/api_test_results.json`。共 **77 条**接口用例（TC-01~TC-77），覆盖登录鉴权、权限控制、数据权限、设备分类、实验室信息、设备台账、预约申请、预约审批、借用归还、维修报修、统计看板、数据字典、定时任务、数据隔离加固、状态机加固、设备报废、数据导出 17 个方面，全部通过（77/77）。
 
 前端与生产化验证脚本：
-- `lab-equip/scripts/ui_smoke.py`：开发环境交互冒烟 22 项全部通过，结果见 `交付材料/03_测试/ui_smoke_result.json`；
-- `lab-equip/scripts/ui_screenshots.py`：生成 13 张运行截图，控制台 0 报错；
-- `lab-equip/scripts/prod_smoke.py`：Nginx 生产同构环境（127.0.0.1:8088）9 项检查全部通过，结果见 `交付材料/03_测试/prod_smoke_result.json`。
+- `GitHub仓库/scripts/ui_smoke.py`：开发环境交互冒烟 22 项全部通过，结果见 `交付材料/03_测试/ui_smoke_result.json`；
+- `GitHub仓库/scripts/ui_screenshots.py`：生成 13 张运行截图，控制台 0 报错；
+- `GitHub仓库/scripts/prod_smoke.py`：Nginx 生产同构环境（127.0.0.1:8088）9 项检查全部通过，结果见 `交付材料/03_测试/prod_smoke_result.json`。
 
 测试用例合计：接口 77 条 + 浏览器功能与生产演练 16 条 = **93 条**，全部通过；缺陷清单共 17 项（严重 7、一般 7、轻微 3），全部修复关闭。详见《第十组_测试报告.docx》。
 
@@ -196,4 +196,4 @@ GET /lab/dashboard/data
 2. **越权防护**：列表查询按当前用户过滤；详情查询对非管理员校验记录归属，借用/报修详情越权时拒绝访问。
 3. **输入边界**：设备编辑接口 SQL 不更新 `status`，新增设备强制在库；资产编号查重包含逻辑删除的历史归档设备；实验室名称唯一校验；分类与实验室删除前校验名下设备。
 4. **生产安全**：`application.yml` 中 `server.address=127.0.0.1` 仅本机监听，Druid 监控与 springdoc 关闭，JWT 密钥与数据库口令通过环境变量注入，Token 有效期缩短为 60 分钟；Nginx 拒绝隐藏文件与 `.sql/.bak/.log/.env` 等敏感后缀，开启 gzip_static 与静态资源长缓存、`index.html` 不缓存。
-5. **部署文件**：`lab-equip/deploy/` 下提供 `config/application.yml`、`config/logback.xml`、`nginx/lab-equip.conf`、`nginx/nginx.local.conf`、`systemd/lab-equip.service`、`scripts/deploy_all.sh`、`scripts/backup_db.sh`、`scripts/make_release.ps1`、`docker/`、`阿里云ECS部署手册.md`。
+5. **部署文件**：`GitHub仓库/deploy/` 下提供 `config/application.yml`、`config/logback.xml`、`nginx/lab-equip.conf`、`nginx/nginx.local.conf`、`systemd/lab-equip.service`、`scripts/deploy_all.sh`、`scripts/backup_db.sh`、`scripts/make_release.ps1`、`docker/`、`阿里云ECS部署手册.md`。
