@@ -5,6 +5,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,10 +14,14 @@ import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.lab.domain.LabEquipment;
 import com.ruoyi.lab.domain.LabReservation;
+import com.ruoyi.lab.dto.ReservationApproveDTO;
+import com.ruoyi.lab.dto.ReservationSubmitDTO;
+import com.ruoyi.lab.dto.ReservationUpdateDTO;
 import com.ruoyi.lab.mapper.LabBorrowRecordMapper;
 import com.ruoyi.lab.mapper.LabEquipmentMapper;
 import com.ruoyi.lab.mapper.LabReservationMapper;
 import com.ruoyi.lab.service.ILabReservationService;
+import com.ruoyi.lab.vo.ReservationVO;
 
 /**
  * 设备预约申请 服务层实现
@@ -261,6 +266,38 @@ public class LabReservationServiceImpl implements ILabReservationService
             }
         }
         return reservationMapper.deleteReservationByIds(reservationIds);
+    }
+
+    @Override
+    public ReservationVO selectReservationVoById(Long reservationId)
+    {
+        LabReservation reservation = selectReservationById(reservationId);
+        return ReservationVO.from(reservation);
+    }
+
+    @Override
+    public int submitReservation(ReservationSubmitDTO dto)
+    {
+        LabReservation reservation = new LabReservation();
+        BeanUtils.copyProperties(dto, reservation);
+        return insertReservation(reservation);
+    }
+
+    @Override
+    public int updateReservation(ReservationUpdateDTO dto)
+    {
+        LabReservation reservation = new LabReservation();
+        BeanUtils.copyProperties(dto, reservation);
+        return updateReservation(reservation);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public int approveReservation(ReservationApproveDTO dto)
+    {
+        // 事务边界由本 DTO 入口方法开启，内部复用带条件更新的实体审批逻辑
+        boolean approved = "1".equals(dto.getStatus());
+        return approveReservation(dto.getReservationId(), approved, dto.getRejectReason());
     }
 
     private void validateTime(String startTime, String endTime)

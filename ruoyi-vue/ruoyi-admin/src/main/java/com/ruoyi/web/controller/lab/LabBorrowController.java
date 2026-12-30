@@ -20,10 +20,15 @@ import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.lab.domain.LabBorrowRecord;
+import com.ruoyi.lab.dto.BorrowCreateDTO;
+import com.ruoyi.lab.dto.BorrowReturnDTO;
 import com.ruoyi.lab.service.ILabBorrowRecordService;
+import com.ruoyi.lab.vo.BorrowVO;
 
 /**
  * 设备借用归还 信息操作处理
+ * <p>
+ * 借出/归还入参使用 DTO，列表与详情出参使用 BorrowVO。
  *
  * @author 第十组
  */
@@ -40,25 +45,27 @@ public class LabBorrowController extends BaseController
     {
         startPage();
         List<LabBorrowRecord> list = borrowRecordService.selectBorrowList(record);
-        return getDataTable(list);
+        TableDataInfo table = getDataTable(list);
+        table.setRows(BorrowVO.fromList(list));
+        return table;
     }
 
     @PreAuthorize("@ss.hasPermi('lab:borrow:query')")
     @GetMapping(value = "/{borrowId}")
     public AjaxResult getInfo(@PathVariable Long borrowId)
     {
-        return success(borrowRecordService.selectBorrowById(borrowId));
+        return success(borrowRecordService.selectBorrowVoById(borrowId));
     }
 
     /**
-     * 借出登记：根据已通过的预约单登记借出
+     * 借出登记：根据已通过的预约单登记借出（DTO 只接收预约单ID与应还时间）
      */
     @PreAuthorize("@ss.hasPermi('lab:borrow:add')")
     @Log(title = "设备借出", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@Validated @RequestBody LabBorrowRecord record)
+    public AjaxResult add(@Validated @RequestBody BorrowCreateDTO dto)
     {
-        return toAjax(borrowRecordService.borrowEquipment(record));
+        return toAjax(borrowRecordService.borrowEquipment(dto));
     }
 
     /**
@@ -67,9 +74,9 @@ public class LabBorrowController extends BaseController
     @PreAuthorize("@ss.hasPermi('lab:borrow:return')")
     @Log(title = "设备归还", businessType = BusinessType.UPDATE)
     @PutMapping("/return")
-    public AjaxResult returnEquipment(@RequestBody LabBorrowRecord record)
+    public AjaxResult returnEquipment(@Validated @RequestBody BorrowReturnDTO dto)
     {
-        return toAjax(borrowRecordService.returnEquipment(record));
+        return toAjax(borrowRecordService.returnEquipment(dto));
     }
 
     @PreAuthorize("@ss.hasPermi('lab:borrow:remove')")

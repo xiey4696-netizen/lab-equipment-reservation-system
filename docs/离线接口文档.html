@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>实验室设备预约与借用管理系统 · 离线接口文档（Knife4j 风格）</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--brand:#1f6feb;--brand2:#0ea5e9;--side:#0b1b33;--side2:#10294a;--cyan:#22d3ee;}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"Microsoft YaHei","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.75}
+header.top{position:fixed;top:0;left:0;right:0;height:60px;background:linear-gradient(90deg,#0b1b33,#123a6b 60%,#0e7490);color:#fff;display:flex;align-items:center;padding:0 22px;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+header.top .logo{font-size:18px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+header.top .logo span{color:var(--cyan)}
+header.top .sub{font-size:12px;color:#b9d4f2;margin-left:14px;border-left:1px solid rgba(255,255,255,.25);padding-left:14px;white-space:nowrap}
+.search{margin-left:auto;position:relative}
+.search input{width:280px;height:34px;border-radius:17px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:0 16px 0 36px;outline:none;font-size:13px}
+.search input::placeholder{color:#cfe3fb}
+.search input:focus{background:#fff;color:#111;border-color:var(--cyan)}
+.search .ic{position:absolute;left:13px;top:7px;color:#cfe3fb;font-size:14px}
+.sidebar{position:fixed;left:0;top:60px;bottom:0;width:272px;overflow-y:auto;background:var(--side);padding:16px 0 40px;z-index:20}
+.sidebar .grp{color:#7fa6d4;font-size:11px;letter-spacing:2px;padding:10px 20px 6px}
+.sidebar a{display:block;color:#c9ddf5;text-decoration:none;padding:7px 20px 7px 20px;font-size:13px;border-left:3px solid transparent}
+.sidebar a.toc-l3{padding-left:34px;font-size:12.5px;color:#9fbedd}
+.sidebar a:hover{background:var(--side2);color:#fff;border-left-color:var(--cyan)}
+.sidebar .stats{margin:14px 16px 0;padding:12px 14px;border:1px solid #1d3f6b;border-radius:10px;background:rgba(34,211,238,.06);color:#cfe3fb;font-size:12px;line-height:1.9}
+.sidebar .stats b{color:var(--cyan);font-size:16px}
+main{margin:60px 0 0 272px;padding:30px 40px 80px;max-width:1180px}
+.doc-head{background:linear-gradient(135deg,#0b1b33,#14467c);color:#fff;border-radius:14px;padding:26px 30px;margin-bottom:24px;box-shadow:0 8px 24px rgba(11,27,51,.18)}
+.doc-head h1{margin:0 0 8px;font-size:26px;border:0;padding:0;color:#fff}
+.doc-head p{margin:4px 0;color:#c9ddf5;font-size:13.5px}
+.doc-head .tags{margin-top:12px}
+.doc-head .tag{display:inline-block;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.5);color:#a5f3fc;border-radius:20px;padding:2px 12px;font-size:12px;margin-right:8px}
+h1{font-size:24px;color:#0b1b33;border-bottom:3px solid var(--brand);padding-bottom:10px;margin:34px 0 16px}
+h2{font-size:19px;color:#0b3d75;margin:30px 0 12px;padding-left:12px;border-left:5px solid var(--brand)}
+h3{font-size:16px;color:#123a6b;margin:22px 0 10px}
+h4{font-size:14.5px;color:#1f4e79;margin:18px 0 8px}
+p{margin:9px 0}
+ul,ol{padding-left:26px} li{margin:4px 0}
+blockquote{background:#eef6ff;border-left:4px solid var(--brand2);margin:12px 0;padding:10px 16px;border-radius:0 8px 8px 0;color:#33506e;font-size:13.5px}
+code{background:#eef2f7;color:#c026d3;padding:1px 6px;border-radius:4px;font-family:Consolas,"Courier New",monospace;font-size:12.5px}
+pre.code{background:#0b1424;color:#d7e6f7;border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.65;border:1px solid #1c3355}
+pre.code code{background:none;color:inherit;padding:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0 22px;box-shadow:0 1px 3px rgba(15,40,80,.05)}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;min-width:640px}
+th{background:#0f2f57;color:#fff;text-align:left;padding:10px 12px;font-weight:700;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f8fafd}
+tbody tr:hover{background:#eef6ff}
+.m{display:inline-block;min-width:52px;text-align:center;color:#fff;border-radius:5px;padding:1px 8px;font-size:11.5px;font-weight:800;font-family:Consolas,monospace;margin-right:6px}
+.m.GET{background:#0ea5e9}.m.POST{background:#16a34a}.m.PUT{background:#d97706}.m.DELETE{background:#dc2626}
+hr{border:0;border-top:1px dashed var(--line);margin:26px 0}
+#noMatch{display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:12px 16px;border-radius:8px;margin:14px 0}
+.footer{color:var(--mut);font-size:12px;text-align:center;margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
+mark{background:#fde68a;padding:0 2px;border-radius:3px}
+@media (max-width:1080px){.sidebar{display:none}main{margin-left:0;padding:20px}.search input{width:160px}}
+</style></head>
+<body>
+<header class="top">
+  <div class="logo">LabEquip <span>API Docs</span></div>
+  <div class="sub">实验室设备预约与借用管理系统 · 第十组 · 基于真实 Controller 与接口设计文档生成</div>
+  <div class="search"><span class="ic">🔍</span><input id="q" placeholder="搜索接口路径 / 说明 / 权限…"/></div>
+</header>
+<nav class="sidebar">
+  <div class="grp">接口文档目录</div>
+  <a class="toc-l2" href="#h2">一、接口规范</a><a class="toc-l2" href="#h3">二、登录与通用接口（若依提供）</a><a class="toc-l2" href="#h4">三、业务接口清单</a><a class="toc-l3" href="#h5">3.1 设备分类 /lab/category</a><a class="toc-l3" href="#h6">3.2 实验室信息 /lab/laboratory</a><a class="toc-l3" href="#h7">3.3 设备台账 /lab/equipment</a><a class="toc-l3" href="#h8">3.4 预约申请 /lab/reservation</a><a class="toc-l3" href="#h9">3.5 借用归还 /lab/borrow</a><a class="toc-l3" href="#h10">3.6 维修报修 /lab/repair</a><a class="toc-l3" href="#h11">3.7 统计看板 /lab/dashboard</a><a class="toc-l2" href="#h12">四、典型请求/响应示例</a><a class="toc-l3" href="#h13">4.1 提交预约</a><a class="toc-l3" href="#h14">4.2 审批预约</a><a class="toc-l3" href="#h15">4.3 办理借出</a><a class="toc-l3" href="#h16">4.4 归还验收</a><a class="toc-l3" href="#h17">4.5 处理报修</a><a class="toc-l3" href="#h18">4.6 统计看板</a><a class="toc-l2" href="#h19">五、错误码约定</a><a class="toc-l2" href="#h20">六、权限标识汇总</a><a class="toc-l2" href="#h21">七、自动化测试</a><a class="toc-l2" href="#h22">八、安全加固与生产配置要点</a>
+  <div class="stats">
+    <div><b>38</b> 个业务接口</div>
+    <div><b>7</b> 个业务 Controller</div>
+    <div><b>7</b> 个业务 Service</div>
+    <div><b>38</b> 个接口 / 77 条自动化用例</div>
+    <div>生成日期：2026-12-30</div>
+    <div style="color:#7fa6d4">离线单文件 · 无需联网</div>
+  </div>
+</nav>
+<main>
+  <div class="doc-head">
+    <h1>实验室设备预约与借用管理系统 · 接口文档</h1>
+    <p>基础地址：<code>http://127.0.0.1:8080</code>（前端开发代理 <code>http://127.0.0.1:5173</code>）；公网演示见项目 README / 公网访问地址.txt。</p>
+    <p>统一响应 <code>{code,msg,data}</code>；分页响应 <code>{total,rows,code,msg}</code>；鉴权头 <code>Authorization: Bearer &lt;token&gt;</code>。</p>
+    <div class="tags"><span class="tag">RESTful</span><span class="tag">JWT + Redis</span><span class="tag">@PreAuthorize 权限</span><span class="tag">数据行级隔离</span><span class="tag">PageHelper 物理分页</span><span class="tag">Knife4j 风格离线版</span></div>
+  </div>
+  <div id="noMatch">未找到匹配的接口，请更换关键词。</div>
+  <h1 id="h1">04 API 接口设计</h1>
+<blockquote>基础地址：<code>http://127.0.0.1:8080</code>；前端开发代理：<code>http://127.0.0.1:5173</code></blockquote>
+<h2 id="h2">一、接口规范</h2>
+<ol><li><strong>风格</strong>：RESTful，业务接口统一前缀 <code>/lab</code>；GET 查询、POST 新增、PUT 修改、DELETE 删除（支持逗号分隔批量 ID）。</li><li><strong>统一响应体 AjaxResult</strong>：<code>{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;操作成功&quot;, &quot;data&quot;: ... }</code>；业务异常（ServiceException）返回 code=500 与中文提示；未认证返回 code=401；无权限返回 code=403。</li><li><strong>分页响应 TableDataInfo</strong>：<code>{ &quot;total&quot;: 30, &quot;rows&quot;: [...], &quot;code&quot;: 200, &quot;msg&quot;: &quot;查询成功&quot; }</code>；分页参数 <code>pageNum</code>、<code>pageSize</code>，排序参数 <code>orderByColumn</code>、<code>isAsc</code>。</li><li><strong>鉴权</strong>：<code>POST /login</code> 提交 <code>{username, password}</code> 获取 token（演示环境 captchaEnabled=false）；后续请求头携带 <code>Authorization: Bearer &lt;token&gt;</code>。</li><li><strong>权限控制</strong>：Controller 层使用 <code>@PreAuthorize(&quot;@ss.hasPermi(&#x27;lab:xxx:yyy&#x27;)&quot;)</code>；预约列表、取消使用 <code>@ss.hasAnyPermi</code> 兼容学生与管理员。</li><li><strong>参数校验</strong>：<code>@Validated @RequestBody</code> + JSR-380 注解；校验失败由全局异常处理器返回提示信息。</li></ol>
+<h2 id="h3">二、登录与通用接口（若依提供）</h2>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td><span class="m POST">POST</span></td><td>/login</td><td>登录，返回 token</td></tr><tr><td><span class="m GET">GET</span></td><td>/getInfo</td><td>获取当前用户信息、角色、权限</td></tr><tr><td><span class="m GET">GET</span></td><td>/getRouters</td><td>获取当前用户动态路由菜单</td></tr><tr><td><span class="m GET">GET</span></td><td>/captchaImage</td><td>获取验证码（关闭后可不用）</td></tr><tr><td><span class="m GET">GET</span></td><td>/getDicts/{dictType}</td><td>获取字典数据（前端 useDict 使用）</td></tr></tbody></table></div>
+<h2 id="h4">三、业务接口清单</h2>
+<h3 id="h5">3.1 设备分类 <code>/lab/category</code></h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr></thead><tbody><tr><td><span class="m GET">GET</span></td><td>/lab/category/list</td><td>分页查询分类</td><td>lab:category:list</td></tr><tr><td><span class="m GET">GET</span></td><td>/lab/category/{categoryId}</td><td>分类详情</td><td>lab:category:query</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/category</td><td>新增分类</td><td>lab:category:add</td></tr><tr><td><span class="m PUT">PUT</span></td><td>/lab/category</td><td>修改分类</td><td>lab:category:edit</td></tr><tr><td><span class="m DELETE">DELETE</span></td><td>/lab/category/{categoryIds}</td><td>批量删除（有设备时禁用）</td><td>lab:category:remove</td></tr></tbody></table></div>
+<blockquote>列表返回 <code>equipmentCount</code>（该分类下设备数量），前端以“设备数量”列展示；有设备时删除按钮禁用，后端同样校验。</blockquote>
+<h3 id="h6">3.2 实验室信息 <code>/lab/laboratory</code></h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr></thead><tbody><tr><td><span class="m GET">GET</span></td><td>/lab/laboratory/list</td><td>分页查询（含 equipmentCount）</td><td>lab:laboratory:list</td></tr><tr><td><span class="m GET">GET</span></td><td>/lab/laboratory/{labId}</td><td>详情</td><td>lab:laboratory:query</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/laboratory</td><td>新增（名称唯一，重名提示“实验室名称【x】已存在”）</td><td>lab:laboratory:add</td></tr><tr><td><span class="m PUT">PUT</span></td><td>/lab/laboratory</td><td>修改（排除自身重名校验）</td><td>lab:laboratory:edit</td></tr><tr><td><span class="m DELETE">DELETE</span></td><td>/lab/laboratory/{labIds}</td><td>批量删除（有设备时禁用）</td><td>lab:laboratory:remove</td></tr></tbody></table></div>
+<h3 id="h7">3.3 设备台账 <code>/lab/equipment</code></h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr></thead><tbody><tr><td><span class="m GET">GET</span></td><td>/lab/equipment/list</td><td>分页查询（支持 equipmentName/assetNo/categoryId/labId/status 筛选）</td><td>lab:equipment:list</td></tr><tr><td><span class="m GET">GET</span></td><td>/lab/equipment/{equipmentId}</td><td>详情</td><td>lab:equipment:query</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/equipment</td><td>新增（资产编号含历史归档查重；服务端强制 status=0 在库）</td><td>lab:equipment:add</td></tr><tr><td><span class="m PUT">PUT</span></td><td>/lab/equipment</td><td>修改（不可修改 status，状态只能由业务流程驱动）</td><td>lab:equipment:edit</td></tr><tr><td><span class="m PUT">PUT</span></td><td>/lab/equipment/scrap/{equipmentId}</td><td>设备报废（仅“在库”可报废，条件更新为报废(4)）</td><td>lab:equipment:edit</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/equipment/export</td><td>导出设备台账 Excel</td><td>lab:equipment:export</td></tr><tr><td><span class="m DELETE">DELETE</span></td><td>/lab/equipment/{equipmentIds}</td><td>删除（已预约/借出/维修中禁止）</td><td>lab:equipment:remove</td></tr></tbody></table></div>
+<h3 id="h8">3.4 预约申请 <code>/lab/reservation</code></h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr></thead><tbody><tr><td><span class="m GET">GET</span></td><td>/lab/reservation/list</td><td>分页查询（学生仅本人）</td><td>lab:reservation:list 或 lab:reservation:audit</td></tr><tr><td><span class="m GET">GET</span></td><td>/lab/reservation/{reservationId}</td><td>详情（越权拦截）</td><td>lab:reservation:query</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/reservation</td><td>提交预约</td><td>lab:reservation:add</td></tr><tr><td><span class="m PUT">PUT</span></td><td>/lab/reservation</td><td>修改待审批预约</td><td>lab:reservation:edit</td></tr><tr><td><span class="m PUT">PUT</span></td><td>/lab/reservation/cancel/{reservationId}</td><td>取消预约（已借出且设备未归还时禁止取消）</td><td>lab:reservation:cancel 或 lab:reservation:audit</td></tr><tr><td><span class="m PUT">PUT</span></td><td>/lab/reservation/approve</td><td>审批（通过/驳回，条件更新防重复审批）</td><td>lab:reservation:approve</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/reservation/export</td><td>导出预约记录 Excel（学生仅导出本人）</td><td>lab:reservation:list 或 lab:reservation:audit</td></tr><tr><td><span class="m DELETE">DELETE</span></td><td>/lab/reservation/{reservationIds}</td><td>删除</td><td>lab:reservation:remove</td></tr></tbody></table></div>
+<h3 id="h9">3.5 借用归还 <code>/lab/borrow</code></h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr></thead><tbody><tr><td><span class="m GET">GET</span></td><td>/lab/borrow/list</td><td>分页查询（先刷新逾期；学生仅本人）</td><td>lab:borrow:list</td></tr><tr><td><span class="m GET">GET</span></td><td>/lab/borrow/{borrowId}</td><td>详情（非管理员仅本人，越权提示“无权查看他人的借用信息”）</td><td>lab:borrow:query</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/borrow</td><td>办理借出（reservationId 必填，事务 + 条件更新）</td><td>lab:borrow:add</td></tr><tr><td><span class="m PUT">PUT</span></td><td>/lab/borrow/return</td><td>归还验收（事务 + 条件更新）</td><td>lab:borrow:return</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/borrow/export</td><td>导出借用记录 Excel</td><td>lab:borrow:export</td></tr><tr><td><span class="m DELETE">DELETE</span></td><td>/lab/borrow/{borrowIds}</td><td>删除（仅已归还）</td><td>lab:borrow:remove</td></tr></tbody></table></div>
+<h3 id="h10">3.6 维修报修 <code>/lab/repair</code></h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr></thead><tbody><tr><td><span class="m GET">GET</span></td><td>/lab/repair/list</td><td>分页查询（学生仅本人）</td><td>lab:repair:list</td></tr><tr><td><span class="m GET">GET</span></td><td>/lab/repair/{repairId}</td><td>详情（非管理员仅本人，越权提示“无权查看他人的报修信息”）</td><td>lab:repair:query</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/repair</td><td>提交报修（仅限在库设备）</td><td>lab:repair:add</td></tr><tr><td><span class="m PUT">PUT</span></td><td>/lab/repair/handle</td><td>处理报修（status=1 开始/2 完成，条件更新防重复处理）</td><td>lab:repair:handle</td></tr><tr><td><span class="m POST">POST</span></td><td>/lab/repair/export</td><td>导出报修记录 Excel</td><td>lab:repair:export</td></tr><tr><td><span class="m DELETE">DELETE</span></td><td>/lab/repair/{repairIds}</td><td>删除（仅已完成）</td><td>lab:repair:remove</td></tr></tbody></table></div>
+<h3 id="h11">3.7 统计看板 <code>/lab/dashboard</code></h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr></thead><tbody><tr><td><span class="m GET">GET</span></td><td>/lab/dashboard/data</td><td>返回 15 个计数指标 + 6 组图表数据 + 扩展字段：activeAssetValue（在册资产总值）、categoryCount、labCount、isManager、mySummary、myRecentReservations、pendingReservationList（最新 5 条待审批，含 assetNo/labName）、overdueBorrowList（逾期未还清单）</td><td>lab:dashboard:view</td></tr></tbody></table></div>
+<h2 id="h12">四、典型请求/响应示例</h2>
+<h3 id="h13">4.1 提交预约</h3>
+<pre class="code" data-lang=""><code>POST /lab/reservation
+Authorization: Bearer &lt;token&gt;
+Content-Type: application/json
+
+{
+  &quot;equipmentId&quot;: 1,
+  &quot;useDate&quot;: &quot;2026-12-30&quot;,
+  &quot;startTime&quot;: &quot;08:00&quot;,
+  &quot;endTime&quot;: &quot;10:00&quot;,
+  &quot;purpose&quot;: &quot;单片机课程实验&quot;
+}
+
+→ { &quot;code&quot;: 200, &quot;msg&quot;: &quot;操作成功&quot; }
+→ { &quot;code&quot;: 500, &quot;msg&quot;: &quot;预约失败：该设备在所选日期和时段已被预约，请更换时段&quot; }</code></pre>
+<h3 id="h14">4.2 审批预约</h3>
+<pre class="code" data-lang=""><code>PUT /lab/reservation/approve
+{ &quot;reservationId&quot;: 7, &quot;status&quot;: &quot;1&quot;, &quot;rejectReason&quot;: &quot;&quot; }
+→ { &quot;code&quot;: 200, &quot;msg&quot;: &quot;操作成功&quot; }
+
+PUT /lab/reservation/approve
+{ &quot;reservationId&quot;: 8, &quot;status&quot;: &quot;2&quot;, &quot;rejectReason&quot;: &quot;设备当天有课程安排&quot; }
+→ { &quot;code&quot;: 200, &quot;msg&quot;: &quot;操作成功&quot; }
+（驳回不填原因 → { &quot;code&quot;: 500, &quot;msg&quot;: &quot;驳回失败：请填写驳回原因&quot; }）</code></pre>
+<h3 id="h15">4.3 办理借出</h3>
+<pre class="code" data-lang=""><code>POST /lab/borrow
+{ &quot;reservationId&quot;: 1, &quot;dueTime&quot;: &quot;2026-12-30 18:00:00&quot; }
+→ { &quot;code&quot;: 200, &quot;msg&quot;: &quot;操作成功&quot; }
+（dueTime 可省略，默认预约日当天 18:00，已过则顺延一天）</code></pre>
+<h3 id="h16">4.4 归还验收</h3>
+<pre class="code" data-lang=""><code>PUT /lab/borrow/return
+{ &quot;borrowId&quot;: 1, &quot;returnCheck&quot;: &quot;外观完好，配件齐全&quot; }
+→ 借用状态=1 已归还，设备状态=0 在库，预约状态=4 已完成</code></pre>
+<h3 id="h17">4.5 处理报修</h3>
+<pre class="code" data-lang=""><code>PUT /lab/repair/handle
+{ &quot;repairId&quot;: 2, &quot;status&quot;: &quot;1&quot;, &quot;repairUser&quot;: &quot;校内维修-张工&quot; }
+PUT /lab/repair/handle
+{ &quot;repairId&quot;: 2, &quot;status&quot;: &quot;2&quot;, &quot;repairResult&quot;: &quot;更换保险丝，通电测试正常&quot; }</code></pre>
+<h3 id="h18">4.6 统计看板</h3>
+<pre class="code" data-lang=""><code>GET /lab/dashboard/data
+→ { &quot;code&quot;: 200, &quot;msg&quot;: &quot;操作成功&quot;, &quot;data&quot;: {
+    &quot;totalEquipment&quot;: 16, &quot;inStockCount&quot;: 10, &quot;reservedCount&quot;: 1, &quot;borrowedCount&quot;: 2,
+    &quot;repairingCount&quot;: 2, &quot;scrappedCount&quot;: 1,
+    &quot;pendingReservationCount&quot;: 4, &quot;approvedReservationCount&quot;: 3, &quot;completedReservationCount&quot;: 3,
+    &quot;borrowingCount&quot;: 1, &quot;returnedCount&quot;: 3, &quot;overdueCount&quot;: 1,
+    &quot;pendingRepairCount&quot;: 1, &quot;repairingTaskCount&quot;: 1, &quot;finishedRepairCount&quot;: 2,
+    &quot;categoryStat&quot;: [...], &quot;labStat&quot;: [...], &quot;reservationTrend&quot;: [...],
+    &quot;borrowStatusStat&quot;: [...], &quot;repairStatusStat&quot;: [...], &quot;equipmentStatusStat&quot;: [...]
+  } }</code></pre>
+<h2 id="h19">五、错误码约定</h2>
+<div class="table-wrap"><table><thead><tr><th>code</th><th>含义</th><th>典型场景</th></tr></thead><tbody><tr><td>200</td><td>成功</td><td>正常返回</td></tr><tr><td>401</td><td>未认证</td><td>未携带 token / token 失效，提示「认证失败，无法访问系统资源」</td></tr><tr><td>403</td><td>无权限</td><td>已登录但无该按钮权限</td></tr><tr><td>500</td><td>业务校验失败或系统异常</td><td>时段冲突、状态不允许、重复操作、必填校验等，msg 为具体中文提示</td></tr></tbody></table></div>
+<h2 id="h20">六、权限标识汇总</h2>
+<ul><li>设备分类：<code>lab:category:list/query/add/edit/remove</code></li><li>实验室：<code>lab:laboratory:list/query/add/edit/remove</code></li><li>设备台账：<code>lab:equipment:list/query/add/edit/remove</code></li><li>预约：<code>lab:reservation:list/query/add/edit/cancel/audit/approve/remove</code></li><li>借用：<code>lab:borrow:list/query/add/return/remove</code></li><li>报修：<code>lab:repair:list/query/add/handle/remove</code></li><li>看板：<code>lab:dashboard:view</code></li></ul>
+<h2 id="h21">七、自动化测试</h2>
+<p>接口测试脚本：<code>GitHub仓库/scripts/api_test.py</code>（Python 3，urllib）；执行结果：<code>交付材料/03_测试/api_test_results.json</code>。共 <strong>77 条</strong>接口用例（TC-01~TC-77），覆盖登录鉴权、权限控制、数据权限、设备分类、实验室信息、设备台账、预约申请、预约审批、借用归还、维修报修、统计看板、数据字典、定时任务、数据隔离加固、状态机加固、设备报废、数据导出 17 个方面，全部通过（77/77）。</p>
+<p>前端与生产化验证脚本：</p>
+<ul><li><code>GitHub仓库/scripts/ui_smoke.py</code>：开发环境交互冒烟 22 项全部通过，结果见 <code>交付材料/03_测试/ui_smoke_result.json</code>；</li><li><code>GitHub仓库/scripts/ui_screenshots.py</code>：生成 13 张运行截图，控制台 0 报错；</li><li><code>GitHub仓库/scripts/prod_smoke.py</code>：Nginx 生产同构环境（127.0.0.1:8088）9 项检查全部通过，结果见 <code>交付材料/03_测试/prod_smoke_result.json</code>。</li></ul>
+<p>测试用例合计：接口 77 条 + 浏览器功能与生产演练 16 条 = <strong>93 条</strong>，全部通过；缺陷清单共 17 项（严重 7、一般 7、轻微 3），全部修复关闭。详见《第十组_测试报告.docx》。</p>
+<h2 id="h22">八、安全加固与生产配置要点</h2>
+<ol><li><strong>状态机原子性</strong>：审批、取消、借出、归还、报修新增与处理、设备报废均使用 <code>@Transactional(rollbackFor = Exception.class)</code>；设备状态流转统一使用 <code>updateEquipmentStatusIfCurrent(equipmentId, whereStatus, toStatus)</code> 条件更新并校验影响行数，防止并发覆盖与重复处理。</li><li><strong>越权防护</strong>：列表查询按当前用户过滤；详情查询对非管理员校验记录归属，借用/报修详情越权时拒绝访问。</li><li><strong>输入边界</strong>：设备编辑接口 SQL 不更新 <code>status</code>，新增设备强制在库；资产编号查重包含逻辑删除的历史归档设备；实验室名称唯一校验；分类与实验室删除前校验名下设备。</li><li><strong>生产安全</strong>：<code>application.yml</code> 中 <code>server.address=127.0.0.1</code> 仅本机监听，Druid 监控与 springdoc 关闭，JWT 密钥与数据库口令通过环境变量注入，Token 有效期缩短为 60 分钟；Nginx 拒绝隐藏文件与 <code>.sql/.bak/.log/.env</code> 等敏感后缀，开启 gzip_static 与静态资源长缓存、<code>index.html</code> 不缓存。</li><li><strong>部署文件</strong>：<code>GitHub仓库/deploy/</code> 下提供 <code>config/application.yml</code>、<code>config/logback.xml</code>、<code>nginx/lab-equip.conf</code>、<code>nginx/nginx.local.conf</code>、<code>systemd/lab-equip.service</code>、<code>scripts/deploy_all.sh</code>、<code>scripts/backup_db.sh</code>、<code>scripts/make_release.ps1</code>、<code>docker/</code>、<code>阿里云ECS部署手册.md</code>。</li></ol>
+  <div class="footer">
+    河南工学院 · 软件工程 242 班 · 第十组（朱孟溪 / 谢昱阳 / 郭子豪 / 司李昂 / 胡伟涛 / 胡秉瀚）<br/>
+    本文档由 <code>04_API接口设计.md</code> 与后端 7 个 Controller（38 个接口）核对生成，可离线打开、打印为 PDF；在线 OpenAPI 描述见开发环境 <code>/v3/api-docs</code> 与 <code>/swagger-ui.html</code>。
+  </div>
+</main>
+<script>
+const q=document.getElementById('q');
+const rows=[...document.querySelectorAll('tbody tr')];
+q.addEventListener('input',()=>{
+  const k=q.value.trim().toLowerCase(); let shown=0;
+  rows.forEach(tr=>{const hit=!k||tr.innerText.toLowerCase().includes(k);tr.style.display=hit?'':'none';if(hit)shown++;});
+  document.getElementById('noMatch').style.display=(k&&shown===0)?'block':'none';
+});
+document.querySelectorAll('.sidebar a').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href').slice(1);const el=document.getElementById(id);
+  if(el){e.preventDefault();window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-72,behavior:'smooth'});}
+}));
+</script>
+</body></html>

@@ -36,8 +36,8 @@
 ├── ruoyi-vue3/         # Vue 3 + Vite 前端工程
 ├── ruoyi-vue/sql/      # 若依基础库、Quartz、业务库和基线 SQL
 ├── scripts/sql/        # 业务表结构 SQL
-├── deploy/             # Docker、Nginx、systemd、备份和公网部署脚本
-├── docs/               # 课程设计规则与设计文档
+├── deploy/             # Docker、Caddy/Nginx、systemd、备份和公网部署脚本
+├── docs/               # 多环境配置、EXPLAIN 实测报告、Git 协作说明、离线接口文档
 ├── prototype/          # 页面原型
 └── scripts/            # 接口测试、UI 冒烟和验收脚本
 ```
@@ -50,7 +50,8 @@
 - `项目管理/`：任务清单、项目总方案、公网访问地址、钉钉提交清单和提交说明。
 - `参考资料/`：课程老师提供的 RuoYi 基线工程、规则文件和学习资料。
 - GitHub Release 中提供完整提交压缩包；大体积压缩包作为 Release 附件发布，不放入 Git 历史。
-- 2026-12-30 最终材料：六份报告已按课程设计模板红字要求完成字体、字号、序号、图表题注、参考文献和分页排版，无附录；答辩材料更新为 1 份 18 页小组 PPT 和 6 份 13 页个人 PPT，演示视频为 4 分 20 秒克隆音色配音动画版。
+- 2026-12-30 最终材料：六份报告已按课程设计模板红字要求完成字体、字号、序号、图表题注、参考文献和分页排版，无附录；答辩材料为 1 份 35 页小组答辩 PPT（含项目概述、时序图、ER 图、接口清单、核心代码、EXPLAIN 实测、部署架构与 Git 协作）和 6 份个人 PPT，演示视频为 4 分 20 秒克隆音色配音动画版。
+- 2026-12-30 工程增强：预约/借用模块完成 DTO 入参 + VO 出参分层（不直接暴露实体）；新增 `dev`/`prod` 多环境配置，数据库口令、Redis 密码与 JWT 密钥全部环境变量化；新增 Knife4j 风格离线接口文档 `docs/离线接口文档.html`（38 个接口，可搜索、可打印 PDF）；新增 `docs/EXPLAIN索引实测报告.md`（MySQL 8.4 真实 EXPLAIN/ANALYZE 对比）；重构后 `scripts/api_test.py` 77/77 全部通过。
 
 ## 本地启动
 
@@ -86,6 +87,11 @@ java -jar ruoyi-admin/target/ruoyi-admin.jar
 ```
 
 后端默认端口为 `8080`，接口前缀为 `/prod-api` 或 `/dev-api`，以实际前端代理配置为准。
+
+### 多环境配置
+
+- 默认激活 `dev` profile（`spring.profiles.group.dev=druid`，自动加载数据源配置），开启 springdoc 接口文档（`/swagger-ui.html`）与 Druid 监控台（`/druid/`）。
+- 生产使用 `SPRING_PROFILES_ACTIVE=prod` 启动，数据库/Redis/Token 密钥通过环境变量注入，prod 仅监听 `127.0.0.1` 并关闭接口文档与监控台。完整变量清单见 [`docs/多环境配置说明.md`](docs/多环境配置说明.md)。
 
 ### 4. 启动前端
 

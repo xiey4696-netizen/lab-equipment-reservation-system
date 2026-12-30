@@ -5,6 +5,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,10 +15,13 @@ import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.lab.domain.LabBorrowRecord;
 import com.ruoyi.lab.domain.LabEquipment;
 import com.ruoyi.lab.domain.LabReservation;
+import com.ruoyi.lab.dto.BorrowCreateDTO;
+import com.ruoyi.lab.dto.BorrowReturnDTO;
 import com.ruoyi.lab.mapper.LabBorrowRecordMapper;
 import com.ruoyi.lab.mapper.LabEquipmentMapper;
 import com.ruoyi.lab.mapper.LabReservationMapper;
 import com.ruoyi.lab.service.ILabBorrowRecordService;
+import com.ruoyi.lab.vo.BorrowVO;
 
 /**
  * 设备借用归还 服务层实现
@@ -193,6 +197,31 @@ public class LabBorrowRecordServiceImpl implements ILabBorrowRecordService
     public int markOverdue()
     {
         return borrowMapper.markOverdue();
+    }
+
+    @Override
+    public BorrowVO selectBorrowVoById(Long borrowId)
+    {
+        LabBorrowRecord record = selectBorrowById(borrowId);
+        return BorrowVO.from(record);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public int borrowEquipment(BorrowCreateDTO dto)
+    {
+        LabBorrowRecord record = new LabBorrowRecord();
+        BeanUtils.copyProperties(dto, record);
+        return borrowEquipment(record);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public int returnEquipment(BorrowReturnDTO dto)
+    {
+        LabBorrowRecord record = new LabBorrowRecord();
+        BeanUtils.copyProperties(dto, record);
+        return returnEquipment(record);
     }
 
     private String generateNo(String prefix)

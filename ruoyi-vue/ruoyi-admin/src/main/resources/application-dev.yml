@@ -1,0 +1,38 @@
+# =====================================================================
+# 开发环境配置（SPRING_PROFILES_ACTIVE=dev，默认激活）
+# dev 分组会自动加载 application-druid.yml 数据源配置。
+# 特点：本机 MySQL/Redis、开启接口文档与 Druid 监控台、调试日志、热部署。
+# 所有口令均为本地开发默认值，可通过环境变量覆盖。
+# =====================================================================
+server:
+  # 开发环境允许本机以外访问（生产 profile 仅监听 127.0.0.1）
+  address: 0.0.0.0
+
+logging:
+  level:
+    com.ruoyi: debug
+    org.springframework: warn
+
+spring:
+  devtools:
+    restart:
+      enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  datasource:
+    druid:
+      # 开发环境开启 Druid 监控页（/druid/，默认 ruoyi/123456，仅本机演示用）
+      statViewServlet:
+        enabled: true
+      webStatFilter:
+        enabled: true
+
+# 开发环境开启在线接口文档（springdoc-openapi，/swagger-ui.html）
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
