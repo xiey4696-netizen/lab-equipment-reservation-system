@@ -21,8 +21,7 @@ https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/ta
 最终完整提交包：
 - 本地文件名：软件工程242班+第十组+实验室设备预约与借用管理系统.zip
 - Release 英文文件名：lab-equipment-reservation-system-final.zip
-- 文件大小：285,647,222 字节
-- SHA256：FD6C1046D1A6EEF0AAA1CB76070CE037E317B440B9673352E637DA1FA3EEB17A
+- 文件大小与 SHA256 以根目录同名 `.sha256` 校验文件和 GitHub Release 附件页面为准。
 
 最终档案袋压缩包：
 - 本地文件名：软件工程242班_第十组_课程设计档案袋_任务书+报告书.zip
