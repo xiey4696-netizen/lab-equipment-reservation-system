@@ -49,7 +49,10 @@
 - `提交材料/`：项目计划书、需求与设计文档、测试报告与用例、小组答辩 PPT、6 份个人答辩 PPT、演示视频、6 份个人实验报告 Word/PDF、部署说明、源码快照和运行截图。
 - `项目管理/`：任务清单、项目总方案、公网访问地址、钉钉提交清单和提交说明。
 - `参考资料/`：课程老师提供的 RuoYi 基线工程、规则文件和学习资料。
-- GitHub Release 中提供完整提交压缩包；大体积压缩包作为 Release 附件发布，不放入 Git 历史。
+- GitHub Release：
+  - **[v1.1.0 答辩终版（2026-12-30）](https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/tag/v1.1.0)**：最新源码包（20261230，含 DTO/VO 与多环境增强）+ 35 页小组答辩 PPT（内嵌演示视频）。
+  - [v1.0.0（2026-12-28）](https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/tag/v1.0.0)：完整提交包（287MB）与课程设计档案袋压缩包；其中小组 PPT 为旧版，答辩请以 v1.1.0 为准。
+  - 大体积压缩包作为 Release 附件发布，不放入 Git 历史。
 - 2026-12-30 最终材料：六份报告已按课程设计模板红字要求完成字体、字号、序号、图表题注、参考文献和分页排版，无附录；答辩材料为 1 份 35 页小组答辩 PPT（含项目概述、时序图、ER 图、接口清单、核心代码、EXPLAIN 实测、部署架构与 Git 协作）和 6 份个人 PPT，演示视频为 4 分 20 秒克隆音色配音动画版。
 - 2026-12-30 工程增强：预约/借用模块完成 DTO 入参 + VO 出参分层（不直接暴露实体）；新增 `dev`/`prod` 多环境配置，数据库口令、Redis 密码与 JWT 密钥全部环境变量化；新增 Knife4j 风格离线接口文档 `docs/离线接口文档.html`（38 个接口，可搜索、可打印 PDF）；新增 `docs/EXPLAIN索引实测报告.md`（MySQL 8.4 真实 EXPLAIN/ANALYZE 对比）；重构后 `scripts/api_test.py` 77/77 全部通过。
 
