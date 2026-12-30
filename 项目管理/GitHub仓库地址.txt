@@ -1,29 +1,41 @@
-GitHub 仓库地址（老师原话为“最好还有 GitHub 仓库地址”，属于选交加分项）
+GitHub 仓库地址（公开仓库，所有人无需登录即可查看）
 
 仓库地址：
 https://github.com/xiey4696-netizen/lab-equipment-reservation-system
 
-仓库可见性：Public，所有人无需登录即可查看。
 仓库名称：lab-equipment-reservation-system
 所属账号：xiey4696-netizen
-创建时间：2026-12-28
+默认分支：main
+更新日期：2026-12-30
 
 仓库内容：
-1. 前后端源码、SQL、部署脚本、原型和自动化测试脚本；
-2. 提交材料目录：项目计划书、任务清单、测试材料、答辩 PPT、演示视频、6 份个人实验报告和运行截图；
-3. 项目管理目录：任务清单、总方案、公网地址、钉钉提交清单和提交说明；
+1. 前后端源码、SQL、部署脚本、页面原型和自动化测试脚本；
+2. 提交材料目录：项目计划书、任务清单、测试材料、小组答辩 PPT、6 份个人答辩 PPT、演示视频、6 份个人实验报告 Word/PDF、运行截图和运行材料；
+3. 项目管理目录：任务清单、项目总方案、公网地址、钉钉提交清单和提交说明；
 4. 参考资料目录：老师提供的 RuoYi 基线工程、规则文件和学习资料；
-5. GitHub Release 附件：完整提交压缩包（约 189 MiB，超过 GitHub 单文件 100 MB 限制，因此通过 Release 发布；具体字节数和 SHA256 以 Release 附件页面为准）。
+5. GitHub Release 附件：最终完整提交压缩包和档案袋压缩包。大体积压缩包通过 Release 发布，不放入 Git 历史。
 
 Release 地址：
 https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/tag/v1.0.0
 
-Release 附件下载文件名为 lab-equipment-reservation-system-final.zip；为兼容 GitHub 下载链路使用英文文件名，文件内容与本地中文命名的正式提交压缩包完全一致；最终字节数和 SHA256 以 GitHub Release 附件页面及发布时校验结果为准。
+最终完整提交包：
+- 本地文件名：软件工程242班+第十组+实验室设备预约与借用管理系统.zip
+- Release 英文文件名：lab-equipment-reservation-system-final.zip
+- 文件大小：285,647,222 字节
+- SHA256：FD6C1046D1A6EEF0AAA1CB76070CE037E317B440B9673352E637DA1FA3EEB17A
 
-公网演示地址：
-https://well-shaved-britney-atmospheric.trycloudflare.com
+最终档案袋压缩包：
+- 本地文件名：软件工程242班_第十组_课程设计档案袋_任务书+报告书.zip
+- Release 英文文件名：lab-equipment-archive-bag-final.zip
+- 文件大小：14,109,750 字节
+- SHA256：E6DB2963562CC664662768DC3D541CFC67C92DCBC8E24B3A5FA1A81534E179BC
 
-如后续需要更新仓库，可在已登录 GitHub CLI 的电脑上执行：
+公网演示地址（2026-12-30 复测 HTTP 200，接口正常）：
+https://well-shaved-britney-atmospheric.trycloudflare.com/login
+
+说明：备用固定地址 https://8-217-41-14.sslip.io/login 本轮连接超时，答辩和验收请优先使用上方 Cloudflare 主地址。
+
+如后续需要更新仓库，可在已安装 Git 并登录 GitHub CLI 的电脑上执行：
 git add .
-git commit -m "chore: update course design deliverables"
+git commit -m "docs: update course design deliverables"
 git push origin main

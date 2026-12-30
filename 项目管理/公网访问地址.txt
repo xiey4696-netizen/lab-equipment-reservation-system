@@ -1,12 +1,13 @@
 实验室设备预约与借用管理系统 · 公网访问信息
-更新时间：2026-12-29 13:31（北京时间）
+更新时间：2026-12-30（北京时间）
 
 一、当前公网地址（HTTPS，任何人直接打开）
 主地址（推荐，Cloudflare HTTPS）：
 https://well-shaved-britney-atmospheric.trycloudflare.com/login
 
-备用地址（sslip 直连，HTTPS）：
+备用固定地址：
 https://8-217-41-14.sslip.io/login
+说明：2026-12-30 本轮复测备用地址连接超时；答辩和验收请优先使用上方 Cloudflare 主地址。备用地址仅在 ECS 安全组、443 端口和证书链路恢复后使用。
 
 打开后看到登录页；页面不预填管理员账号密码。点击“立即注册”即可自助注册，注册成功后自动登录，登录态通过 Cookie 保存 7 天，刷新或重新打开浏览器仍保持登录。
 
@@ -18,53 +19,40 @@ https://8-217-41-14.sslip.io/login
 
 自助注册的新用户默认绑定 student 角色，拥有学生端设备查询、预约、借用、维修和个人记录等权限。
 
-三、当前服务器与运行方式
+三、2026-12-30 最终复测结果
+1. 主地址 /login 返回 HTTP 200，登录页正常。
+2. 主地址前端静态资源 index-D3txk_d5.js、index-Cr96hnm1.css 返回 HTTP 200。
+3. /prod-api/captchaImage 返回 code=200、registerEnabled=true、captchaEnabled=false。
+4. admin 登录接口返回 code=200 和 token；/prod-api/getInfo 返回 admin 身份和 admin 角色。
+5. /prod-api/lab/equipment/list 返回 code=200、total=30。
+6. /prod-api/lab/reservation/list 返回 code=200，预约数据可正常读取。
+7. /prod-api/lab/dashboard/data 返回 code=200，设备、预约、借用、报修、图表和待办数据正常。
+8. 公网数据库包含真实注册、登录和预约验收数据；测试账号是否继续提交预约不影响注册、登录和数据落库链路验收。
+
+四、当前服务器与运行方式
 - 云服务器：阿里云中国香港 ECS，公网 IP 8.217.41.14，系统 Ubuntu 22.04。
-- 部署目录：/root/lab-equip/第十组_公网部署版（Workbench 中中文目录名可能显示为乱码，属正常现象）。
+- 部署目录：/root/lab-equip/第十组_公网部署版。
 - 容器：lab-equip-mysql、lab-equip-redis、lab-equip-backend、lab-equip-caddy、lab-equip-caddy-tunnel，均配置 unless-stopped。
 - 隧道：宿主机 cloudflared-tunnel.service，已设置 systemd 开机自启和 Restart=always。
 - 数据库：MySQL 8.4 库 lab_equip，账号密码保存在服务器 .env；3306、6379、8080 未对公网开放。
 
-四、公网真实链路验收结果
-1. 前端：公网登录页、注册页均正常渲染；登录表单账号密码为空，“立即注册”入口可见。
-2. 注册：浏览器 UI 注册测试账号成功后自动进入系统，注册接口、登录接口、getInfo 和预约接口均通过公网地址验证。
-3. 登录态：刷新业务页面后仍保持登录，未跳回登录页；前端 Cookie 有效期为 7 天。
-4. 权限：学生角色菜单包含实验室管理、设备台账、预约申请、我的预约、借用归还、维修报修、统计看板等。
-5. 真实写入：预约申请、预约列表、管理员审批和设备状态联动均写入 ECS 上的 MySQL，不是浏览器本地假数据。
-6. 后续真实注册验收：账号 chuyang、zmx 均已真实写入 sys_user 并完成登录；测试账号是否继续提交预约不影响注册、登录和数据落库链路验收。
-7. 静态资源：最新前端构建资源由公网 HTTPS 正常返回，Nginx/Caddy 对静态资源、接口反向代理和 SPA 路由回退配置有效。
-
-五、2026-12-29 13:31 最终复测
-1. 主地址 /login 返回 HTTP 200，登录页正常。
-2. 主地址 /prod-api/captchaImage 返回 code=200、registerEnabled=true、captchaEnabled=false。
-3. 主地址 admin 登录接口返回 code=200 和 token，后端与数据库链路正常。
-4. 备用地址 /login 返回 HTTP 200；备用地址 /prod-api/captchaImage 返回 code=200。
-5. 备用地址个别后端 POST 请求在当前网络下可能较慢；如遇超时，请优先使用主地址。
-6. GitHub 公开仓库：https://github.com/xiey4696-netizen/lab-equipment-reservation-system
-   完整提交包 Release：https://github.com/xiey4696-netizen/lab-equipment-reservation-system/releases/tag/v1.0.0
-
-六、备用地址与临时隧道说明
-备用固定地址：https://8-217-41-14.sslip.io
-该地址依赖 ECS 安全组和 443 端口放行；若当前网络访问超时，请优先使用上面的 Cloudflare 地址。
-
+五、备用地址与临时隧道说明
 Cloudflare 免费临时隧道在 cloudflared 进程或服务器重启后可能生成新地址。当前 ECS 可在 Workbench 终端执行以下命令查看最新地址：
 grep -Eo 'https://[a-zA-Z0-9-]+\.trycloudflare\.com' /var/log/cloudflared-systemd.log | tail -1
 
 部署包内 Docker 隧道模式可在部署目录执行：
 docker compose logs caddy-tunnel | grep -Eo 'https://[a-zA-Z0-9-]+\.trycloudflare\.com' | tail -1
 
-七、复制到其他 Ubuntu 公网服务器重新部署
-1. 将“软件工程242班+第十组+实验室设备预约与借用管理系统.zip”解压到新的 Ubuntu 22.04/24.04 服务器。
-2. 先解压提交包根目录的“第十组_公网一键部署版.zip”，再进入解压出的“第十组_公网部署版”目录。
+六、复制到其他 Ubuntu 公网服务器重新部署
+1. 解压“软件工程242班+第十组+实验室设备预约与借用管理系统.zip”。
+2. 再解压“交付材料\06_运行材料\第十组_公网一键部署版.zip”，进入“第十组_公网部署版”目录。
 3. 无域名、只需要公网临时 HTTPS 地址时执行：
    sudo bash deploy_public.sh --tunnel
 4. 有域名并已解析到服务器、安全组放行 80/443 时执行：
    sudo bash deploy_public.sh 你的域名
-5. 脚本会自动安装/检查 Docker，启动 MySQL、Redis、后端、Caddy 和隧道服务，首次启动自动导入 SQL，并在结束时输出公网地址。
-6. 部署包内 app/ruoyi-admin.jar、web/dist、sql、docker-compose.yml、deploy_public.sh 与 ECS 当前运行版本一致；SQL 默认开启注册、关闭图形验证码，便于答辩现场自助注册。源码另见交付材料/06_运行材料/第十组_源码快照_20261228.zip。
-7. 最新一键部署包：第十组_公网一键部署版.zip，86,561,192 字节（82.55 MiB），SHA256=8556A442874EF0C35C941F5C58E8549A81B88A5FA026B700FD9999600A925D45。
+5. 脚本会自动安装/检查 Docker，启动 MySQL、Redis、后端、前端和隧道服务，首次启动自动导入 SQL，并在结束时输出公网 HTTPS 地址。
 
-八、安全与答辩提示
+七、安全与答辩提示
 1. 不要把服务器 root 密码、SSH 私钥或 .env 生产密钥提交到公开 GitHub 仓库。
 2. 答辩优先使用 Cloudflare 主地址；手机流量可提前打开一次确认网络。
 3. 若绑定自有域名，需要按云厂商要求完成 ICP 备案，并把免费临时隧道替换为固定域名与正式 HTTPS 证书。
